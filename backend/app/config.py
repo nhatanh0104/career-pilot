@@ -1,3 +1,4 @@
+import uuid
 from functools import lru_cache
 from typing import Annotated
 
@@ -30,6 +31,10 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_jwt_secret: SecretStr = SecretStr("")
     supabase_service_role_key: SecretStr = SecretStr("")
+
+    # Stand-in for the authenticated user until Supabase JWT auth lands (D10); local only.
+    dev_user_id: uuid.UUID = uuid.UUID("f9f73651-efc5-4776-a79a-e461f493780c")
+    max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
 
     sentry_dsn: str = ""
     allowed_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
