@@ -1,14 +1,19 @@
 import os
+import uuid
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, text
+from fastapi.testclient import TestClient
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
 
 from app.config import get_settings
+from tests.integration.helpers import make_client
 
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 
@@ -46,3 +51,28 @@ def alembic_config(test_db_url: URL) -> Config:
     url = test_db_url.render_as_string(hide_password=False).replace("%", "%%")
     config.set_main_option("sqlalchemy.url", url)
     return config
+
+
+@pytest.fixture(scope="module")
+def engine(alembic_config: Config, test_db_url: URL) -> Iterator[Engine]:
+    command.upgrade(alembic_config, "head")
+    engine = create_engine(test_db_url)
+    yield engine
+    engine.dispose()
+
+
+@pytest.fixture
+def db(engine: Engine) -> Iterator[Session]:
+    with Session(engine) as session:
+        yield session
+
+
+@pytest.fixture
+def user_id() -> uuid.UUID:
+    # A fresh user per test keeps tests independent without truncating tables.
+    return uuid.uuid4()
+
+
+@pytest.fixture
+def api(engine: Engine, user_id: uuid.UUID) -> TestClient:
+    return make_client(engine, user_id)
