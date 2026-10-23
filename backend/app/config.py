@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     # Bedrock auth uses the standard AWS credential chain (env vars, profile or IAM role).
     aws_region: str = "us-east-1"
     voyage_api_key: SecretStr = SecretStr("")
+    voyage_model: str = "voyage-3.5"
+    voyage_base_url: str = "https://api.voyageai.com/v1"
+    voyage_timeout_s: float = Field(default=30.0, gt=0)
+    voyage_max_retries: int = Field(default=4, ge=0)
     # Undecided; chosen on D6 from testing. LLM code must check these are set before calling.
     model_main: str = ""
     model_judge: str = ""

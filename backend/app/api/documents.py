@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings, get_settings
 from app.db import get_db
 from app.deps import get_current_user_id
+from app.embeddings.voyage import Embedder, get_embedder
 from app.ingestion.parsers import ParseError, UnsupportedFileType
 from app.ingestion.service import ingest_document, list_documents
 from app.schemas.documents import DocumentKind, DocumentOut, UploadResult
@@ -29,6 +30,7 @@ def upload_document(
     session: DbSession,
     user_id: UserId,
     settings: Annotated[Settings, Depends(get_settings)],
+    embedder: Annotated[Embedder | None, Depends(get_embedder)],
 ) -> UploadResult:
     # Read one byte past the limit to detect oversized files without trusting headers.
     data = file.file.read(settings.max_upload_bytes + 1)
@@ -39,7 +41,7 @@ def upload_document(
         )
 
     try:
-        result = ingest_document(session, user_id, kind, file.filename or "upload", data)
+        result = ingest_document(session, user_id, kind, file.filename or "upload", data, embedder)
     except UnsupportedFileType as exc:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, str(exc)) from exc
     except ParseError as exc:

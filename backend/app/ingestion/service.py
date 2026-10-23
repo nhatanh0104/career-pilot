@@ -1,4 +1,4 @@
-"""Store an uploaded file as a document + chunks: the only ingestion code that touches the DB."""
+"""Store an uploaded file as a document + chunks, then embed them (via `embed.py`)."""
 
 import logging
 import uuid
@@ -8,7 +8,9 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.embeddings.voyage import Embedder, EmbeddingError
 from app.ingestion.chunker import chunk_document
+from app.ingestion.embed import embed_pending
 from app.ingestion.normalize import content_hash
 from app.ingestion.parsers import parse
 from app.models import Chunk, Document
@@ -16,23 +18,35 @@ from app.schemas.documents import DocumentKind, DocumentOut, UploadResult
 
 logger = logging.getLogger(__name__)
 
+# Chunk count and embedded-chunk count, so a backlog of unembedded chunks is visible.
+_COUNTS = (func.count(Chunk.id), func.count(Chunk.embedding))
+
 
 def ingest_document(
-    session: Session, user_id: uuid.UUID, kind: DocumentKind, filename: str, data: bytes
+    session: Session,
+    user_id: uuid.UUID,
+    kind: DocumentKind,
+    filename: str,
+    data: bytes,
+    embedder: Embedder | None = None,
 ) -> UploadResult:
-    """Parse, chunk and store a file. Raises `ParseError` subclasses for bad input.
+    """Parse, chunk, store and embed a file. Raises `ParseError` subclasses for bad input.
 
-    - Same content already stored for this user: no-op, returns the existing document.
+    - Same content already stored for this user: no-op, returns the existing document
+      (after retrying any embeddings it's missing).
     - Same kind + filename with new content: the old document (and, via ON DELETE CASCADE,
       its chunks) is replaced in the same transaction, so stale bullets can't be retrieved.
 
-    Chunks are stored without embeddings; the embedding step fills them in (D4).
+    Chunks are committed before embedding. Without an embedder, or if Voyage fails, the
+    upload still succeeds with `embedded=False`: chunks are keyword-searchable straight away
+    and `make embed` fills in the embeddings later.
     """
     parsed = parse(filename, data)
     digest = content_hash(parsed.text)
 
     if existing := _find_by_hash(session, user_id, digest):
-        return UploadResult(document=_document_out(session, existing), created=False)
+        _embed_document(session, embedder, existing.id)
+        return _upload_result(session, existing, created=False)
 
     drafts = chunk_document(parsed, kind, fallback_section=Path(filename).stem)
 
@@ -70,7 +84,7 @@ def ingest_document(
         # A concurrent upload of the same content won the race on UNIQUE(user_id, content_hash).
         session.rollback()
         if existing := _find_by_hash(session, user_id, digest):
-            return UploadResult(document=_document_out(session, existing), created=False)
+            return _upload_result(session, existing, created=False)
         raise
 
     # Ids and counts only: résumé text is never logged.
@@ -81,8 +95,10 @@ def ingest_document(
         len(drafts),
         replaced_ids,
     )
-    return UploadResult(
-        document=_document_out(session, document, chunk_count=len(drafts)),
+    _embed_document(session, embedder, document.id)
+    return _upload_result(
+        session,
+        document,
         created=True,
         replaced_document_id=replaced_ids[-1] if replaced_ids else None,
     )
@@ -90,13 +106,23 @@ def ingest_document(
 
 def list_documents(session: Session, user_id: uuid.UUID) -> list[DocumentOut]:
     rows = session.execute(
-        select(Document, func.count(Chunk.id))
+        select(Document, *_COUNTS)
         .outerjoin(Chunk)
         .where(Document.user_id == user_id)
         .group_by(Document.id)
         .order_by(Document.created_at.desc(), Document.id.desc())
     ).all()
-    return [_document_out(session, document, chunk_count=count) for document, count in rows]
+    return [_document_out(document, chunks, embedded) for document, chunks, embedded in rows]
+
+
+def _embed_document(session: Session, embedder: Embedder | None, document_id: int) -> None:
+    if embedder is None:
+        return
+    try:
+        embed_pending(session, embedder, document_id=document_id)
+    except EmbeddingError as exc:
+        session.rollback()
+        logger.warning("embedding failed for document id=%s: %s", document_id, exc)
 
 
 def _find_by_hash(session: Session, user_id: uuid.UUID, digest: str) -> Document | None:
@@ -105,18 +131,27 @@ def _find_by_hash(session: Session, user_id: uuid.UUID, digest: str) -> Document
     )
 
 
-def _document_out(
-    session: Session, document: Document, chunk_count: int | None = None
-) -> DocumentOut:
-    if chunk_count is None:
-        chunk_count = session.scalar(
-            select(func.count(Chunk.id)).where(Chunk.document_id == document.id)
-        )
+def _upload_result(
+    session: Session, document: Document, created: bool, replaced_document_id: int | None = None
+) -> UploadResult:
+    chunks, embedded = session.execute(
+        select(*_COUNTS).where(Chunk.document_id == document.id)
+    ).one()
+    return UploadResult(
+        document=_document_out(document, chunks, embedded),
+        created=created,
+        embedded=embedded == chunks,
+        replaced_document_id=replaced_document_id,
+    )
+
+
+def _document_out(document: Document, chunk_count: int, embedded_count: int) -> DocumentOut:
     return DocumentOut(
         id=document.id,
         kind=document.kind,
         filename=document.filename,
         content_hash=document.content_hash,
-        chunk_count=chunk_count or 0,
+        chunk_count=chunk_count,
+        embedded_count=embedded_count,
         created_at=document.created_at,
     )

@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision dev lint format test check
+.PHONY: install db db-down migrate revision embed dev lint format test check
 
 install:
 	cd backend && uv sync
@@ -17,6 +17,10 @@ migrate:
 # Usage: make revision m="add fit_analyses"
 revision:
 	cd backend && uv run alembic revision --autogenerate -m "$(m)"
+
+# Embeds chunks stored without embeddings (no VOYAGE_API_KEY at upload time, or Voyage failed).
+embed:
+	cd backend && uv run python -m app.ingestion.embed
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
