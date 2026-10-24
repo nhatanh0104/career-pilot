@@ -46,8 +46,8 @@ jobs:
 
       - name: Lint
         run: |
-          uv run ruff check .
-          uv run ruff format --check .
+          uv run ruff check . ../evals
+          uv run ruff format --check . ../evals
 
       - name: Test
         run: uv run pytest

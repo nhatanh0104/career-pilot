@@ -1,0 +1,39 @@
+profile,jd_id,req_id,gold_chunk_keys,notes
+persona_sam,jd01,r01,ddda83260954;35752931da0c,summary states years; skills list
+persona_sam,jd01,r02,79ccb3c1250b;aef68fa56e1c;378cfdb8f71a,
+persona_sam,jd01,r03,0e032204c913;fefc0709bbaa;4fb30d0fe626,
+persona_sam,jd01,r04,9c5641be7fb0;f290d53a5e37,
+persona_sam,jd01,r05,91ff75861b63,
+persona_sam,jd01,r06,93ee652efa26;378cfdb8f71a;35752931da0c,Transformers fine-tune; PyTorch only basic in skills
+persona_sam,jd01,r07,aadd734eb42e;7c07e9be5dae,personal project only
+persona_sam,jd01,r08,7df18caafa55;a8649d695266;f290d53a5e37,
+persona_sam,jd02,r01,ae6399a86d09;9ec4ff1dd1c1;35752931da0c,
+persona_sam,jd02,r02,fefc0709bbaa;0e032204c913,
+persona_sam,jd02,r03,1067330f8fdc,
+persona_sam,jd02,r04,91ff75861b63,
+persona_sam,jd02,r05,4093efd30f54,
+persona_sam,jd02,r06,e7629df2d725,
+persona_sam,jd02,r07,ae6399a86d09;1067330f8fdc,
+persona_sam,jd02,r08,7df18caafa55;a8649d695266;35752931da0c,
+persona_sam,jd03,r01,ddda83260954,"partial: four years as analyst, not software engineering"
+persona_sam,jd03,r02,aadd734eb42e;7c07e9be5dae,"partial: Docker on a personal project, no Kubernetes"
+persona_sam,jd03,r03,,gap
+persona_sam,jd03,r04,,gap: churn notes name a registry only as a next step
+persona_sam,jd03,r05,f290d53a5e37,partial: drift report on one model
+persona_sam,jd03,r06,,gap
+persona_sam,jd03,r07,,gap
+persona_sam,jd03,r08,,gap
+persona_sam,jd04,r01,93ee652efa26;378cfdb8f71a;35752931da0c,
+persona_sam,jd04,r02,378cfdb8f71a;93ee652efa26;aef68fa56e1c;9ec4ff1dd1c1,
+persona_sam,jd04,r03,,gap
+persona_sam,jd04,r04,aadd734eb42e;7c07e9be5dae,partial: one small FastAPI service
+persona_sam,jd04,r05,,gap: classifier notes only say the task should be multi-label
+persona_sam,jd04,r06,,gap
+persona_sam,jd04,r07,,gap
+persona_sam,jd05,r01,,gap
+persona_sam,jd05,r02,,gap
+persona_sam,jd05,r03,,gap
+persona_sam,jd05,r04,,gap
+persona_sam,jd05,r05,,gap
+persona_sam,jd05,r06,,gap
+persona_sam,jd05,r07,fefc0709bbaa;0e032204c913,"partial: A/B tests incl. mobile app, not mobile-specific"

@@ -32,8 +32,9 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
+# evals/tests holds only the pure metric tests; the evals themselves never run in CI.
+testpaths = ["tests", "../evals/tests"]
+pythonpath = [".", ".."]
 addopts = "-ra --strict-markers"
 markers = [
     "integration: needs a running Postgres (`make db`); runs against a throwaway <db>_test database",

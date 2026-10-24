@@ -1,0 +1,1565 @@
+{
+  "eval": "retrieval",
+  "version": "v0",
+  "created_at": "2026-10-24T09:23:35+00:00",
+  "git_sha": "b38d904",
+  "data_hash": "d218cb90dace91d2",
+  "profiles": {
+    "persona_sam": {
+      "chunks": 24,
+      "private": false
+    }
+  },
+  "profiles_skipped": [],
+  "config": {
+    "embedding_model": "voyage-3.5",
+    "candidates": 20,
+    "rrf_k": 60,
+    "top_k": 5
+  },
+  "prompt_version": null,
+  "model": null,
+  "n_pairs": 38,
+  "n_with_gold": 23,
+  "n_no_gold": 15,
+  "targets": {
+    "hybrid.recall@5 >= 0.8": {
+      "value": 0.8841,
+      "met": true
+    },
+    "hybrid.recall@5 >= max(vector, keyword)": {
+      "value": 0.8841,
+      "best_single": 0.9167,
+      "met": false
+    }
+  },
+  "results": {
+    "vector": {
+      "n": 23,
+      "recall@5": 0.9167,
+      "mrr": 0.913,
+      "hit@5": 1.0,
+      "by_profile": {
+        "persona_sam": {
+          "n": 23,
+          "recall@5": 0.9167,
+          "mrr": 0.913,
+          "hit@5": 1.0
+        }
+      },
+      "by_bucket": {
+        "mismatch": {
+          "n": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "hit@5": 1.0
+        },
+        "stretch": {
+          "n": 6,
+          "recall@5": 0.9583,
+          "mrr": 0.9167,
+          "hit@5": 1.0
+        },
+        "well": {
+          "n": 16,
+          "recall@5": 0.8958,
+          "mrr": 0.9062,
+          "hit@5": 1.0
+        }
+      },
+      "by_priority": {
+        "must": {
+          "n": 16,
+          "recall@5": 0.9635,
+          "mrr": 0.875,
+          "hit@5": 1.0
+        },
+        "nice": {
+          "n": 7,
+          "recall@5": 0.8095,
+          "mrr": 1.0,
+          "hit@5": 1.0
+        }
+      }
+    },
+    "keyword": {
+      "n": 23,
+      "recall@5": 0.808,
+      "mrr": 0.65,
+      "hit@5": 0.913,
+      "by_profile": {
+        "persona_sam": {
+          "n": 23,
+          "recall@5": 0.808,
+          "mrr": 0.65,
+          "hit@5": 0.913
+        }
+      },
+      "by_bucket": {
+        "mismatch": {
+          "n": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "hit@5": 1.0
+        },
+        "stretch": {
+          "n": 6,
+          "recall@5": 0.7083,
+          "mrr": 0.7083,
+          "hit@5": 0.8333
+        },
+        "well": {
+          "n": 16,
+          "recall@5": 0.8333,
+          "mrr": 0.6062,
+          "hit@5": 0.9375
+        }
+      },
+      "by_priority": {
+        "must": {
+          "n": 16,
+          "recall@5": 0.7865,
+          "mrr": 0.7031,
+          "hit@5": 0.875
+        },
+        "nice": {
+          "n": 7,
+          "recall@5": 0.8571,
+          "mrr": 0.5286,
+          "hit@5": 1.0
+        }
+      }
+    },
+    "hybrid": {
+      "n": 23,
+      "recall@5": 0.8841,
+      "mrr": 0.8514,
+      "hit@5": 0.9565,
+      "by_profile": {
+        "persona_sam": {
+          "n": 23,
+          "recall@5": 0.8841,
+          "mrr": 0.8514,
+          "hit@5": 0.9565
+        }
+      },
+      "by_bucket": {
+        "mismatch": {
+          "n": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "hit@5": 1.0
+        },
+        "stretch": {
+          "n": 6,
+          "recall@5": 0.8333,
+          "mrr": 0.75,
+          "hit@5": 0.8333
+        },
+        "well": {
+          "n": 16,
+          "recall@5": 0.8958,
+          "mrr": 0.8802,
+          "hit@5": 1.0
+        }
+      },
+      "by_priority": {
+        "must": {
+          "n": 16,
+          "recall@5": 0.9167,
+          "mrr": 0.8281,
+          "hit@5": 0.9375
+        },
+        "nice": {
+          "n": 7,
+          "recall@5": 0.8095,
+          "mrr": 0.9048,
+          "hit@5": 1.0
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r01",
+      "requirement": "2+ years of professional experience with Python and SQL",
+      "mode": "vector",
+      "retrieved": [
+        "ddda83260954",
+        "35752931da0c",
+        "ae6399a86d09",
+        "7df18caafa55",
+        "9ec4ff1dd1c1"
+      ],
+      "gold": [
+        "ddda83260954",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r01",
+      "requirement": "2+ years of professional experience with Python and SQL",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "ae6399a86d09",
+        "e7629df2d725",
+        "35752931da0c",
+        "aef68fa56e1c"
+      ],
+      "gold": [
+        "ddda83260954",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r01",
+      "requirement": "2+ years of professional experience with Python and SQL",
+      "mode": "hybrid",
+      "retrieved": [
+        "ddda83260954",
+        "ae6399a86d09",
+        "35752931da0c",
+        "7df18caafa55",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "ddda83260954",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r02",
+      "requirement": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+      "mode": "vector",
+      "retrieved": [
+        "c92f23979edf",
+        "79ccb3c1250b",
+        "378cfdb8f71a",
+        "aef68fa56e1c",
+        "7c07e9be5dae"
+      ],
+      "gold": [
+        "79ccb3c1250b",
+        "aef68fa56e1c",
+        "378cfdb8f71a"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r02",
+      "requirement": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+      "mode": "keyword",
+      "retrieved": [
+        "aef68fa56e1c",
+        "f290d53a5e37",
+        "79ccb3c1250b",
+        "a8649d695266",
+        "ddda83260954"
+      ],
+      "gold": [
+        "79ccb3c1250b",
+        "aef68fa56e1c",
+        "378cfdb8f71a"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r02",
+      "requirement": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+      "mode": "hybrid",
+      "retrieved": [
+        "aef68fa56e1c",
+        "79ccb3c1250b",
+        "c92f23979edf",
+        "f290d53a5e37",
+        "ddda83260954"
+      ],
+      "gold": [
+        "79ccb3c1250b",
+        "aef68fa56e1c",
+        "378cfdb8f71a"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r03",
+      "requirement": "Experience designing or analyzing A/B tests",
+      "mode": "vector",
+      "retrieved": [
+        "0e032204c913",
+        "fefc0709bbaa",
+        "4fb30d0fe626",
+        "4c5bd46d45c7",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "0e032204c913",
+        "fefc0709bbaa",
+        "4fb30d0fe626"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r03",
+      "requirement": "Experience designing or analyzing A/B tests",
+      "mode": "keyword",
+      "retrieved": [
+        "fefc0709bbaa",
+        "0e032204c913",
+        "ddda83260954",
+        "7df18caafa55",
+        "35752931da0c"
+      ],
+      "gold": [
+        "0e032204c913",
+        "fefc0709bbaa",
+        "4fb30d0fe626"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r03",
+      "requirement": "Experience designing or analyzing A/B tests",
+      "mode": "hybrid",
+      "retrieved": [
+        "0e032204c913",
+        "fefc0709bbaa",
+        "4fb30d0fe626",
+        "7df18caafa55",
+        "ddda83260954"
+      ],
+      "gold": [
+        "0e032204c913",
+        "fefc0709bbaa",
+        "4fb30d0fe626"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r04",
+      "requirement": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+      "mode": "vector",
+      "retrieved": [
+        "35752931da0c",
+        "9c5641be7fb0",
+        "f290d53a5e37",
+        "e7629df2d725",
+        "ddda83260954"
+      ],
+      "gold": [
+        "9c5641be7fb0",
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r04",
+      "requirement": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+      "mode": "keyword",
+      "retrieved": [
+        "9c5641be7fb0",
+        "35752931da0c",
+        "f290d53a5e37"
+      ],
+      "gold": [
+        "9c5641be7fb0",
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r04",
+      "requirement": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+      "mode": "hybrid",
+      "retrieved": [
+        "9c5641be7fb0",
+        "35752931da0c",
+        "f290d53a5e37",
+        "e7629df2d725",
+        "ddda83260954"
+      ],
+      "gold": [
+        "9c5641be7fb0",
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r05",
+      "requirement": "Good communication with non-technical stakeholders",
+      "mode": "vector",
+      "retrieved": [
+        "91ff75861b63",
+        "4c5bd46d45c7",
+        "e7629df2d725",
+        "7df18caafa55",
+        "9ec4ff1dd1c1"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r05",
+      "requirement": "Good communication with non-technical stakeholders",
+      "mode": "keyword",
+      "retrieved": [
+        "aef68fa56e1c",
+        "fefc0709bbaa",
+        "c92f23979edf"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r05",
+      "requirement": "Good communication with non-technical stakeholders",
+      "mode": "hybrid",
+      "retrieved": [
+        "c92f23979edf",
+        "aef68fa56e1c",
+        "fefc0709bbaa",
+        "91ff75861b63",
+        "4c5bd46d45c7"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.25
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r06",
+      "requirement": "Experience with deep learning frameworks such as PyTorch",
+      "mode": "vector",
+      "retrieved": [
+        "35752931da0c",
+        "4093efd30f54",
+        "79ccb3c1250b",
+        "c92f23979edf",
+        "ddda83260954"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 0.3333,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r06",
+      "requirement": "Experience with deep learning frameworks such as PyTorch",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "4093efd30f54",
+        "c92f23979edf",
+        "79ccb3c1250b",
+        "35752931da0c"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 0.3333,
+      "rr": 0.2
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r06",
+      "requirement": "Experience with deep learning frameworks such as PyTorch",
+      "mode": "hybrid",
+      "retrieved": [
+        "4093efd30f54",
+        "ddda83260954",
+        "35752931da0c",
+        "79ccb3c1250b",
+        "c92f23979edf"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 0.3333,
+      "rr": 0.3333
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r07",
+      "requirement": "Experience with Docker and serving models behind an API",
+      "mode": "vector",
+      "retrieved": [
+        "7c07e9be5dae",
+        "aadd734eb42e",
+        "35752931da0c",
+        "c92f23979edf",
+        "f290d53a5e37"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r07",
+      "requirement": "Experience with Docker and serving models behind an API",
+      "mode": "keyword",
+      "retrieved": [
+        "f290d53a5e37",
+        "aadd734eb42e",
+        "aef68fa56e1c",
+        "7c07e9be5dae",
+        "ddda83260954"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r07",
+      "requirement": "Experience with Docker and serving models behind an API",
+      "mode": "hybrid",
+      "retrieved": [
+        "aadd734eb42e",
+        "7c07e9be5dae",
+        "f290d53a5e37",
+        "ddda83260954",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r08",
+      "requirement": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+      "mode": "vector",
+      "retrieved": [
+        "7df18caafa55",
+        "35752931da0c",
+        "9c5641be7fb0",
+        "f290d53a5e37",
+        "1067330f8fdc"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "f290d53a5e37"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r08",
+      "requirement": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "7df18caafa55",
+        "9c5641be7fb0",
+        "a8649d695266",
+        "f290d53a5e37"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r08",
+      "requirement": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+      "mode": "hybrid",
+      "retrieved": [
+        "7df18caafa55",
+        "9c5641be7fb0",
+        "f290d53a5e37",
+        "a8649d695266",
+        "ddda83260954"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r01",
+      "requirement": "Strong SQL and Python (pandas) for analysis",
+      "mode": "vector",
+      "retrieved": [
+        "35752931da0c",
+        "ddda83260954",
+        "7df18caafa55",
+        "9ec4ff1dd1c1",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "9ec4ff1dd1c1",
+        "35752931da0c"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r01",
+      "requirement": "Strong SQL and Python (pandas) for analysis",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "35752931da0c",
+        "ae6399a86d09",
+        "9ec4ff1dd1c1",
+        "f290d53a5e37"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "9ec4ff1dd1c1",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r01",
+      "requirement": "Strong SQL and Python (pandas) for analysis",
+      "mode": "hybrid",
+      "retrieved": [
+        "ddda83260954",
+        "35752931da0c",
+        "9ec4ff1dd1c1",
+        "f290d53a5e37",
+        "ae6399a86d09"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "9ec4ff1dd1c1",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r02",
+      "requirement": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+      "mode": "vector",
+      "retrieved": [
+        "4c5bd46d45c7",
+        "fefc0709bbaa",
+        "4fb30d0fe626",
+        "0e032204c913",
+        "a8649d695266"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r02",
+      "requirement": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "fefc0709bbaa",
+        "0e032204c913",
+        "c92f23979edf",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r02",
+      "requirement": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+      "mode": "hybrid",
+      "retrieved": [
+        "fefc0709bbaa",
+        "0e032204c913",
+        "ddda83260954",
+        "c92f23979edf",
+        "4c5bd46d45c7"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r03",
+      "requirement": "Experience building dashboards in a BI tool",
+      "mode": "vector",
+      "retrieved": [
+        "1067330f8fdc",
+        "7df18caafa55",
+        "9ec4ff1dd1c1",
+        "9c5641be7fb0",
+        "91ff75861b63"
+      ],
+      "gold": [
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r03",
+      "requirement": "Experience building dashboards in a BI tool",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "1067330f8fdc",
+        "c92f23979edf",
+        "79ccb3c1250b",
+        "0e032204c913"
+      ],
+      "gold": [
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r03",
+      "requirement": "Experience building dashboards in a BI tool",
+      "mode": "hybrid",
+      "retrieved": [
+        "1067330f8fdc",
+        "7df18caafa55",
+        "9c5641be7fb0",
+        "0e032204c913",
+        "91ff75861b63"
+      ],
+      "gold": [
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r04",
+      "requirement": "Ability to present findings to leadership and influence the roadmap",
+      "mode": "vector",
+      "retrieved": [
+        "91ff75861b63",
+        "4c5bd46d45c7",
+        "1067330f8fdc",
+        "7df18caafa55",
+        "0e032204c913"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r04",
+      "requirement": "Ability to present findings to leadership and influence the roadmap",
+      "mode": "keyword",
+      "retrieved": [
+        "91ff75861b63",
+        "79ccb3c1250b",
+        "0e032204c913",
+        "7df18caafa55",
+        "9c5641be7fb0"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r04",
+      "requirement": "Ability to present findings to leadership and influence the roadmap",
+      "mode": "hybrid",
+      "retrieved": [
+        "91ff75861b63",
+        "0e032204c913",
+        "7df18caafa55",
+        "9c5641be7fb0",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "91ff75861b63"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r05",
+      "requirement": "Degree in a quantitative field such as statistics, economics or computer science",
+      "mode": "vector",
+      "retrieved": [
+        "4093efd30f54",
+        "ddda83260954",
+        "79ccb3c1250b",
+        "35752931da0c",
+        "7df18caafa55"
+      ],
+      "gold": [
+        "4093efd30f54"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r05",
+      "requirement": "Degree in a quantitative field such as statistics, economics or computer science",
+      "mode": "keyword",
+      "retrieved": [
+        "35752931da0c",
+        "4093efd30f54",
+        "a8649d695266",
+        "4c5bd46d45c7"
+      ],
+      "gold": [
+        "4093efd30f54"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r05",
+      "requirement": "Degree in a quantitative field such as statistics, economics or computer science",
+      "mode": "hybrid",
+      "retrieved": [
+        "4093efd30f54",
+        "35752931da0c",
+        "4c5bd46d45c7",
+        "a8649d695266",
+        "ddda83260954"
+      ],
+      "gold": [
+        "4093efd30f54"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r06",
+      "requirement": "Experience with time-series forecasting",
+      "mode": "vector",
+      "retrieved": [
+        "e7629df2d725",
+        "9c5641be7fb0",
+        "79ccb3c1250b",
+        "9ec4ff1dd1c1",
+        "ddda83260954"
+      ],
+      "gold": [
+        "e7629df2d725"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r06",
+      "requirement": "Experience with time-series forecasting",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "e7629df2d725",
+        "79ccb3c1250b",
+        "0e032204c913",
+        "7df18caafa55"
+      ],
+      "gold": [
+        "e7629df2d725"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r06",
+      "requirement": "Experience with time-series forecasting",
+      "mode": "hybrid",
+      "retrieved": [
+        "e7629df2d725",
+        "ddda83260954",
+        "79ccb3c1250b",
+        "9c5641be7fb0",
+        "7df18caafa55"
+      ],
+      "gold": [
+        "e7629df2d725"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r07",
+      "requirement": "Experience with payments or subscription billing data",
+      "mode": "vector",
+      "retrieved": [
+        "ae6399a86d09",
+        "e7629df2d725",
+        "9ec4ff1dd1c1",
+        "1067330f8fdc",
+        "ddda83260954"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r07",
+      "requirement": "Experience with payments or subscription billing data",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "ae6399a86d09",
+        "9c5641be7fb0",
+        "1067330f8fdc",
+        "e7629df2d725"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r07",
+      "requirement": "Experience with payments or subscription billing data",
+      "mode": "hybrid",
+      "retrieved": [
+        "ae6399a86d09",
+        "ddda83260954",
+        "e7629df2d725",
+        "1067330f8fdc",
+        "9ec4ff1dd1c1"
+      ],
+      "gold": [
+        "ae6399a86d09",
+        "1067330f8fdc"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r08",
+      "requirement": "Experience with dbt",
+      "mode": "vector",
+      "retrieved": [
+        "7df18caafa55",
+        "35752931da0c",
+        "91ff75861b63",
+        "79ccb3c1250b",
+        "9ec4ff1dd1c1"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "35752931da0c"
+      ],
+      "recall@5": 0.6667,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r08",
+      "requirement": "Experience with dbt",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "7df18caafa55",
+        "a8649d695266",
+        "79ccb3c1250b",
+        "0e032204c913"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "35752931da0c"
+      ],
+      "recall@5": 0.6667,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "req_id": "r08",
+      "requirement": "Experience with dbt",
+      "mode": "hybrid",
+      "retrieved": [
+        "7df18caafa55",
+        "79ccb3c1250b",
+        "91ff75861b63",
+        "ddda83260954",
+        "9c5641be7fb0"
+      ],
+      "gold": [
+        "7df18caafa55",
+        "a8649d695266",
+        "35752931da0c"
+      ],
+      "recall@5": 0.3333,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r01",
+      "requirement": "4+ years of software engineering experience in Python",
+      "mode": "vector",
+      "retrieved": [
+        "ddda83260954",
+        "35752931da0c",
+        "9ec4ff1dd1c1",
+        "9c5641be7fb0",
+        "4093efd30f54"
+      ],
+      "gold": [
+        "ddda83260954"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r01",
+      "requirement": "4+ years of software engineering experience in Python",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "e7629df2d725",
+        "f290d53a5e37",
+        "79ccb3c1250b",
+        "0e032204c913"
+      ],
+      "gold": [
+        "ddda83260954"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r01",
+      "requirement": "4+ years of software engineering experience in Python",
+      "mode": "hybrid",
+      "retrieved": [
+        "ddda83260954",
+        "79ccb3c1250b",
+        "9c5641be7fb0",
+        "7df18caafa55",
+        "e7629df2d725"
+      ],
+      "gold": [
+        "ddda83260954"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r02",
+      "requirement": "Production experience with Kubernetes and Docker",
+      "mode": "vector",
+      "retrieved": [
+        "7c07e9be5dae",
+        "aadd734eb42e",
+        "c92f23979edf",
+        "e7629df2d725",
+        "35752931da0c"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r02",
+      "requirement": "Production experience with Kubernetes and Docker",
+      "mode": "keyword",
+      "retrieved": [
+        "c92f23979edf",
+        "ddda83260954",
+        "93ee652efa26",
+        "aadd734eb42e",
+        "fefc0709bbaa"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 0.5,
+      "rr": 0.25
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r02",
+      "requirement": "Production experience with Kubernetes and Docker",
+      "mode": "hybrid",
+      "retrieved": [
+        "c92f23979edf",
+        "aadd734eb42e",
+        "7c07e9be5dae",
+        "ddda83260954",
+        "9c5641be7fb0"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r05",
+      "requirement": "Experience monitoring models in production, including drift detection",
+      "mode": "vector",
+      "retrieved": [
+        "f290d53a5e37",
+        "7c07e9be5dae",
+        "9c5641be7fb0",
+        "e7629df2d725",
+        "aadd734eb42e"
+      ],
+      "gold": [
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r05",
+      "requirement": "Experience monitoring models in production, including drift detection",
+      "mode": "keyword",
+      "retrieved": [
+        "f290d53a5e37",
+        "a8649d695266",
+        "aef68fa56e1c",
+        "ddda83260954",
+        "93ee652efa26"
+      ],
+      "gold": [
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r05",
+      "requirement": "Experience monitoring models in production, including drift detection",
+      "mode": "hybrid",
+      "retrieved": [
+        "f290d53a5e37",
+        "a8649d695266",
+        "7c07e9be5dae",
+        "aef68fa56e1c",
+        "9c5641be7fb0"
+      ],
+      "gold": [
+        "f290d53a5e37"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r01",
+      "requirement": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+      "mode": "vector",
+      "retrieved": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "c92f23979edf",
+        "7c07e9be5dae",
+        "35752931da0c"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r01",
+      "requirement": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+      "mode": "keyword",
+      "retrieved": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "aef68fa56e1c",
+        "f290d53a5e37",
+        "35752931da0c"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r01",
+      "requirement": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+      "mode": "hybrid",
+      "retrieved": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c",
+        "f290d53a5e37",
+        "aef68fa56e1c"
+      ],
+      "gold": [
+        "93ee652efa26",
+        "378cfdb8f71a",
+        "35752931da0c"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r02",
+      "requirement": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+      "mode": "vector",
+      "retrieved": [
+        "378cfdb8f71a",
+        "93ee652efa26",
+        "c92f23979edf",
+        "aef68fa56e1c",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "378cfdb8f71a",
+        "93ee652efa26",
+        "aef68fa56e1c",
+        "9ec4ff1dd1c1"
+      ],
+      "recall@5": 0.75,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r02",
+      "requirement": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+      "mode": "keyword",
+      "retrieved": [
+        "378cfdb8f71a",
+        "ddda83260954",
+        "9c5641be7fb0",
+        "9ec4ff1dd1c1",
+        "93ee652efa26"
+      ],
+      "gold": [
+        "378cfdb8f71a",
+        "93ee652efa26",
+        "aef68fa56e1c",
+        "9ec4ff1dd1c1"
+      ],
+      "recall@5": 0.75,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r02",
+      "requirement": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+      "mode": "hybrid",
+      "retrieved": [
+        "378cfdb8f71a",
+        "93ee652efa26",
+        "aef68fa56e1c",
+        "ddda83260954",
+        "9ec4ff1dd1c1"
+      ],
+      "gold": [
+        "378cfdb8f71a",
+        "93ee652efa26",
+        "aef68fa56e1c",
+        "9ec4ff1dd1c1"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r04",
+      "requirement": "Solid Python engineering and experience building APIs",
+      "mode": "vector",
+      "retrieved": [
+        "35752931da0c",
+        "aadd734eb42e",
+        "7c07e9be5dae",
+        "ddda83260954",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r04",
+      "requirement": "Solid Python engineering and experience building APIs",
+      "mode": "keyword",
+      "retrieved": [
+        "ddda83260954",
+        "f290d53a5e37",
+        "c92f23979edf",
+        "79ccb3c1250b",
+        "0e032204c913"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "req_id": "r04",
+      "requirement": "Solid Python engineering and experience building APIs",
+      "mode": "hybrid",
+      "retrieved": [
+        "ddda83260954",
+        "79ccb3c1250b",
+        "35752931da0c",
+        "9c5641be7fb0",
+        "c92f23979edf"
+      ],
+      "gold": [
+        "aadd734eb42e",
+        "7c07e9be5dae"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "req_id": "r07",
+      "requirement": "Experience with mobile A/B testing",
+      "mode": "vector",
+      "retrieved": [
+        "fefc0709bbaa",
+        "0e032204c913",
+        "4fb30d0fe626",
+        "aef68fa56e1c",
+        "4c5bd46d45c7"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "req_id": "r07",
+      "requirement": "Experience with mobile A/B testing",
+      "mode": "keyword",
+      "retrieved": [
+        "fefc0709bbaa",
+        "0e032204c913",
+        "ddda83260954",
+        "7df18caafa55",
+        "35752931da0c"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    },
+    {
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "req_id": "r07",
+      "requirement": "Experience with mobile A/B testing",
+      "mode": "hybrid",
+      "retrieved": [
+        "fefc0709bbaa",
+        "0e032204c913",
+        "4fb30d0fe626",
+        "7df18caafa55",
+        "79ccb3c1250b"
+      ],
+      "gold": [
+        "fefc0709bbaa",
+        "0e032204c913"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0
+    }
+  ]
+}

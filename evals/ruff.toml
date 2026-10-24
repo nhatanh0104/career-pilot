@@ -1,0 +1,3 @@
+# Same rules as the backend; `app` and `evals` are both first-party here.
+extend = "../backend/pyproject.toml"
+src = ["../backend", ".."]

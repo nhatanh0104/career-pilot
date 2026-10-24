@@ -79,6 +79,9 @@ def test_query_uses_query_input_type() -> None:
     assert len(embedder.embed_query("python")) == EMBEDDING_DIM
     assert seen == ["query"]
 
+    assert len(embedder.embed_queries(["python", "sql"])) == 2
+    assert seen == ["query", "query"]
+
 
 def test_retries_429_using_retry_after() -> None:
     responses = iter(
