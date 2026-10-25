@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed dev lint format test check
+.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval dev lint format test check
 
 install:
 	cd backend && uv sync
@@ -22,14 +22,25 @@ revision:
 embed:
 	cd backend && uv run python -m app.ingestion.embed
 
+# Evals (manual, non-deterministic; never in CI). They use a throwaway <db>_eval database.
+# Export chunks with stable keys to label gold evidence from (see evals/README.md).
+eval-chunks:
+	cd backend && PYTHONPATH=.. uv run python -m evals.export_chunks
+
+# Needs VOYAGE_API_KEY; writes evals/results/retrieval_v0.json. Extra flags: make eval-retrieval a="--k 10"
+eval-retrieval:
+	cd backend && PYTHONPATH=.. uv run python -m evals.retrieval $(a)
+
+eval: eval-retrieval
+
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
 
 lint:
-	cd backend && uv run ruff check . && uv run ruff format --check .
+	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals
 
 format:
-	cd backend && uv run ruff check --fix . && uv run ruff format .
+	cd backend && uv run ruff check --fix . ../evals && uv run ruff format . ../evals
 
 test:
 	cd backend && uv run pytest

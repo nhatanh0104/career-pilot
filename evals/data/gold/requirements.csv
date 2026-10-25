@@ -1,0 +1,39 @@
+jd_id,req_id,text,priority,category
+jd01,r01,2+ years of professional experience with Python and SQL,must,experience_years
+jd01,r02,Hands-on experience training and evaluating supervised models with scikit-learn or similar,must,ml
+jd01,r03,Experience designing or analyzing A/B tests,must,practice
+jd01,r04,Familiarity with a workflow orchestrator such as Airflow or Dagster,must,infra
+jd01,r05,Good communication with non-technical stakeholders,must,soft
+jd01,r06,Experience with deep learning frameworks such as PyTorch,nice,ml
+jd01,r07,Experience with Docker and serving models behind an API,nice,infra
+jd01,r08,"Exposure to a cloud data warehouse (BigQuery, Snowflake)",nice,data
+jd02,r01,Strong SQL and Python (pandas) for analysis,must,language
+jd02,r02,"Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",must,practice
+jd02,r03,Experience building dashboards in a BI tool,must,data
+jd02,r04,Ability to present findings to leadership and influence the roadmap,must,soft
+jd02,r05,"Degree in a quantitative field such as statistics, economics or computer science",must,education
+jd02,r06,Experience with time-series forecasting,nice,ml
+jd02,r07,Experience with payments or subscription billing data,nice,domain
+jd02,r08,Experience with dbt,nice,data
+jd03,r01,4+ years of software engineering experience in Python,must,experience_years
+jd03,r02,Production experience with Kubernetes and Docker,must,infra
+jd03,r03,Experience with infrastructure as code (Terraform),must,infra
+jd03,r04,Experience with a model registry and experiment tracking (MLflow or similar),must,ml
+jd03,r05,"Experience monitoring models in production, including drift detection",must,ml
+jd03,r06,Experience building CI/CD pipelines for model training and deployment,must,practice
+jd03,r07,Experience with GPU inference serving,nice,infra
+jd03,r08,Background in healthcare or other regulated industries,nice,domain
+jd04,r01,Experience fine-tuning transformer models with Hugging Face or PyTorch,must,ml
+jd04,r02,"Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",must,ml
+jd04,r03,Experience building LLM applications with retrieval (RAG) and prompt design,must,ml
+jd04,r04,Solid Python engineering and experience building APIs,must,language
+jd04,r05,Experience with multi-label classification,nice,ml
+jd04,r06,Experience with vector databases or embedding search,nice,ml
+jd04,r07,Published research or open-source contributions in NLP,nice,domain
+jd05,r01,5+ years of iOS development with Swift,must,experience_years
+jd05,r02,Deep experience with SwiftUI and UIKit,must,framework
+jd05,r03,Experience with HealthKit or other Apple frameworks,must,framework
+jd05,r04,Experience shipping apps to the App Store and managing releases,must,practice
+jd05,r05,Experience mentoring engineers,must,soft
+jd05,r06,Experience with Core ML for on-device models,nice,ml
+jd05,r07,Experience with mobile A/B testing,nice,practice

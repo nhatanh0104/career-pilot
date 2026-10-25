@@ -68,6 +68,10 @@ class VoyageEmbedder:
     def embed_query(self, text: str) -> list[float]:
         return self._embed([text], "query")[0]
 
+    def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        """Many queries in batched requests (evals; the API embeds one query at a time)."""
+        return self._embed(texts, "query")
+
     def _embed(self, texts: Sequence[str], input_type: InputType) -> list[list[float]]:
         vectors: list[list[float]] = []
         for start in range(0, len(texts), BATCH_SIZE):

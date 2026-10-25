@@ -1,0 +1,10 @@
+[
+  {"id": "jd01", "file": "jd01.md", "company": "Cartwheel Retail", "title": "Machine Learning Engineer (Junior)", "bucket": "well", "labeled": true, "source": "synthetic"},
+  {"id": "jd02", "file": "jd02.md", "company": "Lumen Payments", "title": "Product Data Scientist", "bucket": "well", "labeled": true, "source": "synthetic"},
+  {"id": "jd03", "file": "jd03.md", "company": "Northwind Health", "title": "MLOps Engineer", "bucket": "stretch", "labeled": true, "source": "synthetic"},
+  {"id": "jd04", "file": "jd04.md", "company": "Quillmark", "title": "NLP Engineer", "bucket": "stretch", "labeled": true, "source": "synthetic"},
+  {"id": "jd05", "file": "jd05.md", "company": "Tidepool Fitness", "title": "Senior iOS Engineer", "bucket": "mismatch", "labeled": true, "source": "synthetic"},
+  {"id": "jd06", "file": "jd06.md", "company": "Harvest Lane", "title": "Analytics Engineer", "bucket": "well", "labeled": false, "source": "synthetic"},
+  {"id": "jd07", "file": "jd07.md", "company": "Railhop", "title": "Data Engineer, Streaming", "bucket": "stretch", "labeled": false, "source": "synthetic"},
+  {"id": "jd08", "file": "jd08.md", "company": "Pallet & Co", "title": "Frontend Engineer", "bucket": "mismatch", "labeled": false, "source": "synthetic"}
+]
