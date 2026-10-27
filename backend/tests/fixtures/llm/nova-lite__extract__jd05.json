@@ -1,0 +1,63 @@
+{
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_HAQ7BrbhcGA7h3oZyxegZ5",
+            "name": "submit_result",
+            "input": {
+              "requirements": [
+                {
+                  "text": "5+ years of iOS development with Swift.",
+                  "priority": "must",
+                  "category": "experience_years"
+                },
+                {
+                  "text": "Deep experience with SwiftUI and UIKit.",
+                  "priority": "must",
+                  "category": "framework"
+                },
+                {
+                  "text": "Experience with HealthKit or other Apple frameworks.",
+                  "priority": "must",
+                  "category": "framework"
+                },
+                {
+                  "text": "Experience shipping apps to the App Store and managing releases.",
+                  "priority": "must",
+                  "category": "practice"
+                },
+                {
+                  "text": "Experience mentoring engineers.",
+                  "priority": "must",
+                  "category": "soft"
+                },
+                {
+                  "text": "Experience with Core ML for on-device models.",
+                  "priority": "nice",
+                  "category": "ml"
+                },
+                {
+                  "text": "Experience with mobile A/B testing.",
+                  "priority": "nice",
+                  "category": "practice"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1086,
+    "outputTokens": 191,
+    "totalTokens": 1277
+  },
+  "metrics": {
+    "latencyMs": 1226
+  }
+}

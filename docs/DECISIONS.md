@@ -1,0 +1,71 @@
+# Decisions
+
+Dated records of choices that shape the system, with the data behind them. Newest first.
+
+## 2026-10-27 · LLM: Amazon Nova Lite on Bedrock (Converse API)
+
+**Decision.** `MODEL_MAIN = MODEL_JUDGE = us.amazon.nova-lite-v1:0` (cross-region inference
+profile, us-east-1), called through the Bedrock **Converse API** (`boto3`), with structured
+output as one forced tool call validated by Pydantic. Per-route changes wait for eval data.
+
+**Candidates.** These are the models the project's IAM user can invoke in us-east-1, checked
+with a `converse` call on 2026-10-27. Claude 5 models are not enabled on this account.
+
+| Model (ID) | $/1M in · out | Sold by | Notes |
+|---|---|---|---|
+| Nova Lite (`us.amazon.nova-lite-v1:0`) | 0.06 · 0.24 | AWS | prompt caching, cache writes free |
+| Nova Pro (`us.amazon.nova-pro-v1:0`) | 0.80 · 3.20 | AWS | |
+| Nova 2 Lite (`global.amazon.nova-2-lite-v1:0`) | 0.30 · 2.50 | AWS | `us.` profile is 10% more |
+| Claude Haiku 4.5 (`global.anthropic.claude-haiku-4-5-20251001-v1:0`) | 1.00 · 5.00 | AWS Marketplace | credits may not cover it |
+
+Prices come from the AWS Price List API (us-east-1) and are kept in `app/llm/pricing.py`.
+
+**Test.** `make eval-extraction` (prompt `extract_requirements.v1`): 5 labeled JDs × 2 runs ×
+4 models, scored against the gold requirements (`evals/results/extraction_v1.json`). The
+decision rule was written into `evals/README.md` before the run.
+
+| Model | schema-valid (1st try) | P | R | F1 | priority acc | category acc | p50 / p95 ms | $/call |
+|---|---|---|---|---|---|---|---|---|
+| **Nova Lite** | 1.00 (1.00) | 0.97 | 0.97 | 0.97 | 1.00 | 0.91 | 1912 / 3090 | **0.00012** |
+| Nova Pro | 1.00 (1.00) | 0.93 | 0.97 | 0.95 | 1.00 | 0.89 | 2043 / 2655 | 0.00162 |
+| Nova 2 Lite | 1.00 (1.00) | 1.00 | 0.97 | **0.99** | 1.00 | 0.84 | 1314 / 1983 | 0.00102 |
+| Claude Haiku 4.5 | 1.00 (1.00) | 0.95 | 1.00 | 0.97 | 1.00 | 0.87 | 2338 / 2452 | 0.00315 |
+
+All four pass the schema gate and are within 0.05 F1 of the best (Nova 2 Lite, 0.99), so the
+rule picks the cheapest: **Nova Lite**, about 8× cheaper than Nova 2 Lite and 26× cheaper than
+Haiku. The whole comparison cost $0.059.
+
+**Why not the others.**
+- Nova 2 Lite: the best F1 and the lowest latency, but the gain is within noise (38 gold requirements, scored
+  twice) and it costs 8× more. It's the first challenger to re-test (see below).
+- Nova Pro: no better than Lite here, at 13× the cost. Once it listed jd05's responsibilities
+  as requirements.
+- Claude Haiku 4.5: no quality gain on this task at 26× the cost. It's sold through AWS
+  Marketplace, so promotional credits may not cover it.
+
+**Caveats (read before trusting this).**
+- Extraction on these synthetic JDs is easy: every model scores ≥ 0.95 F1, so this test mostly
+  separates models on cost and latency, not on quality. The hard calls (D7 batched match with
+  citations, the cover-letter verifier, the coach's tool loop) haven't been tested yet.
+  **Re-run the comparison on D7's match call with Nova 2 Lite as challenger**, and switch if
+  match quality differs by more than noise. D17 ablation F covers per-route models.
+- Credit coverage wasn't confirmed from the console: the project's IAM user has no Billing
+  access. Nova models are first-party AWS services. Check the credit's "applicable products"
+  before relying on it.
+- Nova Lite's category accuracy (0.91) means its `category` label will sometimes be wrong. It's
+  a display/grouping field and doesn't feed the score.
+
+**Cost estimate** (PLAN §5). Extraction is about 1.1k input and 220 output tokens, $0.00012.
+A fit analysis (extraction plus one batched match call of about 6k input and 1.5k output
+tokens) comes to under **$0.001** on Nova Lite. A full eval run of about 90 calls is under $0.10. The
+$5 `DAILY_COST_CAP_USD` is far above expected use. Even on Haiku, an analysis would be about
+$0.015.
+
+**Implementation notes.**
+- All four models accept a named `toolChoice`, so there's a single structured-output path.
+- Converse reports `inputTokens` without cache reads/writes (`cacheRead/WriteInputTokens` are
+  separate); `cost_usd` prices each one.
+- botocore's own retries are off; `LLM.parse` retries throttling/5xx/timeouts so each attempt
+  gets an `llm_calls` row.
+- If a Claude model is chosen later, add an `AnthropicBedrockMantle` backend behind
+  `LLMBackend` (see CLAUDE.md). The IAM policy then needs the Mantle actions as well.

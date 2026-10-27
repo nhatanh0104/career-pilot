@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval dev lint format test check
+.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval-extraction eval dev lint format test check
 
 install:
 	cd backend && uv sync
@@ -31,7 +31,13 @@ eval-chunks:
 eval-retrieval:
 	cd backend && PYTHONPATH=.. uv run python -m evals.retrieval $(a)
 
-eval: eval-retrieval
+# Needs AWS credentials (Bedrock) + VOYAGE_API_KEY; writes evals/results/extraction_v1.json.
+# Without m=, runs MODEL_MAIN from backend/.env.
+# Usage: make eval-extraction m="us.amazon.nova-lite-v1:0 global.amazon.nova-2-lite-v1:0" a="--runs 2"
+eval-extraction:
+	cd backend && PYTHONPATH=.. uv run python -m evals.extraction $(if $(m),--models $(m)) $(a)
+
+eval: eval-retrieval eval-extraction
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
