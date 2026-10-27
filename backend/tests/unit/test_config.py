@@ -31,3 +31,13 @@ def test_models_are_unset_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert settings.model_main == ""
     assert settings.model_judge == ""
+
+
+def test_llm_limits_have_defaults_and_read_the_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MAX_JD_CHARS", "2000")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.max_jd_chars == 2000
+    assert settings.llm_max_retries == 3
+    assert settings.llm_timeout_s == 60.0

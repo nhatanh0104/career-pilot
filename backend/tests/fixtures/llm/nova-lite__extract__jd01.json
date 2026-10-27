@@ -1,0 +1,68 @@
+{
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_2bhvdLIsFEM3vgXKUH06mG",
+            "name": "submit_result",
+            "input": {
+              "requirements": [
+                {
+                  "text": "2+ years of professional experience with Python and SQL.",
+                  "priority": "must",
+                  "category": "experience_years"
+                },
+                {
+                  "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+                  "priority": "must",
+                  "category": "ml"
+                },
+                {
+                  "text": "Experience designing or analyzing A/B tests.",
+                  "priority": "must",
+                  "category": "practice"
+                },
+                {
+                  "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+                  "priority": "must",
+                  "category": "infra"
+                },
+                {
+                  "text": "Good communication with non-technical stakeholders.",
+                  "priority": "must",
+                  "category": "soft"
+                },
+                {
+                  "text": "Experience with deep learning frameworks such as PyTorch.",
+                  "priority": "nice",
+                  "category": "ml"
+                },
+                {
+                  "text": "Experience with Docker and serving models behind an API.",
+                  "priority": "nice",
+                  "category": "infra"
+                },
+                {
+                  "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+                  "priority": "nice",
+                  "category": "data"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1151,
+    "outputTokens": 243,
+    "totalTokens": 1394
+  },
+  "metrics": {
+    "latencyMs": 2079
+  }
+}

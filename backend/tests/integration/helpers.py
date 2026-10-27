@@ -13,6 +13,7 @@ from app.config import Settings, get_settings
 from app.db import get_db
 from app.deps import get_current_user_id
 from app.embeddings.voyage import Embedder, EmbeddingError, get_embedder
+from app.llm import LLM, get_llm
 from app.main import create_app
 from app.models import EMBEDDING_DIM
 
@@ -57,10 +58,14 @@ def _bag_of_words(text: str) -> list[float]:
 
 
 def make_client(
-    engine: Engine, user_id: uuid.UUID, embedder: Embedder | None = None, **settings: object
+    engine: Engine,
+    user_id: uuid.UUID,
+    embedder: Embedder | None = None,
+    llm: LLM | None = None,
+    **settings: object,
 ) -> TestClient:
-    """An app wired to the test database. `embedder=None` means no Voyage key configured;
-    the real Voyage client is never used in tests."""
+    """An app wired to the test database. `embedder=None` / `llm=None` mean no Voyage key /
+    no model configured; the real Voyage and Bedrock clients are never used in tests."""
     app = create_app()
     make_session = sessionmaker(engine, expire_on_commit=False)
 
@@ -71,6 +76,7 @@ def make_client(
     app.dependency_overrides[get_db] = override_db
     app.dependency_overrides[get_current_user_id] = lambda: user_id
     app.dependency_overrides[get_embedder] = lambda: embedder
+    app.dependency_overrides[get_llm] = lambda: llm
     if settings:
         app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None, **settings)
     return TestClient(app)

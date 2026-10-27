@@ -1,0 +1,4370 @@
+{
+  "eval": "extraction",
+  "version": "v1",
+  "created_at": "2026-10-27T06:18:48+00:00",
+  "git_sha": "125bdba",
+  "data_hash": "d218cb90dace91d2",
+  "prompt_version": "extract_requirements.v1",
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0",
+      "us.amazon.nova-pro-v1:0",
+      "global.amazon.nova-2-lite-v1:0",
+      "global.anthropic.claude-haiku-4-5-20251001-v1:0"
+    ],
+    "jds": [
+      "jd01",
+      "jd02",
+      "jd03",
+      "jd04",
+      "jd05"
+    ],
+    "runs": 2,
+    "match": "greedy one-to-one, cosine >= threshold",
+    "threshold": 0.85,
+    "embedding_model": "voyage-3.5",
+    "region": "us-east-1",
+    "fake_llm": false
+  },
+  "n_gold": {
+    "jd01": 8,
+    "jd02": 8,
+    "jd03": 8,
+    "jd04": 7,
+    "jd05": 7
+  },
+  "decision": {
+    "passed_gate": [
+      "global.amazon.nova-2-lite-v1:0",
+      "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "us.amazon.nova-lite-v1:0",
+      "us.amazon.nova-pro-v1:0"
+    ],
+    "best_f1": 0.9867,
+    "within_margin": [
+      "us.amazon.nova-lite-v1:0",
+      "global.amazon.nova-2-lite-v1:0",
+      "us.amazon.nova-pro-v1:0",
+      "global.anthropic.claude-haiku-4-5-20251001-v1:0"
+    ],
+    "choice": "us.amazon.nova-lite-v1:0"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n_calls": 10,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "precision": 0.9737,
+      "recall": 0.9737,
+      "f1": 0.9737,
+      "priority_accuracy": 1.0,
+      "category_accuracy": 0.9054,
+      "mean_predicted": 7.6,
+      "latency_ms_p50": 1912,
+      "latency_ms_p95": 3090,
+      "mean_input_tokens": 1112.8,
+      "mean_output_tokens": 216.8,
+      "mean_cost_usd": 0.000119,
+      "total_cost_usd": 0.001187
+    },
+    "us.amazon.nova-pro-v1:0": {
+      "n_calls": 10,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "precision": 0.925,
+      "recall": 0.9737,
+      "f1": 0.9487,
+      "priority_accuracy": 1.0,
+      "category_accuracy": 0.8919,
+      "mean_predicted": 8.0,
+      "latency_ms_p50": 2043,
+      "latency_ms_p95": 2655,
+      "mean_input_tokens": 1112.8,
+      "mean_output_tokens": 229.4,
+      "mean_cost_usd": 0.001624,
+      "total_cost_usd": 0.016241
+    },
+    "global.amazon.nova-2-lite-v1:0": {
+      "n_calls": 10,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "precision": 1.0,
+      "recall": 0.9737,
+      "f1": 0.9867,
+      "priority_accuracy": 1.0,
+      "category_accuracy": 0.8378,
+      "mean_predicted": 7.4,
+      "latency_ms_p50": 1314,
+      "latency_ms_p95": 1983,
+      "mean_input_tokens": 1595,
+      "mean_output_tokens": 215.2,
+      "mean_cost_usd": 0.001017,
+      "total_cost_usd": 0.010166
+    },
+    "global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "n_calls": 10,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "precision": 0.95,
+      "recall": 1.0,
+      "f1": 0.9744,
+      "priority_accuracy": 1.0,
+      "category_accuracy": 0.8684,
+      "mean_predicted": 8.0,
+      "latency_ms_p50": 2338,
+      "latency_ms_p95": 2452,
+      "mean_input_tokens": 1445,
+      "mean_output_tokens": 341.4,
+      "mean_cost_usd": 0.003152,
+      "total_cost_usd": 0.03152
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3090,
+      "input_tokens": 1151,
+      "output_tokens": 243,
+      "cost_usd": 0.000127,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "gold_id": "r08",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API.",
+          "gold_id": "r07",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch.",
+          "gold_id": "r06",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders.",
+          "gold_id": "r05",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests.",
+          "gold_id": "r03",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1912,
+      "input_tokens": 1151,
+      "output_tokens": 243,
+      "cost_usd": 0.000127,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "gold_id": "r08",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API.",
+          "gold_id": "r07",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch.",
+          "gold_id": "r06",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders.",
+          "gold_id": "r05",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests.",
+          "gold_id": "r03",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong Python (pandas) skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "infra"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2091,
+      "input_tokens": 1117,
+      "output_tokens": 245,
+      "cost_usd": 0.000126,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong Python (pandas) skills for analysis",
+          "gold_id": "r01",
+          "sim": 0.938
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.925
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2023,
+      "input_tokens": 1117,
+      "output_tokens": 243,
+      "cost_usd": 0.000125,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 0.95
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.906
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1520,
+      "input_tokens": 1101,
+      "output_tokens": 195,
+      "cost_usd": 0.000113,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2003,
+      "input_tokens": 1101,
+      "output_tokens": 195,
+      "cost_usd": 0.000113,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "ml"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1734,
+      "input_tokens": 1109,
+      "output_tokens": 211,
+      "cost_usd": 0.000117,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "ml"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1957,
+      "input_tokens": 1109,
+      "output_tokens": 211,
+      "cost_usd": 0.000117,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1470,
+      "input_tokens": 1086,
+      "output_tokens": 191,
+      "cost_usd": 0.000111,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases.",
+          "gold_id": "r04",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience mentoring engineers.",
+          "gold_id": "r05",
+          "sim": 0.993
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift.",
+          "gold_id": "r01",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience with mobile A/B testing.",
+          "gold_id": "r07",
+          "sim": 0.99
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models.",
+          "gold_id": "r06",
+          "sim": 0.985
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1620,
+      "input_tokens": 1086,
+      "output_tokens": 191,
+      "cost_usd": 0.000111,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases.",
+          "gold_id": "r04",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience mentoring engineers.",
+          "gold_id": "r05",
+          "sim": 0.993
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift.",
+          "gold_id": "r01",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience with mobile A/B testing.",
+          "gold_id": "r07",
+          "sim": 0.99
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models.",
+          "gold_id": "r06",
+          "sim": 0.985
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd01",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2401,
+      "input_tokens": 1151,
+      "output_tokens": 243,
+      "cost_usd": 0.001698,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "gold_id": "r08",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API.",
+          "gold_id": "r07",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch.",
+          "gold_id": "r06",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders.",
+          "gold_id": "r05",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests.",
+          "gold_id": "r03",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd01",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Professional experience with Python.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Professional experience with SQL.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch.",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2655,
+      "input_tokens": 1151,
+      "output_tokens": 294,
+      "cost_usd": 0.001862,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake).",
+          "gold_id": "r08",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster.",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API.",
+          "gold_id": "r07",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch.",
+          "gold_id": "r06",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders.",
+          "gold_id": "r05",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests.",
+          "gold_id": "r03",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Professional experience with Python.",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.928
+          }
+        },
+        {
+          "text": "Professional experience with SQL.",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.917
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd02",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL and Python (pandas) for analysis.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool.",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science.",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with payments or subscription billing data.",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt.",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2043,
+      "input_tokens": 1117,
+      "output_tokens": 224,
+      "cost_usd": 0.00161,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science.",
+          "gold_id": "r05",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience with dbt.",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Strong SQL and Python (pandas) for analysis.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap.",
+          "gold_id": "r04",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls.",
+          "gold_id": "r02",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Experience with time-series forecasting.",
+          "gold_id": "r06",
+          "sim": 0.979
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd02",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL and Python (pandas) for analysis.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool.",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science.",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with payments or subscription billing data.",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt.",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2270,
+      "input_tokens": 1117,
+      "output_tokens": 224,
+      "cost_usd": 0.00161,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science.",
+          "gold_id": "r05",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience with dbt.",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Strong SQL and Python (pandas) for analysis.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap.",
+          "gold_id": "r04",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls.",
+          "gold_id": "r02",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Experience with time-series forecasting.",
+          "gold_id": "r06",
+          "sim": 0.979
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd03",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform).",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar).",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries.",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1909,
+      "input_tokens": 1101,
+      "output_tokens": 197,
+      "cost_usd": 0.001511,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar).",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform).",
+          "gold_id": "r03",
+          "sim": 0.999
+        },
+        {
+          "predicted": "4+ years of software engineering experience in Python.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection.",
+          "gold_id": "r05",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries.",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience with GPU inference serving.",
+          "gold_id": "r07",
+          "sim": 0.993
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker.",
+          "gold_id": "r02",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd03",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform).",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar).",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries.",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1880,
+      "input_tokens": 1101,
+      "output_tokens": 197,
+      "cost_usd": 0.001511,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar).",
+          "gold_id": "r04",
+          "sim": 0.999
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform).",
+          "gold_id": "r03",
+          "sim": 0.999
+        },
+        {
+          "predicted": "4+ years of software engineering experience in Python.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection.",
+          "gold_id": "r05",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries.",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Experience with GPU inference serving.",
+          "gold_id": "r07",
+          "sim": 0.993
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker.",
+          "gold_id": "r02",
+          "sim": 0.993
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd04",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "ml"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1971,
+      "input_tokens": 1109,
+      "output_tokens": 211,
+      "cost_usd": 0.001562,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd04",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "ml"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1982,
+      "input_tokens": 1109,
+      "output_tokens": 211,
+      "cost_usd": 0.001562,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd05",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2240,
+      "input_tokens": 1086,
+      "output_tokens": 191,
+      "cost_usd": 0.00148,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases.",
+          "gold_id": "r04",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience mentoring engineers.",
+          "gold_id": "r05",
+          "sim": 0.993
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift.",
+          "gold_id": "r01",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience with mobile A/B testing.",
+          "gold_id": "r07",
+          "sim": 0.99
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models.",
+          "gold_id": "r06",
+          "sim": 0.985
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-pro-v1:0",
+      "jd_id": "jd05",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks.",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience mentoring engineers.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing.",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Improve app performance, startup time and battery use.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Integrate with HealthKit and Apple Watch.",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Mentor other mobile engineers and review their code.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Build new features in Swift and SwiftUI.",
+          "priority": "must",
+          "category": "language"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2474,
+      "input_tokens": 1086,
+      "output_tokens": 302,
+      "cost_usd": 0.001835,
+      "n_predicted": 11,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.6363636363636364,
+      "recall": 1.0,
+      "f1": 0.7777777777777778,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases.",
+          "gold_id": "r04",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience mentoring engineers.",
+          "gold_id": "r05",
+          "sim": 0.993
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift.",
+          "gold_id": "r01",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience with mobile A/B testing.",
+          "gold_id": "r07",
+          "sim": 0.99
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models.",
+          "gold_id": "r06",
+          "sim": 0.985
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Improve app performance, startup time and battery use.",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.793
+          }
+        },
+        {
+          "text": "Integrate with HealthKit and Apple Watch.",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.888
+          }
+        },
+        {
+          "text": "Mentor other mobile engineers and review their code.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.868
+          }
+        },
+        {
+          "text": "Build new features in Swift and SwiftUI.",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.882
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1912,
+      "input_tokens": 1631,
+      "output_tokens": 240,
+      "cost_usd": 0.001089,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1344,
+      "input_tokens": 1631,
+      "output_tokens": 240,
+      "cost_usd": 0.001089,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL and Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1314,
+      "input_tokens": 1599,
+      "output_tokens": 228,
+      "cost_usd": 0.00105,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Strong SQL and Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL and Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1983,
+      "input_tokens": 1599,
+      "output_tokens": 228,
+      "cost_usd": 0.00105,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Strong SQL and Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1181,
+      "input_tokens": 1585,
+      "output_tokens": 200,
+      "cost_usd": 0.000976,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1943,
+      "input_tokens": 1585,
+      "output_tokens": 200,
+      "cost_usd": 0.000976,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1288,
+      "input_tokens": 1589,
+      "output_tokens": 213,
+      "cost_usd": 0.001009,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with multi-label classification",
+          "gold_id": "r05",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1388,
+      "input_tokens": 1589,
+      "output_tokens": 213,
+      "cost_usd": 0.001009,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with multi-label classification",
+          "gold_id": "r05",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1155,
+      "input_tokens": 1571,
+      "output_tokens": 195,
+      "cost_usd": 0.000959,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1178,
+      "input_tokens": 1571,
+      "output_tokens": 195,
+      "cost_usd": 0.000959,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd01",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Workflow orchestration with Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Cloud data warehouse experience (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1855,
+      "input_tokens": 1490,
+      "output_tokens": 348,
+      "cost_usd": 0.00323,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Cloud data warehouse experience (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 0.955
+        },
+        {
+          "predicted": "Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 0.953
+        },
+        {
+          "predicted": "Designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 0.927
+        },
+        {
+          "predicted": "Communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 0.924
+        },
+        {
+          "predicted": "Workflow orchestration with Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 0.917
+        },
+        {
+          "predicted": "Deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 0.915
+        },
+        {
+          "predicted": "Training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 0.911
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd01",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Workflow orchestration with Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Cloud data warehouse experience (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2340,
+      "input_tokens": 1490,
+      "output_tokens": 348,
+      "cost_usd": 0.00323,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Cloud data warehouse experience (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 0.955
+        },
+        {
+          "predicted": "Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 0.953
+        },
+        {
+          "predicted": "Designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 0.927
+        },
+        {
+          "predicted": "Communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 0.924
+        },
+        {
+          "predicted": "Workflow orchestration with Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 0.917
+        },
+        {
+          "predicted": "Deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 0.915
+        },
+        {
+          "predicted": "Training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 0.911
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd02",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "framework"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2346,
+      "input_tokens": 1453,
+      "output_tokens": 377,
+      "cost_usd": 0.003338,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 0.942
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.906
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd02",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "framework"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2392,
+      "input_tokens": 1453,
+      "output_tokens": 377,
+      "cost_usd": 0.003338,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 0.942
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.906
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd03",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Infrastructure as code with Terraform",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Monitoring models in production for data drift and prediction quality",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "CI/CD pipelines for model training and deployment",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2338,
+      "input_tokens": 1426,
+      "output_tokens": 336,
+      "cost_usd": 0.003106,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "GPU inference serving",
+          "gold_id": "r07",
+          "sim": 0.959
+        },
+        {
+          "predicted": "Model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 0.942
+        },
+        {
+          "predicted": "CI/CD pipelines for model training and deployment",
+          "gold_id": "r06",
+          "sim": 0.939
+        },
+        {
+          "predicted": "Monitoring models in production for data drift and prediction quality",
+          "gold_id": "r05",
+          "sim": 0.931
+        },
+        {
+          "predicted": "Infrastructure as code with Terraform",
+          "gold_id": "r03",
+          "sim": 0.927
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd03",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Infrastructure as code with Terraform",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Monitoring models in production for data drift and prediction quality",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "CI/CD pipelines for model training and deployment",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1842,
+      "input_tokens": 1426,
+      "output_tokens": 336,
+      "cost_usd": 0.003106,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "GPU inference serving",
+          "gold_id": "r07",
+          "sim": 0.959
+        },
+        {
+          "predicted": "Model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 0.942
+        },
+        {
+          "predicted": "CI/CD pipelines for model training and deployment",
+          "gold_id": "r06",
+          "sim": 0.939
+        },
+        {
+          "predicted": "Monitoring models in production for data drift and prediction quality",
+          "gold_id": "r05",
+          "sim": 0.931
+        },
+        {
+          "predicted": "Infrastructure as code with Terraform",
+          "gold_id": "r03",
+          "sim": 0.927
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd04",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Fine-tune transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Understand evaluation metrics for classification (precision, recall, F1)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with labeled data quality and annotation workflows",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Build LLM applications with retrieval-augmented generation (RAG) and prompt design",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and building APIs",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Multi-label classification experience",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Vector databases or embedding search experience",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2347,
+      "input_tokens": 1441,
+      "output_tokens": 350,
+      "cost_usd": 0.003191,
+      "n_predicted": 8,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Published research or open-source contributions in NLP",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Multi-label classification experience",
+          "gold_id": "r05",
+          "sim": 0.981
+        },
+        {
+          "predicted": "Fine-tune transformer models with Hugging Face or PyTorch",
+          "gold_id": "r01",
+          "sim": 0.977
+        },
+        {
+          "predicted": "Build LLM applications with retrieval-augmented generation (RAG) and prompt design",
+          "gold_id": "r03",
+          "sim": 0.948
+        },
+        {
+          "predicted": "Vector databases or embedding search experience",
+          "gold_id": "r06",
+          "sim": 0.934
+        },
+        {
+          "predicted": "Understand evaluation metrics for classification (precision, recall, F1)",
+          "gold_id": "r02",
+          "sim": 0.933
+        },
+        {
+          "predicted": "Solid Python engineering and building APIs",
+          "gold_id": "r04",
+          "sim": 0.9
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Experience with labeled data quality and annotation workflows",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.857
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd04",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Fine-tune transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Understand evaluation metrics for classification (precision, recall, F1)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with labeled data quality and annotation workflows",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Build LLM applications with retrieval-augmented generation (RAG) and prompt design",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and building APIs",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Multi-label classification experience",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Vector databases or embedding search experience",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2452,
+      "input_tokens": 1441,
+      "output_tokens": 350,
+      "cost_usd": 0.003191,
+      "n_predicted": 8,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Published research or open-source contributions in NLP",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Multi-label classification experience",
+          "gold_id": "r05",
+          "sim": 0.981
+        },
+        {
+          "predicted": "Fine-tune transformer models with Hugging Face or PyTorch",
+          "gold_id": "r01",
+          "sim": 0.977
+        },
+        {
+          "predicted": "Build LLM applications with retrieval-augmented generation (RAG) and prompt design",
+          "gold_id": "r03",
+          "sim": 0.948
+        },
+        {
+          "predicted": "Vector databases or embedding search experience",
+          "gold_id": "r06",
+          "sim": 0.934
+        },
+        {
+          "predicted": "Understand evaluation metrics for classification (precision, recall, F1)",
+          "gold_id": "r02",
+          "sim": 0.933
+        },
+        {
+          "predicted": "Solid Python engineering and building APIs",
+          "gold_id": "r04",
+          "sim": 0.9
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Experience with labeled data quality and annotation workflows",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.857
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd05",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1985,
+      "input_tokens": 1415,
+      "output_tokens": 296,
+      "cost_usd": 0.002895,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "jd_id": "jd05",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2095,
+      "input_tokens": 1415,
+      "output_tokens": 296,
+      "cost_usd": 0.002895,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    }
+  ]
+}

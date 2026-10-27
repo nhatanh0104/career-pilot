@@ -1,5 +1,7 @@
-"""Retrieval metrics. Pure functions over ranked lists of chunk keys, no database."""
+"""Eval metrics: retrieval (ranked chunk keys) and extraction (requirement matching).
+Pure functions, no database or network."""
 
+import math
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
@@ -52,3 +54,69 @@ def aggregate(scores: Sequence[QueryScore], k: int) -> dict[str, float | int | N
         "mrr": round(sum(s.rr for s in scores) / n, 4),
         f"hit@{k}": round(sum(s.hit for s in scores) / n, 4),
     }
+
+
+# ---------------------------------------------------------------------------- extraction
+
+
+def cosine(a: Sequence[float], b: Sequence[float]) -> float:
+    norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    return sum(x * y for x, y in zip(a, b, strict=True)) / norm if norm else 0.0
+
+
+def greedy_match(
+    similarity: Sequence[Sequence[float]], threshold: float
+) -> list[tuple[int, int, float]]:
+    """One-to-one matching of predicted (rows) to gold (columns) items.
+
+    Takes the most similar remaining pair first; pairs below `threshold` never match.
+    Returns (pred_index, gold_index, similarity), best first.
+    """
+    candidates = sorted(
+        (
+            (sim, i, j)
+            for i, row in enumerate(similarity)
+            for j, sim in enumerate(row)
+            if sim >= threshold
+        ),
+        key=lambda c: (-c[0], c[1], c[2]),
+    )
+    used_pred: set[int] = set()
+    used_gold: set[int] = set()
+    matches = []
+    for sim, i, j in candidates:
+        if i in used_pred or j in used_gold:
+            continue
+        used_pred.add(i)
+        used_gold.add(j)
+        matches.append((i, j, sim))
+    return matches
+
+
+@dataclass(frozen=True)
+class PRF:
+    precision: float | None
+    recall: float | None
+    f1: float | None
+
+
+def precision_recall_f1(n_pred: int, n_gold: int, n_matched: int) -> PRF:
+    """None where undefined (no predictions / no gold)."""
+    precision = n_matched / n_pred if n_pred else None
+    recall = n_matched / n_gold if n_gold else None
+    if precision is None or recall is None:
+        f1 = None
+    elif precision + recall == 0:
+        f1 = 0.0
+    else:
+        f1 = 2 * precision * recall / (precision + recall)
+    return PRF(precision, recall, f1)
+
+
+def percentile(values: Sequence[float], q: float) -> float | None:
+    """Nearest-rank percentile, q in [0, 100]."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, math.ceil(q / 100 * len(ordered)))
+    return ordered[rank - 1]

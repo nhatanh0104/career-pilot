@@ -3,7 +3,11 @@ import pytest
 from evals.metrics import (
     QueryScore,
     aggregate,
+    cosine,
+    greedy_match,
     hit_at_k,
+    percentile,
+    precision_recall_f1,
     recall_at_k,
     reciprocal_rank,
     score_query,
@@ -52,3 +56,54 @@ def test_score_query_and_aggregate_macro_average():
 
 def test_aggregate_of_nothing_has_no_numbers():
     assert aggregate([], k=5) == {"n": 0, "recall@5": None, "mrr": None, "hit@5": None}
+
+
+# ---------------------------------------------------------------------------- extraction
+
+
+def test_greedy_match_is_one_to_one_and_best_first():
+    # pred 0 is close to both gold items; pred 1 only to gold 0, but less so.
+    similarity = [[0.95, 0.90], [0.91, 0.10]]
+
+    assert greedy_match(similarity, threshold=0.85) == [(0, 0, 0.95)]
+
+
+def test_greedy_match_threshold_is_inclusive():
+    assert greedy_match([[0.85, 0.84]], threshold=0.85) == [(0, 0, 0.85)]
+
+
+def test_greedy_match_handles_empty_inputs():
+    assert greedy_match([], threshold=0.85) == []
+    assert greedy_match([[], []], threshold=0.85) == []
+
+
+def test_precision_recall_f1():
+    prf = precision_recall_f1(n_pred=10, n_gold=8, n_matched=6)
+
+    assert prf.precision == pytest.approx(0.6)
+    assert prf.recall == pytest.approx(0.75)
+    assert prf.f1 == pytest.approx(2 * 0.6 * 0.75 / 1.35)
+
+
+def test_precision_is_undefined_without_predictions():
+    prf = precision_recall_f1(n_pred=0, n_gold=8, n_matched=0)
+
+    assert prf.precision is None
+    assert prf.recall == 0.0
+    assert prf.f1 is None
+
+
+def test_f1_is_zero_when_nothing_matches():
+    assert precision_recall_f1(n_pred=3, n_gold=3, n_matched=0).f1 == 0.0
+
+
+def test_cosine():
+    assert cosine([1.0, 0.0], [2.0, 0.0]) == pytest.approx(1.0)
+    assert cosine([1.0, 0.0], [0.0, 1.0]) == 0.0
+    assert cosine([0.0, 0.0], [1.0, 0.0]) == 0.0
+
+
+def test_percentile_nearest_rank():
+    assert percentile([30, 10, 20, 40], 50) == 20
+    assert percentile([30, 10, 20, 40], 95) == 40
+    assert percentile([], 50) is None

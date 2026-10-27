@@ -1,0 +1,72 @@
+from datetime import datetime
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field, HttpUrl, StringConstraints
+
+# Mirrors PRIORITIES in app/models/jobs.py (the CHECK constraint).
+Priority = Literal["must", "nice"]
+# Fixed taxonomy shared with the eval labels (evals/README.md); evals import it from here.
+Category = Literal[
+    "language",
+    "framework",
+    "infra",
+    "data",
+    "ml",
+    "practice",
+    "domain",
+    "soft",
+    "education",
+    "experience_years",
+]
+JobStatus = Literal["saved", "applied", "interviewing", "offer", "rejected"]
+
+MAX_REQUIREMENTS = 15
+
+
+class ExtractedRequirement(BaseModel):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=300)]
+    priority: Priority
+    category: Category
+
+
+class RequirementExtraction(BaseModel):
+    """LLM output schema for `extract_requirements`."""
+
+    requirements: list[ExtractedRequirement] = Field(min_length=1, max_length=MAX_REQUIREMENTS)
+
+
+class JobCreate(BaseModel):
+    company: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
+    # Upper bound is MAX_JD_CHARS, checked in the route (it's a setting).
+    jd_text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+    url: HttpUrl | None = None
+
+
+class RequirementOut(BaseModel):
+    id: int
+    text: str
+    priority: Priority
+    category: Category
+    ordinal: int
+
+
+class JobSummary(BaseModel):
+    id: int
+    company: str
+    title: str
+    url: str | None
+    status: JobStatus
+    requirement_count: int
+    created_at: datetime
+
+
+class JobOut(BaseModel):
+    id: int
+    company: str
+    title: str
+    url: str | None
+    status: JobStatus
+    jd_text: str
+    created_at: datetime
+    requirements: list[RequirementOut]

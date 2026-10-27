@@ -16,7 +16,7 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from alembic import command
 from alembic.config import Config
@@ -29,6 +29,7 @@ from app.embeddings.voyage import Embedder
 from app.ingestion.service import ingest_document
 from app.models import Chunk, Document
 from app.schemas.documents import DocumentKind
+from app.schemas.jobs import Category, Priority
 
 logger = logging.getLogger(__name__)
 
@@ -44,19 +45,9 @@ REQUIREMENTS_FILE = DATA / "gold" / "requirements.csv"
 JDS_FILE = DATA / "jds.json"
 
 RESUME_SUFFIXES = (".md", ".docx", ".pdf")
-PRIORITIES = ("must", "nice")
-CATEGORIES = (
-    "language",
-    "framework",
-    "infra",
-    "data",
-    "ml",
-    "practice",
-    "domain",
-    "soft",
-    "education",
-    "experience_years",
-)
+# One source of truth: the API/LLM schemas.
+PRIORITIES = get_args(Priority)
+CATEGORIES = get_args(Category)
 Bucket = Literal["well", "stretch", "mismatch"]
 BUCKETS = ("well", "stretch", "mismatch")
 # Fixed namespace so each profile maps to the same user id on every run.

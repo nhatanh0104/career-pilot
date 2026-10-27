@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     model_main: str = ""
     model_judge: str = ""
     daily_cost_cap_usd: float = Field(default=5.0, ge=0)
+    llm_timeout_s: float = Field(default=60.0, gt=0)
+    llm_max_retries: int = Field(default=3, ge=0)
+    llm_max_output_tokens: int = Field(default=4096, gt=0)
+    max_jd_chars: int = Field(default=15_000, gt=0)
 
     supabase_url: str = ""
     supabase_jwt_secret: SecretStr = SecretStr("")

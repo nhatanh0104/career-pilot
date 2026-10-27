@@ -1,0 +1,123 @@
+import uuid
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+import pytest
+from sqlalchemy import Engine, delete, select
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.llm import CostCapExceeded, LLMSchemaError, Prompt
+from app.llm.usage import check_cost_cap, spent_today
+from app.models import LlmCall
+from app.schemas.jobs import RequirementExtraction
+from tests.llm_fakes import (
+    TEST_MODEL,
+    FakeConverseClient,
+    client_error,
+    extraction_response,
+    invalid_extraction,
+    make_llm,
+)
+
+pytestmark = pytest.mark.integration
+
+SECRET_JD = "Confidential: Project Nightjar needs Rust."
+PROMPT = Prompt(version="usage-test.v1", system="Extract.", user=SECRET_JD)
+
+
+@pytest.fixture
+def make_session(engine: Engine) -> sessionmaker[Session]:
+    return sessionmaker(engine, expire_on_commit=False)
+
+
+@pytest.fixture(autouse=True)
+def empty_llm_calls(engine: Engine) -> None:
+    # The cost cap sums every row of the day, so each test starts from an empty table.
+    with Session(engine) as session:
+        session.execute(delete(LlmCall))
+        session.commit()
+
+
+def _rows(db: Session, user_id: uuid.UUID) -> list[LlmCall]:
+    return list(db.scalars(select(LlmCall).where(LlmCall.user_id == user_id).order_by(LlmCall.id)))
+
+
+def test_one_row_per_attempt(db: Session, make_session, user_id: uuid.UUID) -> None:
+    fake = FakeConverseClient(
+        client_error("ThrottlingException", 429), invalid_extraction(), extraction_response()
+    )
+    llm, _ = make_llm(fake, make_session)
+
+    parsed = llm.parse(RequirementExtraction, route="usage_test", prompt=PROMPT, user_id=user_id)
+
+    rows = _rows(db, user_id)
+    assert [r.status for r in rows] == ["unavailable", "schema_error", "ok"]
+    assert all(r.model == TEST_MODEL and r.prompt_version == "usage-test.v1" for r in rows)
+    assert rows[0].input_tokens == 0 and rows[0].cost_usd == 0
+    assert rows[2].input_tokens > 0 and rows[2].cost_usd > 0
+    assert sum(r.cost_usd for r in rows) == parsed.cost_usd
+
+
+def test_failed_calls_are_logged_without_prompt_text(
+    db: Session, make_session, user_id: uuid.UUID
+) -> None:
+    fake = FakeConverseClient(invalid_extraction(), invalid_extraction())
+    llm, _ = make_llm(fake, make_session)
+
+    with pytest.raises(LLMSchemaError):
+        llm.parse(RequirementExtraction, route="usage_test", prompt=PROMPT, user_id=user_id)
+
+    rows = _rows(db, user_id)
+    assert [r.status for r in rows] == ["schema_error", "schema_error"]
+    for row in rows:
+        assert "Nightjar" not in " ".join(str(v) for v in row.__dict__.values())
+        assert "required" not in (row.error or "")  # the invalid value itself isn't stored
+
+
+def test_rows_survive_a_rolled_back_request(engine: Engine, make_session, user_id) -> None:
+    llm, _ = make_llm(FakeConverseClient(extraction_response()), make_session)
+
+    with Session(engine) as request_session:
+        llm.parse(RequirementExtraction, route="usage_test", prompt=PROMPT, user_id=user_id)
+        request_session.rollback()
+
+    with Session(engine) as db:
+        assert len(_rows(db, user_id)) == 1
+
+
+def test_cost_cap_counts_only_today(db: Session, make_session) -> None:
+    now = datetime.now(UTC)
+    db.add_all(
+        [
+            _row(Decimal("4.0"), now - timedelta(days=1)),
+            _row(Decimal("0.75"), now),
+        ]
+    )
+    db.commit()
+
+    assert spent_today(db) == Decimal("0.75")
+    check_cost_cap(make_session, cap_usd=1.0)
+    with pytest.raises(CostCapExceeded):
+        check_cost_cap(make_session, cap_usd=0.75)
+
+
+def test_cost_cap_blocks_the_call(make_session) -> None:
+    fake = FakeConverseClient(extraction_response())
+    llm, _ = make_llm(fake, make_session, daily_cost_cap_usd=0)
+
+    with pytest.raises(CostCapExceeded):
+        llm.parse(RequirementExtraction, route="usage_test", prompt=PROMPT, user_id=None)
+
+    assert fake.requests == []
+
+
+def _row(cost: Decimal, created_at: datetime) -> LlmCall:
+    return LlmCall(
+        route="seed",
+        model=TEST_MODEL,
+        cost_usd=cost,
+        latency_ms=1,
+        status="ok",
+        prompt_version="seed",
+        created_at=created_at,
+    )

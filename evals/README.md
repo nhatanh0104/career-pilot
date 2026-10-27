@@ -8,6 +8,8 @@ make db
 make eval-chunks       # export chunks + stable keys for labeling
 make eval-retrieval    # needs VOYAGE_API_KEY → results/retrieval_v0.json
 make eval-retrieval a="--fake-embeddings"   # offline dry run, writes nothing
+make eval-extraction m="<model id> <model id>"  # needs AWS + VOYAGE_API_KEY → results/extraction_v1.json
+make eval-extraction m=x a="--fake-llm"         # offline dry run, writes nothing
 ```
 
 Both scripts use a throwaway `<db>_eval` database (dropped afterwards), never the dev data.
@@ -71,6 +73,32 @@ the fit eval (D7/D16), not here. Breakdowns: per profile, JD bucket and priority
 
 Results are reported as measured, including when a target is missed.
 
+## Extraction eval (and the D6 model choice)
+
+Each labeled JD goes through `app.pipelines.extraction.extract_requirements` (the code
+`POST /jobs` runs) per model and run. Predicted requirements are matched one-to-one to the
+gold ones (greedy, most similar first) when the Voyage cosine similarity is ≥ 0.85.
+
+- **precision / recall / F1**: matched / predicted, matched / gold; micro-averaged over all
+  requirements. A failed call counts as zero predictions.
+- **priority / category accuracy**: on matched pairs.
+- **schema-valid** (after the one retry) and **first-try schema-valid**, from the `llm_calls`
+  attempt statuses; p50/p95 latency, mean tokens and cost per call, counting every attempt.
+
+Each call's unmatched predictions are listed with their nearest gold requirement, so a
+threshold that is too strict shows up when you read the results.
+
+### Model decision rule (set 2026-10-27, before the first run)
+
+1. Gates: schema-valid on every call (after the one retry), and the price fits the
+   promotional-credit budget (a manual check, in `docs/DECISIONS.md`).
+2. Rank by requirement F1.
+3. Among models within 0.05 F1 of the best, pick the lowest mean cost per call, then the
+   lowest p50 latency.
+
+`extraction.py` applies 1–3 (except the budget gate) and records the result as `decision` in
+the results file.
+
 ## Results log
 
 ### retrieval_v0
@@ -108,3 +136,36 @@ Failure patterns (recorded only, not fixed on D5):
 Caveats: n = 23 queries from one profile. The persona, JDs and labels were all written
 together for v0, so the persona's wording may be closer to the JDs than a real résumé would
 be. Add the real profile and real JDs before drawing conclusions about hybrid vs vector.
+
+### extraction_v1
+
+2026-10-27 · prompt `extract_requirements.v1` · 5 labeled synthetic JDs (38 gold
+requirements) × 2 runs · match: Voyage voyage-3.5 cosine ≥ 0.85, greedy one-to-one · Bedrock
+us-east-1.
+
+| Model | schema-valid | P | R | F1 | priority | category | p50 ms | $/call |
+|---|---|---|---|---|---|---|---|---|
+| Nova Lite (`us.amazon.nova-lite-v1:0`) | 1.00 | 0.97 | 0.97 | 0.97 | 1.00 | 0.91 | 1912 | 0.00012 |
+| Nova Pro (`us.amazon.nova-pro-v1:0`) | 1.00 | 0.93 | 0.97 | 0.95 | 1.00 | 0.89 | 2043 | 0.00162 |
+| Nova 2 Lite (`global.amazon.nova-2-lite-v1:0`) | 1.00 | 1.00 | 0.97 | 0.99 | 1.00 | 0.84 | 1314 | 0.00102 |
+| Claude Haiku 4.5 (`global.anthropic…`) | 1.00 | 0.95 | 1.00 | 0.97 | 1.00 | 0.87 | 2338 | 0.00315 |
+
+Every call was schema-valid on the first try. The decision rule picks **Nova Lite**: all four
+are within 0.05 F1 of the best, and it's the cheapest. See `docs/DECISIONS.md`.
+
+What the misses are (read from `unmatched_*` in the results file, so they aren't threshold
+artefacts):
+- **Granularity.** Models split "2+ years with Python and SQL" into two requirements (Nova Pro
+  jd01) or shorten "Strong SQL and Python (pandas)" to "Strong SQL for analysis" (Nova Lite,
+  Haiku jd02), and Nova Lite / Pro / Nova 2 Lite merge or drop jd03's "CI/CD pipelines for
+  model training and deployment" (in both runs).
+- **Responsibilities as requirements.** In one of its two runs, Nova Pro listed jd05's duties
+  ("Build new features in Swift and SwiftUI", "Mentor other mobile engineers") alongside the
+  real requirements.
+- Category is the weakest field (0.84–0.91). Most disagreements are gold `ml` labelled `data`
+  (10) or `framework` (8), e.g. "scikit-learn or similar" read as a library requirement. The
+  taxonomy overlaps there; either sharpen the definitions in the prompt or accept it, since
+  category doesn't feed the score.
+
+Caveat: the task is close to saturated on synthetic JDs written with the labels, so this run
+separates models mostly on cost and latency. Re-test the model choice on the D7 match call.
