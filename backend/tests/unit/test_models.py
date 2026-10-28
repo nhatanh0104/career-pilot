@@ -4,13 +4,15 @@ from app.db import Base
 from app.models import EMBEDDING_DIM, Chunk
 
 
-def test_metadata_has_all_d2_tables() -> None:
+def test_metadata_has_all_tables() -> None:
     assert set(Base.metadata.tables) == {
         "documents",
         "chunks",
         "jobs",
         "requirements",
         "llm_calls",
+        "fit_analyses",
+        "requirement_matches",
     }
 
 

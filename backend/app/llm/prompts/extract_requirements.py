@@ -1,9 +1,8 @@
 """Requirement extraction prompt. Bump VERSION on any wording change: eval results and
 `llm_calls` rows are tagged with it."""
 
-import re
-
 from app.llm.client import Prompt
+from app.llm.prompts.common import escape_data
 
 VERSION = "extract_requirements.v1"
 
@@ -43,8 +42,3 @@ def build(jd_text: str) -> Prompt:
         system=SYSTEM,
         user=f"<job_description>\n{escape_data(jd_text, 'job_description')}\n</job_description>",
     )
-
-
-def escape_data(text: str, tag: str) -> str:
-    """Stop data from closing (or reopening) its own tag and smuggling in instructions."""
-    return re.sub(rf"<(/?{re.escape(tag)})", r"&lt;\1", text, flags=re.IGNORECASE)

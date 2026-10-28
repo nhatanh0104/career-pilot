@@ -39,6 +39,8 @@ class Embedder(Protocol):
 
     def embed_query(self, text: str) -> list[float]: ...
 
+    def embed_queries(self, texts: Sequence[str]) -> list[list[float]]: ...
+
 
 class VoyageEmbedder:
     def __init__(
@@ -69,7 +71,7 @@ class VoyageEmbedder:
         return self._embed([text], "query")[0]
 
     def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
-        """Many queries in batched requests (evals; the API embeds one query at a time)."""
+        """Many queries in batched requests (fit analysis: one query per requirement)."""
         return self._embed(texts, "query")
 
     def _embed(self, texts: Sequence[str], input_type: InputType) -> list[list[float]]:

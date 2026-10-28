@@ -2,6 +2,38 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-10-28 · Match call: keep Nova Lite (re-test vs Nova 2 Lite)
+
+**Decision.** The fit-analysis match call (`match_requirements.v1`) stays on
+`MODEL_MAIN = us.amazon.nova-lite-v1:0`. This was the re-test the 2026-10-27 entry asked
+for, on a harder task than extraction.
+
+**Test.** `make eval-fit` (`evals/results/fit_v1.json`): `persona_sam` × 5 labeled JDs with
+gold requirements, 38 (requirement, level) pairs × 2 runs per model, through the same
+`analyze_job` the API runs. The decision rule (schema gate → macro-F1 → within 0.05 the
+cheapest) was written into `evals/README.md` before the run.
+
+| Model | macro-F1 | accuracy | gap recall | score MAE | p50 ms | $/call |
+|---|---|---|---|---|---|---|
+| **Nova Lite** | **0.86** | **0.89** | **0.90** | **4.8** | 3366 | **0.00017** |
+| Nova 2 Lite | 0.78 | 0.82 | 0.67 | 8.6 | 2826 | 0.00155 |
+
+Nova Lite is better on every quality metric and about 9× cheaper. Nova 2 Lite is only faster
+(0.5 s at p50). Its errors are the costly kind for this product: it rates related work as a
+match ("Core ML" → strong from a churn model), so a third of the real gaps disappear.
+
+**Caveats.** One synthetic persona, 38 pairs: differences under about 0.1 aren't reliable.
+Nova Lite pads its citations to the maximum of 5 (citation precision vs gold 0.39 vs 0.58);
+that's a prompt issue, not a reason to switch models.
+
+**Update (same day, prompt `match_requirements.v3`).** The padding fix was re-tested on both
+models (`evals/results/fit_v3.json`): Nova Lite macro-F1 0.86, gap recall 0.93, citation
+precision 0.59; Nova 2 Lite 0.83 / 0.80 / 0.68 at 9× the cost. The decision stands. The
+intermediate v2 prompt (no per-requirement hints) would have flipped it (Nova Lite 0.79 vs
+Nova 2 Lite 0.90), so this choice is sensitive to the prompt: re-run `make eval-fit` with
+both models on every match-prompt change. Details in `evals/README.md` (fit_v3). A
+real fit analysis costs about $0.0003 (extraction + match), with p95 latency around 5 s.
+
 ## 2026-10-27 · LLM: Amazon Nova Lite on Bedrock (Converse API)
 
 **Decision.** `MODEL_MAIN = MODEL_JUDGE = us.amazon.nova-lite-v1:0` (cross-region inference

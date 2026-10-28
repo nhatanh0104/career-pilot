@@ -40,12 +40,19 @@ class FakeEmbedder:
         self.calls.append(("query", 1))
         return _bag_of_words(text)
 
+    def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        self.calls.append(("query", len(texts)))
+        return [_bag_of_words(text) for text in texts]
+
 
 class FailingEmbedder:
     def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         raise EmbeddingError("Voyage is down.")
 
     def embed_query(self, text: str) -> list[float]:
+        raise EmbeddingError("Voyage is down.")
+
+    def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
         raise EmbeddingError("Voyage is down.")
 
 

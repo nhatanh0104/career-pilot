@@ -2,10 +2,14 @@ import pytest
 
 from evals.metrics import (
     QueryScore,
+    accuracy,
     aggregate,
+    confusion,
     cosine,
     greedy_match,
     hit_at_k,
+    macro_f1,
+    per_class_prf,
     percentile,
     precision_recall_f1,
     recall_at_k,
@@ -107,3 +111,43 @@ def test_percentile_nearest_rank():
     assert percentile([30, 10, 20, 40], 50) == 20
     assert percentile([30, 10, 20, 40], 95) == 40
     assert percentile([], 50) is None
+
+
+LEVELS = ("strong", "partial", "none")
+
+
+def test_accuracy():
+    assert accuracy([("strong", "strong"), ("none", "partial")]) == 0.5
+    assert accuracy([]) is None
+
+
+def test_per_class_recall_of_none_is_gap_recall():
+    pairs = [("none", "none"), ("none", "partial"), ("strong", "none"), ("strong", "strong")]
+
+    none = per_class_prf(pairs, LEVELS)["none"]
+
+    assert none.recall == 0.5
+    assert none.precision == 0.5
+
+
+def test_macro_f1_ignores_labels_absent_from_gold_and_zeroes_unpredicted():
+    # strong: P 2/3, R 1 → F1 0.8. partial: never predicted → 0. none: absent from gold, skipped.
+    pairs = [("strong", "strong"), ("partial", "strong"), ("strong", "strong")]
+
+    assert macro_f1(pairs, LEVELS) == pytest.approx((0.8 + 0.0) / 2)
+
+
+def test_macro_f1_perfect():
+    pairs = [(level, level) for level in LEVELS]
+
+    assert macro_f1(pairs, LEVELS) == 1.0
+
+
+def test_confusion_counts():
+    pairs = [("strong", "partial"), ("strong", "partial"), ("none", "none")]
+
+    matrix = confusion(pairs, LEVELS)
+
+    assert matrix["strong"]["partial"] == 2
+    assert matrix["none"]["none"] == 1
+    assert matrix["partial"] == {"strong": 0, "partial": 0, "none": 0}

@@ -94,16 +94,43 @@ def build_converse_request(request: StructuredRequest) -> dict[str, Any]:
     }
 
 
+def merge_tool_inputs(inputs: list[Any]) -> dict[str, Any] | None:
+    """One result object from the forced tool's calls.
+
+    Even with a forced toolChoice, a model can split its answer over several calls (Nova Lite
+    sometimes sends one call per requirement, each with a one-item `matches` list). Calls with
+    the same keys merge losslessly: list values are concatenated, other values must agree.
+    Anything else returns None, which fails validation and takes the schema-retry path.
+    """
+    if not inputs or not all(isinstance(i, dict) for i in inputs):
+        return None
+    if len(inputs) == 1:
+        return inputs[0]
+    keys = inputs[0].keys()
+    if any(i.keys() != keys for i in inputs):
+        return None
+    merged: dict[str, Any] = {}
+    for key in keys:
+        values = [i[key] for i in inputs]
+        if all(isinstance(v, list) for v in values):
+            merged[key] = [item for v in values for item in v]
+        elif all(v == values[0] for v in values):
+            merged[key] = values[0]
+        else:
+            return None
+    logger.info("merged %d calls of the structured-output tool", len(inputs))
+    return merged
+
+
 def parse_converse_response(response: dict[str, Any], tool_name: str) -> RawResult:
     raw_stop = response.get("stopReason", "")
     content = response.get("output", {}).get("message", {}).get("content", [])
-    tool_input = next(
-        (
+    tool_input = merge_tool_inputs(
+        [
             block["toolUse"].get("input")
             for block in content
             if "toolUse" in block and block["toolUse"].get("name") == tool_name
-        ),
-        None,
+        ]
     )
     usage = response.get("usage", {})
     return RawResult(
