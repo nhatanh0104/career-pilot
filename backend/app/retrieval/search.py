@@ -6,6 +6,7 @@ Every query is filtered by `user_id`. The single-list modes exist for the retrie
 
 import logging
 import uuid
+from collections.abc import Sequence
 
 from sqlalchemy import Text, func, select, text
 from sqlalchemy.dialects.postgresql import TSQUERY
@@ -68,30 +69,69 @@ def search(
     top_k: int = TOP_K,
 ) -> SearchResponse:
     """Raises `EmbeddingError` only in vector mode; hybrid degrades to keyword-only."""
-    vector_ids: list[int] = []
-    keyword_ids: list[int] = []
+    query_vec = None
     degraded = False
-
     if mode in ("vector", "hybrid"):
         try:
             if embedder is None:
                 raise EmbeddingNotConfigured("VOYAGE_API_KEY is not set.")
-            vector_ids = vector_search(session, user_id, embedder.embed_query(q))
+            query_vec = embedder.embed_query(q)
         except EmbeddingError as exc:
             if mode == "vector":
                 raise
             logger.warning("query embedding failed, keyword-only search: %s", exc)
             degraded = True
-    if mode in ("keyword", "hybrid"):
-        keyword_ids = keyword_search(session, user_id, q)
 
-    ranked = rrf_merge([vector_ids, keyword_ids], k=RRF_K, top_n=top_k)
     return SearchResponse(
         query=q,
         mode=mode,
         degraded=degraded,
-        hits=_load_hits(session, ranked, vector_ids, keyword_ids),
+        hits=_retrieve(session, user_id, q, query_vec, keyword=mode != "vector", top_k=top_k),
     )
+
+
+def search_many(
+    session: Session,
+    embedder: Embedder | None,
+    user_id: uuid.UUID,
+    queries: Sequence[str],
+    top_k: int = TOP_K,
+) -> tuple[list[list[SearchHit]], bool]:
+    """Hybrid search for each query, embedding all of them in one batch.
+
+    Returns the hits per query (same order) and whether retrieval was degraded to
+    keyword-only because the queries couldn't be embedded.
+    """
+    vectors: list[list[float]] | list[None] = [None] * len(queries)
+    degraded = False
+    try:
+        if embedder is None:
+            raise EmbeddingNotConfigured("VOYAGE_API_KEY is not set.")
+        vectors = embedder.embed_queries(queries)
+    except EmbeddingError as exc:
+        logger.warning("query embedding failed, keyword-only search: %s", exc)
+        degraded = True
+
+    hits = [
+        _retrieve(session, user_id, q, vec, keyword=True, top_k=top_k)
+        for q, vec in zip(queries, vectors, strict=True)
+    ]
+    return hits, degraded
+
+
+def _retrieve(
+    session: Session,
+    user_id: uuid.UUID,
+    q: str,
+    query_vec: list[float] | None,
+    keyword: bool,
+    top_k: int,
+) -> list[SearchHit]:
+    """The vector list (when there is a query vector) and/or the keyword list, RRF-merged."""
+    vector_ids = vector_search(session, user_id, query_vec) if query_vec is not None else []
+    keyword_ids = keyword_search(session, user_id, q) if keyword else []
+    ranked = rrf_merge([vector_ids, keyword_ids], k=RRF_K, top_n=top_k)
+    return _load_hits(session, ranked, vector_ids, keyword_ids)
 
 
 def _load_hits(

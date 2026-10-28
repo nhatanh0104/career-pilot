@@ -13,7 +13,6 @@ database, and the per-attempt statuses come from there, so retries are counted h
 import argparse
 import json
 import logging
-import re
 import statistics
 from collections import Counter
 from datetime import UTC, datetime
@@ -29,12 +28,14 @@ from app.llm import LLM, LLMError
 from app.llm.bedrock_converse import ConverseBackend, converse_client
 from app.llm.pricing import is_priced
 from app.llm.prompts import extract_requirements as extract_prompt
+from app.llm.prompts.common import escape_data
 from app.models import LlmCall
 from app.pipelines.extraction import extract_requirements
 from evals.common import (
     DATA,
     RESULTS,
     EvalDataError,
+    RecordingClient,
     Requirement,
     data_hash,
     eval_database,
@@ -122,7 +123,7 @@ def run(
                     else converse_client(settings.aws_region, settings.llm_timeout_s)
                 )
                 if record_dir:
-                    client = _RecordingClient(client, record_dir, model)
+                    client = RecordingClient(client, record_dir, model)
                 llm = LLM(ConverseBackend(client), settings, make_session)
                 for jd_id in jd_ids:
                     for run_index in range(runs):
@@ -317,8 +318,7 @@ class _EchoGoldClient:
 
     def __init__(self, gold: dict[str, list[Requirement]], jd_texts: dict[str, str]) -> None:
         self._by_text = {
-            extract_prompt.escape_data(text, "job_description"): gold[jd_id]
-            for jd_id, text in jd_texts.items()
+            escape_data(text, "job_description"): gold[jd_id] for jd_id, text in jd_texts.items()
         }
 
     def converse(self, **request: Any) -> dict[str, Any]:
@@ -342,30 +342,6 @@ class _EchoGoldClient:
             "stopReason": "tool_use",
             "usage": {"inputTokens": 1000, "outputTokens": 200},
         }
-
-
-class _RecordingClient:
-    """Saves every raw Converse response (minus HTTP metadata) as `<model>__<jd>__r<run>.json`,
-    a list in attempt order, for replay in the tests."""
-
-    def __init__(self, inner: Any, out_dir: Path, model: str) -> None:
-        self._inner = inner
-        self._out_dir = out_dir
-        self._slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
-        self._path: Path | None = None
-        self._responses: list[dict] = []
-
-    def start(self, jd_id: str, run_index: int) -> None:
-        self._path = self._out_dir / f"{self._slug}__{jd_id}__r{run_index}.json"
-        self._responses = []
-
-    def converse(self, **request: Any) -> dict[str, Any]:
-        response = self._inner.converse(**request)
-        assert self._path is not None, "call start() first"
-        self._responses.append({k: v for k, v in response.items() if k != "ResponseMetadata"})
-        self._out_dir.mkdir(parents=True, exist_ok=True)
-        self._path.write_text(json.dumps(self._responses, indent=2, ensure_ascii=False) + "\n")
-        return response
 
 
 def print_report(report: dict) -> None:

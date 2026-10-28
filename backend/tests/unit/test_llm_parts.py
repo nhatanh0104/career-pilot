@@ -5,12 +5,12 @@ from pydantic import BaseModel
 
 from app.config import Settings
 from app.llm import LLMNotConfigured, build_llm
-from app.llm.bedrock_converse import parse_converse_response
+from app.llm.bedrock_converse import merge_tool_inputs, parse_converse_response
 from app.llm.pricing import Usage, cost_usd
 from app.llm.prompts import extract_requirements
 from app.llm.schema import tool_schema
 from app.schemas.jobs import RequirementExtraction
-from tests.llm_fakes import extraction_response, with_stop_reason
+from tests.llm_fakes import extraction_response, split_tool_calls, with_stop_reason
 
 # ---------------------------------------------------------------------------- pricing
 
@@ -89,6 +89,35 @@ def test_response_parsing_maps_stop_reasons_and_usage() -> None:
 def test_a_different_tool_name_is_not_taken_as_output() -> None:
     result = parse_converse_response(extraction_response(), "another_tool")
     assert result.tool_input is None
+
+
+def test_an_answer_split_over_several_tool_calls_is_merged() -> None:
+    whole = parse_converse_response(extraction_response(), "submit_result").tool_input
+    split = split_tool_calls(extraction_response(), key="requirements")
+    assert len(split["output"]["message"]["content"]) > 1
+
+    assert parse_converse_response(split, "submit_result").tool_input == whole
+
+
+@pytest.mark.parametrize(
+    "inputs",
+    [
+        [],
+        [{"matches": [1]}, "not an object"],
+        [{"matches": [1]}, {"items": [2]}],
+        [{"matches": [1], "note": "a"}, {"matches": [2], "note": "b"}],
+    ],
+    ids=["none", "non-dict", "different-keys", "conflicting-scalars"],
+)
+def test_unmergeable_tool_calls_give_no_output(inputs: list) -> None:
+    # None fails validation, so LLM.parse takes its schema-retry path.
+    assert merge_tool_inputs(inputs) is None
+
+
+def test_agreeing_scalars_are_kept_when_merging() -> None:
+    merged = merge_tool_inputs([{"matches": [1], "v": 1}, {"matches": [2, 3], "v": 1}])
+
+    assert merged == {"matches": [1, 2, 3], "v": 1}
 
 
 # ---------------------------------------------------------------------------- prompt

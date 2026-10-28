@@ -1,0 +1,4696 @@
+{
+  "eval": "fit",
+  "version": "v1",
+  "created_at": "2026-10-28T07:37:05+00:00",
+  "git_sha": "fee542a",
+  "data_hash": "428efad4673d8281",
+  "prompt_version": "match_requirements.v3",
+  "profiles": {
+    "persona_sam": {
+      "chunks": 24,
+      "private": false
+    }
+  },
+  "profiles_skipped": [],
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0",
+      "global.amazon.nova-2-lite-v1:0"
+    ],
+    "cases": [
+      "persona_sam/jd01",
+      "persona_sam/jd02",
+      "persona_sam/jd03",
+      "persona_sam/jd04",
+      "persona_sam/jd05"
+    ],
+    "runs": 2,
+    "requirements": "gold (extraction not measured here)",
+    "embedding_model": "voyage-3.5",
+    "region": "us-east-1",
+    "fake_llm": false
+  },
+  "n_pairs": 38,
+  "gold_levels": {
+    "strong": 16,
+    "partial": 7,
+    "none": 15
+  },
+  "decision": {
+    "passed_gate": [
+      "global.amazon.nova-2-lite-v1:0",
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "best_macro_f1": 0.8617,
+    "within_margin": [
+      "us.amazon.nova-lite-v1:0",
+      "global.amazon.nova-2-lite-v1:0"
+    ],
+    "choice": "us.amazon.nova-lite-v1:0"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n_calls": 10,
+      "n_pairs": 76,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "accuracy": 0.8947,
+      "macro_f1": 0.8617,
+      "gap_recall": 0.9333,
+      "gap_precision": 0.9333,
+      "per_level": {
+        "strong": {
+          "precision": 0.9375,
+          "recall": 0.9375
+        },
+        "partial": {
+          "precision": 0.7143,
+          "recall": 0.7143
+        },
+        "none": {
+          "precision": 0.9333,
+          "recall": 0.9333
+        }
+      },
+      "confusion": {
+        "strong": {
+          "strong": 30,
+          "partial": 2,
+          "none": 0
+        },
+        "partial": {
+          "strong": 2,
+          "partial": 10,
+          "none": 2
+        },
+        "none": {
+          "strong": 0,
+          "partial": 2,
+          "none": 28
+        }
+      },
+      "raw_accuracy": 0.8947,
+      "raw_citation_validity": 1.0,
+      "citation_precision_vs_gold": 0.5926,
+      "citation_recall_vs_gold": 0.8651,
+      "mean_citations_per_match": 2.35,
+      "candidate_copy_rate": 0.1304,
+      "cites_all_candidates_rate": 0.1522,
+      "flags": {
+        "too_many_citations": 14
+      },
+      "score_mae": 4.4,
+      "latency_ms_p50": 3527,
+      "latency_ms_p95": 4864,
+      "mean_input_tokens": 884.2,
+      "mean_output_tokens": 465.8,
+      "mean_cost_usd": 0.000179,
+      "total_cost_usd": 0.001785
+    },
+    "global.amazon.nova-2-lite-v1:0": {
+      "n_calls": 10,
+      "n_pairs": 76,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "accuracy": 0.8684,
+      "macro_f1": 0.8312,
+      "gap_recall": 0.8,
+      "gap_precision": 0.9231,
+      "per_level": {
+        "strong": {
+          "precision": 0.9412,
+          "recall": 1.0
+        },
+        "partial": {
+          "precision": 0.625,
+          "recall": 0.7143
+        },
+        "none": {
+          "precision": 0.9231,
+          "recall": 0.8
+        }
+      },
+      "confusion": {
+        "strong": {
+          "strong": 32,
+          "partial": 0,
+          "none": 0
+        },
+        "partial": {
+          "strong": 2,
+          "partial": 10,
+          "none": 2
+        },
+        "none": {
+          "strong": 0,
+          "partial": 6,
+          "none": 24
+        }
+      },
+      "raw_accuracy": 0.8684,
+      "raw_citation_validity": 1.0,
+      "citation_precision_vs_gold": 0.6796,
+      "citation_recall_vs_gold": 0.9087,
+      "mean_citations_per_match": 2.06,
+      "candidate_copy_rate": 0.08,
+      "cites_all_candidates_rate": 0.02,
+      "flags": {
+        "too_many_citations": 1
+      },
+      "score_mae": 3.6,
+      "latency_ms_p50": 2802,
+      "latency_ms_p95": 4227,
+      "mean_input_tokens": 996.4,
+      "mean_output_tokens": 510.3,
+      "mean_cost_usd": 0.001652,
+      "total_cost_usd": 0.016522
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 92,
+      "gold_score": 92,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "ae6399a86d09",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "ae6399a86d09",
+            "35752931da0c",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has over 2 years of professional experience with Python and SQL, as evidenced by their roles as Data Analyst at Fernway Subscriptions and Senior Data Analyst at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "f290d53a5e37",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "rationale": "The candidate has hands-on experience training and evaluating supervised models with scikit-learn, as shown by their work on a churn prediction model at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "rationale": "The candidate has experience designing and analyzing A/B tests, as demonstrated by their role in establishing a structured experimentation practice at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37",
+            "ddda83260954",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate is familiar with Airflow, as they scheduled a daily feature refresh for the churn model using an Airflow DAG."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "91ff75861b63",
+            "aef68fa56e1c"
+          ],
+          "raw_cited": [
+            "91ff75861b63",
+            "aef68fa56e1c"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aef68fa56e1c",
+            "fefc0709bbaa",
+            "91ff75861b63",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has good communication with non-technical stakeholders, as evidenced by their presentation of monthly retention insights to the leadership team."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "ddda83260954",
+            "35752931da0c",
+            "79ccb3c1250b",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has some experience with PyTorch, but it is described as basic."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "f290d53a5e37",
+            "ddda83260954",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has experience serving models behind an API using Docker, but it is from a personal project."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate has exposure to BigQuery, as they worked with it in their roles at Brightbasket Groceries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4864,
+      "input_tokens": 883,
+      "output_tokens": 543,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000183,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 92,
+      "gold_score": 92,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "ae6399a86d09",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "ae6399a86d09",
+            "35752931da0c",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has over 2 years of professional experience with Python and SQL, as evidenced by their roles as Data Analyst at Fernway Subscriptions and Senior Data Analyst at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "f290d53a5e37",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "rationale": "The candidate has hands-on experience training and evaluating supervised models with scikit-learn, as shown by their work on a churn prediction model at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "rationale": "The candidate has experience designing and analyzing A/B tests, as demonstrated by their role in setting up a structured experimentation process at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37",
+            "ddda83260954",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate has familiarity with Airflow, as they scheduled a daily feature refresh for the churn model using an Airflow DAG."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "91ff75861b63",
+            "aef68fa56e1c"
+          ],
+          "raw_cited": [
+            "91ff75861b63",
+            "aef68fa56e1c"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aef68fa56e1c",
+            "fefc0709bbaa",
+            "91ff75861b63",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has good communication skills with non-technical stakeholders, as evidenced by their presentation of retention insights to the leadership team."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "ddda83260954",
+            "35752931da0c",
+            "79ccb3c1250b",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has some experience with deep learning frameworks, as they worked on a personal project using Hugging Face Transformers. However, their experience with PyTorch is described as basic."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "f290d53a5e37",
+            "ddda83260954",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has experience serving models behind an API, as they deployed a product review classifier using FastAPI. However, they have not yet set up automated retraining, monitoring dashboards, or GPU serving."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate has exposure to BigQuery, as they used it for data storage and feature engineering in their work at Brightbasket Groceries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4218,
+      "input_tokens": 883,
+      "output_tokens": 584,
+      "cache_read_tokens": 2171,
+      "cost_usd": 0.000226,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 96,
+      "gold_score": 100,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "35752931da0c",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37",
+            "ae6399a86d09"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has strong SQL and Python (pandas) skills, as evidenced by their work cleaning and labeling support tickets, reconciling payments, and building a churn prediction model."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4c5bd46d45c7",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "ddda83260954",
+            "c92f23979edf",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate has a deep understanding of experiment design, as shown by their role in standardizing A/B test practices, writing a guide on sample sizes and metrics, and implementing statistical adjustments."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "1067330f8fdc"
+          ],
+          "raw_cited": [
+            "1067330f8fdc"
+          ],
+          "candidates": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "0e032204c913",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate has experience building dashboards in Looker, as they created dashboards for revenue, cohort retention, and refunds."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has presented retention insights to leadership and influenced the roadmap, as they presented monthly retention insights and turned them into two roadmap items."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "raw_cited": [
+            "4093efd30f54"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "4093efd30f54"
+          ],
+          "rationale": "The candidate holds a BSc in Economics, which is a quantitative field."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "e7629df2d725"
+          ],
+          "raw_cited": [
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55"
+          ],
+          "gold_keys": [
+            "e7629df2d725"
+          ],
+          "rationale": "The candidate has experience with time-series forecasting, as they forecasted subscriber counts using Prophet."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "ddda83260954",
+            "9ec4ff1dd1c1"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9ec4ff1dd1c1"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "ddda83260954",
+            "e7629df2d725",
+            "1067330f8fdc",
+            "9ec4ff1dd1c1"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate has experience with subscription billing data, as they worked on a churn prediction model for a subscription business."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has experience with dbt, as they moved recurring reports to dbt models and scheduled a daily feature refresh for the churn model using dbt."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3635,
+      "input_tokens": 898,
+      "output_tokens": 511,
+      "cache_read_tokens": 1772,
+      "cost_usd": 0.000203,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 96,
+      "gold_score": 100,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "35752931da0c",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37",
+            "ae6399a86d09"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has strong SQL and Python (pandas) skills, as evidenced by their work cleaning and labeling support tickets, reconciling payments, and building a churn prediction model."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4c5bd46d45c7",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "ddda83260954",
+            "c92f23979edf",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate has a deep understanding of experiment design, as shown by their role in standardizing A/B test practices, writing a guide on sample sizes and metrics, and implementing statistical adjustments."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "1067330f8fdc"
+          ],
+          "raw_cited": [
+            "1067330f8fdc"
+          ],
+          "candidates": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "0e032204c913",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate has experience building dashboards in Looker, as they created dashboards for revenue, cohort retention, and refunds."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has presented retention insights to leadership and influenced the roadmap, as they presented monthly retention insights and turned them into two roadmap items."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "raw_cited": [
+            "4093efd30f54"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "4093efd30f54"
+          ],
+          "rationale": "The candidate holds a BSc in Economics, which is a quantitative field."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "e7629df2d725"
+          ],
+          "raw_cited": [
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55"
+          ],
+          "gold_keys": [
+            "e7629df2d725"
+          ],
+          "rationale": "The candidate has experience with time-series forecasting, as they forecasted monthly subscriber counts with Prophet."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "ddda83260954",
+            "9ec4ff1dd1c1"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9ec4ff1dd1c1"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "ddda83260954",
+            "e7629df2d725",
+            "1067330f8fdc",
+            "9ec4ff1dd1c1"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate has experience with subscription billing data, as they worked on a churn prediction model for a subscription business."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has experience with dbt, as they moved recurring reports from spreadsheets to dbt models and scheduled the daily feature refresh for the churn model as an Airflow DAG."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3664,
+      "input_tokens": 898,
+      "output_tokens": 517,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000178,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 21,
+      "gold_score": 21,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "ddda83260954"
+          ],
+          "rationale": "The candidate has 4 years of experience in data analysis, but it is not explicitly stated that this experience is in software engineering. However, the candidate has built and shipped a churn prediction model, which suggests some software engineering experience."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "aadd734eb42e",
+            "c92f23979edf",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "c92f23979edf",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has experience with Docker, as they wrapped the model in a FastAPI endpoint, packaged it in a Docker image, and ran it on their laptop and on a small cloud VM. However, there is no mention of Kubernetes."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with infrastructure as code (Terraform)."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "aef68fa56e1c",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with a model registry and experiment tracking (MLflow or similar)."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "9c5641be7fb0",
+            "a8649d695266",
+            "aef68fa56e1c"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "a8649d695266",
+            "aef68fa56e1c",
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "a8649d695266",
+            "7c07e9be5dae",
+            "aef68fa56e1c",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate has added checks for missing or late input data and a simple drift report comparing feature distributions to the training period. However, there is no mention of experience monitoring models in production, including drift detection."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience building CI/CD pipelines for model training and deployment."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "79ccb3c1250b",
+            "aadd734eb42e",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with GPU inference serving."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "4093efd30f54",
+            "ae6399a86d09",
+            "1067330f8fdc",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of a background in healthcare or other regulated industries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3630,
+      "input_tokens": 905,
+      "output_tokens": 504,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000175,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 21,
+      "gold_score": 21,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "ddda83260954"
+          ],
+          "rationale": "The candidate has 4 years of experience in data analysis, but the experience is not explicitly in software engineering. However, they have built and shipped a churn prediction model, which suggests they have software engineering experience."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "aadd734eb42e",
+            "c92f23979edf",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "c92f23979edf",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has used Docker for a personal project and mentioned using it for a model serving project. However, there is no mention of Kubernetes."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with infrastructure as code (Terraform)."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "aef68fa56e1c",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with a model registry and experiment tracking (MLflow or similar)."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "a8649d695266",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "a8649d695266",
+            "7c07e9be5dae",
+            "aef68fa56e1c",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate has implemented checks for missing or late input data and a simple drift report comparing feature distributions to the training period. However, this is not a full monitoring setup."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience building CI/CD pipelines for model training and deployment."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "79ccb3c1250b",
+            "aadd734eb42e",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of experience with GPU inference serving."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "4093efd30f54",
+            "ae6399a86d09",
+            "1067330f8fdc",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of a background in healthcare or other regulated industries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3527,
+      "input_tokens": 905,
+      "output_tokens": 465,
+      "cache_read_tokens": 1758,
+      "cost_usd": 0.000192,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 59,
+      "gold_score": 45,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c",
+            "f290d53a5e37",
+            "aef68fa56e1c"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has experience fine-tuning a DistilBERT model with Hugging Face Transformers, as evidenced by C12 and C23."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "9ec4ff1dd1c1"
+          ],
+          "rationale": "The candidate has a strong understanding of evaluation for classification, as evidenced by the use of macro-F1 score in C12 and C23, and has experience with labeled data quality, as evidenced by the hand-labeling of reviews in C23."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "0e032204c913",
+            "91ff75861b63",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have experience building LLM applications with retrieval (RAG) and prompt design."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "35752931da0c",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has solid Python engineering skills and experience building APIs, as evidenced by the use of FastAPI and Docker in C22 and C24."
+        },
+        {
+          "req_id": "r05",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b",
+            "ddda83260954",
+            "93ee652efa26"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with multi-label classification, as suggested by the mention of reviews mentioning two problems at once in C23, but has not explicitly stated experience with multi-label classification."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63",
+            "0e032204c913"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have experience with vector databases or embedding search."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "93ee652efa26",
+            "c92f23979edf",
+            "378cfdb8f71a",
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have published research or open-source contributions in NLP."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3394,
+      "input_tokens": 891,
+      "output_tokens": 455,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000163,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 59,
+      "gold_score": 45,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c",
+            "f290d53a5e37",
+            "aef68fa56e1c"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has experience fine-tuning a DistilBERT model with Hugging Face Transformers, as evidenced by C12 and C23."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "9ec4ff1dd1c1"
+          ],
+          "rationale": "The candidate has a strong understanding of evaluation for classification, as evidenced by the use of macro-F1 score in C12 and C23, and has experience with labeled data quality, as evidenced by the hand-labeling of reviews in C23."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "0e032204c913",
+            "91ff75861b63",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have experience building LLM applications with retrieval (RAG) and prompt design."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "35752931da0c",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has solid Python engineering skills and experience building APIs, as evidenced by the use of FastAPI and Docker in C22 and C24."
+        },
+        {
+          "req_id": "r05",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b",
+            "ddda83260954",
+            "93ee652efa26"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with multi-label classification, as suggested by the mention of reviews mentioning two problems at once in C23, but has not explicitly stated experience with multi-label classification."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63",
+            "0e032204c913"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have experience with vector databases or embedding search."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "93ee652efa26",
+            "c92f23979edf",
+            "378cfdb8f71a",
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have published research or open-source contributions in NLP."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3130,
+      "input_tokens": 891,
+      "output_tokens": 455,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000163,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 0,
+      "gold_score": 4,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention iOS development or Swift."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention SwiftUI or UIKit."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention HealthKit or other Apple frameworks."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "fefc0709bbaa",
+            "79ccb3c1250b",
+            "4fb30d0fe626"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention shipping apps to the App Store or managing releases."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "1067330f8fdc",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention mentoring engineers."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "aef68fa56e1c",
+            "ddda83260954",
+            "a8649d695266",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention Core ML or on-device models."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate's resume does not mention mobile A/B testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2386,
+      "input_tokens": 844,
+      "output_tokens": 312,
+      "cache_read_tokens": 1710,
+      "cost_usd": 0.000151,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 0,
+      "gold_score": 4,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention iOS development or Swift."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention SwiftUI or UIKit."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention HealthKit or other Apple frameworks."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "fefc0709bbaa",
+            "79ccb3c1250b",
+            "4fb30d0fe626"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention shipping apps to the App Store or managing releases."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "1067330f8fdc",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention mentoring engineers."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "aef68fa56e1c",
+            "ddda83260954",
+            "a8649d695266",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's resume does not mention Core ML or on-device models."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate's resume does not mention mobile A/B testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2364,
+      "input_tokens": 844,
+      "output_tokens": 312,
+      "cache_read_tokens": 1710,
+      "cost_usd": 0.000151,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 1
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 92,
+      "gold_score": 92,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "ae6399a86d09",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "ae6399a86d09",
+            "35752931da0c",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has four years of professional experience as a data analyst, using Python and SQL in roles at Fernway Subscriptions and Brightbasket Groceries. Specific projects include writing SQL for payment reconciliation, building a churn model with scikit-learn, and moving reports to dbt models on BigQuery."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c"
+          ],
+          "candidates": [
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "f290d53a5e37",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "rationale": "The candidate built and evaluated a churn prediction model using scikit-learn's gradient boosting, comparing it to logistic regression and validating with a time-based split. Offline metrics showed 0.81 ROC AUC, and an online holdout test demonstrated business impact by reducing discount offers while maintaining retention."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "rationale": "The candidate designed and analyzed over 25 A/B tests at Brightbasket, creating a team guide on sample sizes and guardrail metrics. They implemented a standardized testing framework with pre-defined hypotheses, primary metrics, and decision rules, leading to actionable results like optimizing delivery slot order."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37",
+            "ddda83260954",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate implemented Airflow DAGs to schedule daily feature refreshes for the churn model and to run weekly scoring jobs, with alerting on late data. This demonstrates hands-on experience with a workflow orchestrator."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "91ff75861b63",
+            "aef68fa56e1c",
+            "fefc0709bbaa"
+          ],
+          "raw_cited": [
+            "91ff75861b63",
+            "aef68fa56e1c",
+            "fefc0709bbaa"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aef68fa56e1c",
+            "fefc0709bbaa",
+            "91ff75861b63",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate presented monthly retention insights to leadership, turning them into roadmap items. They also wrote guides for experimentation and communicated model results to the retention team, showing ability to translate technical findings for non-technical stakeholders."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "35752931da0c",
+            "4093efd30f54"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "4093efd30f54"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "ddda83260954",
+            "35752931da0c",
+            "79ccb3c1250b",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate lists PyTorch as a basic skill and has taken a Practical Deep Learning for Coders course, showing some exposure but no production experience with deep learning frameworks."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "f290d53a5e37",
+            "ddda83260954",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate served a personal project model behind a FastAPI endpoint packaged in Docker, and logged predictions. However, this was a personal project rather than production experience, and they note they haven't set up monitoring or automated retraining yet."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate moved reports to dbt models on BigQuery, built features for churn prediction in BigQuery, and implemented weekly scoring jobs that write scores back to BigQuery for CRM consumption."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4227,
+      "input_tokens": 975,
+      "output_tokens": 670,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.001968,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 92,
+      "gold_score": 92,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "ae6399a86d09",
+            "35752931da0c",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has four years of professional experience as a data analyst, using Python and SQL in roles at Fernway Subscriptions and Brightbasket Groceries."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c"
+          ],
+          "candidates": [
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "f290d53a5e37",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "rationale": "The candidate built and evaluated a churn prediction model using scikit-learn's gradient boosting, comparing it to logistic regression and measuring performance with ROC AUC."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "rationale": "The candidate designed and analyzed over 25 A/B tests at Brightbasket, creating a guide for sample sizes and guardrail metrics, and wrote analysis code that improved test efficiency."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37",
+            "ddda83260954",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "9c5641be7fb0",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate scheduled daily feature refreshes and weekly churn model scoring using Airflow DAGs, with alerting on late data."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "91ff75861b63",
+            "aef68fa56e1c",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "91ff75861b63",
+            "aef68fa56e1c",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "aef68fa56e1c",
+            "fefc0709bbaa",
+            "91ff75861b63",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate presented monthly retention insights to leadership, turned them into roadmap items, and communicated model results to the retention team for targeting offers."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "ddda83260954",
+            "35752931da0c",
+            "79ccb3c1250b",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate lists PyTorch as a basic skill and built a deep learning model for a personal project using Hugging Face Transformers, but this was not in a production environment."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "f290d53a5e37",
+            "ddda83260954",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate served a personal project model behind a FastAPI endpoint packaged in Docker, but this was a personal project and not productionized at work."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate moved reports to dbt models on BigQuery, built features in BigQuery for a churn model, and ran weekly scoring jobs that write scores back to BigQuery."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2649,
+      "input_tokens": 975,
+      "output_tokens": 544,
+      "cache_read_tokens": 2398,
+      "cost_usd": 0.001832,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 1
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 100,
+      "gold_score": 100,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "35752931da0c",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37",
+            "ae6399a86d09"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate used SQL to reconcile Stripe payments and pandas to clean and label support tickets, demonstrating strong SQL and pandas skills for data analysis."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "ddda83260954",
+            "c92f23979edf",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate wrote a guide and calculator notebook covering sample size, minimum detectable effect, and variance reduction via CUPED, and identified common pitfalls like unplanned stopping and peeking in A/B tests."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "1067330f8fdc"
+          ],
+          "raw_cited": [
+            "1067330f8fdc"
+          ],
+          "candidates": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "0e032204c913",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate built Looker dashboards for revenue, cohort retention, and refunds used by 60 people across finance and support."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate presented monthly retention insights to leadership and turned them into two roadmap items, showing ability to influence the product roadmap."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "raw_cited": [
+            "4093efd30f54"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "4093efd30f54"
+          ],
+          "rationale": "The candidate holds a BSc in Economics, which is a quantitative field as required."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "e7629df2d725"
+          ],
+          "raw_cited": [
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55"
+          ],
+          "gold_keys": [
+            "e7629df2d725"
+          ],
+          "rationale": "The candidate forecasted monthly subscriber counts with Prophet, achieving within 4% of actuals over a year."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ae6399a86d09"
+          ],
+          "raw_cited": [
+            "ae6399a86d09"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "ddda83260954",
+            "e7629df2d725",
+            "1067330f8fdc",
+            "9ec4ff1dd1c1"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate wrote SQL to reconcile Stripe payments with internal ledger, finding billing discrepancies in renewals."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "7df18caafa55",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate moved reports to dbt models, wrote dbt feature models for a churn model, and added data freshness tests in dbt."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2549,
+      "input_tokens": 1014,
+      "output_tokens": 476,
+      "cache_read_tokens": 2001,
+      "cost_usd": 0.001644,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 100,
+      "gold_score": 100,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "35752931da0c",
+            "9ec4ff1dd1c1",
+            "f290d53a5e37",
+            "ae6399a86d09"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate used SQL to reconcile Stripe payments with internal ledgers and used pandas to clean and label 12,000 support tickets for cancellation analysis."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "fefc0709bbaa"
+          ],
+          "raw_cited": [
+            "fefc0709bbaa"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "ddda83260954",
+            "c92f23979edf",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate wrote a guide and calculator notebook covering minimum detectable effect, sample size, and test duration, and implemented a two-sided test with CUPED adjustment to reduce variance and shorten test duration."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "1067330f8fdc"
+          ],
+          "raw_cited": [
+            "1067330f8fdc"
+          ],
+          "candidates": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "0e032204c913",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate built Looker dashboards for revenue, cohort retention, and refunds used by 60 people across finance and support."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "raw_cited": [
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate presented monthly retention insights to the leadership team and turned them into two roadmap items."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "raw_cited": [
+            "4093efd30f54"
+          ],
+          "candidates": [
+            "4093efd30f54",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "a8649d695266",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "4093efd30f54"
+          ],
+          "rationale": "The candidate has a BSc in Economics."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "e7629df2d725"
+          ],
+          "raw_cited": [
+            "e7629df2d725"
+          ],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55"
+          ],
+          "gold_keys": [
+            "e7629df2d725"
+          ],
+          "rationale": "The candidate forecasted monthly subscriber counts with Prophet for budget planning, within 4% of actuals over a year."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ae6399a86d09"
+          ],
+          "raw_cited": [
+            "ae6399a86d09"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "ddda83260954",
+            "e7629df2d725",
+            "1067330f8fdc",
+            "9ec4ff1dd1c1"
+          ],
+          "gold_keys": [
+            "ae6399a86d09",
+            "1067330f8fdc"
+          ],
+          "rationale": "The candidate wrote SQL to reconcile Stripe payments with the internal ledger, finding 2% of renewals billed twice."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "7df18caafa55"
+          ],
+          "candidates": [
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2313,
+      "input_tokens": 1014,
+      "output_tokens": 454,
+      "cache_read_tokens": 2001,
+      "cost_usd": 0.001589,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 1
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 21,
+      "gold_score": 21,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "ddda83260954"
+          ],
+          "rationale": "The candidate has 4 years of data analysis experience and built a churn prediction model in Python, but the role requires software engineering experience, which is not explicitly demonstrated."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "c92f23979edf",
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has experience deploying a model with Docker and FastAPI, but there is no mention of Kubernetes in the provided evidence."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with dbt for data transformation and Airflow for scheduling, but there is no mention of Terraform or infrastructure as code."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "aef68fa56e1c",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate mentions building and deploying models, but there is no specific mention of using a model registry or experiment tracking system like MLflow."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "a8649d695266",
+            "7c07e9be5dae",
+            "aef68fa56e1c",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate added a simple drift report comparing feature distributions to the training period and added checks for missing or late input data, showing some monitoring experience, but did not mention a full production monitoring system."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "7c07e9be5dae",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate scheduled daily feature refreshes with Airflow and deployed a model via FastAPI in Docker, showing elements of CI/CD, but did not mention full model training and deployment pipelines or automation of retraining."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "79ccb3c1250b",
+            "aadd734eb42e",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate mentions deploying a model with FastAPI and Docker but does not mention experience with GPU inference serving."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "4093efd30f54",
+            "ae6399a86d09",
+            "1067330f8fdc",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's background is in e-commerce and subscription businesses, with no mention of healthcare or other regulated industries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3525,
+      "input_tokens": 1019,
+      "output_tokens": 484,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.001516,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 21,
+      "gold_score": 21,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "e7629df2d725"
+          ],
+          "gold_keys": [
+            "ddda83260954"
+          ],
+          "rationale": "The candidate has 4 years of data analysis experience and built a churn prediction model in Python, but the requirement is for software engineering experience, which is not explicitly demonstrated."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "c92f23979edf",
+            "aadd734eb42e",
+            "7c07e9be5dae",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has experience with Docker for a personal project (C13, C24) but no mention of Kubernetes or production deployment with Kubernetes."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of Terraform or any infrastructure as code tools in the provided evidence."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "aef68fa56e1c",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate mentions model building and deployment but does not reference a model registry or experiment tracking system like MLflow."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "a8649d695266",
+            "7c07e9be5dae",
+            "aef68fa56e1c",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "f290d53a5e37"
+          ],
+          "rationale": "The candidate added a simple drift report comparing feature distributions to the training period (C18) and logged predictions for later review (C24), showing some monitoring experience, but it is not clear if this is production monitoring or includes full drift detection."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "raw_cited": [
+            "9c5641be7fb0",
+            "f290d53a5e37",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "7c07e9be5dae",
+            "ddda83260954",
+            "79ccb3c1250b",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate used Airflow for scheduling the churn model refresh (C6) and has deployed a model via FastAPI and Docker (C24), showing elements of CI/CD, but there is no explicit mention of full CI/CD pipelines for model training and deployment."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "7c07e9be5dae",
+            "79ccb3c1250b",
+            "aadd734eb42e",
+            "ddda83260954",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate mentions deploying a model with FastAPI and Docker but does not mention GPU inference serving."
+        },
+        {
+          "req_id": "r08",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "4093efd30f54",
+            "ae6399a86d09",
+            "1067330f8fdc",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate’s background is in e-commerce and subscription businesses, with no mention of healthcare or other regulated industries."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2736,
+      "input_tokens": 1019,
+      "output_tokens": 498,
+      "cache_read_tokens": 1977,
+      "cost_usd": 0.001699,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 1
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 59,
+      "gold_score": 45,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "93ee652efa26",
+            "35752931da0c",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "93ee652efa26",
+            "35752931da0c",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c",
+            "f290d53a5e37",
+            "aef68fa56e1c"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate fine-tuned a DistilBERT model using Hugging Face Transformers, as shown in their personal project and listed skills."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "9ec4ff1dd1c1"
+          ],
+          "rationale": "The candidate evaluated a churn model with ROC AUC and calibration, and in their review classifier project they used macro-F1 and hand-labeled test data, demonstrating understanding of classification metrics and labeled data quality."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "0e032204c913",
+            "91ff75861b63",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no evidence of building LLM applications with retrieval (RAG) or prompt design; their NLP work is limited to fine-tuning a transformer for classification."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "35752931da0c",
+            "aadd734eb42e"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "aadd734eb42e"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "35752931da0c",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has solid Python skills and built a FastAPI endpoint for their model, packaged in Docker, demonstrating API-building experience."
+        },
+        {
+          "req_id": "r05",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b",
+            "ddda83260954",
+            "93ee652efa26"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate notes that most errors in their review classifier were from reviews mentioning two problems, suggesting the task should be multi-label, showing some awareness, but they did not implement multi-label classification."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63",
+            "0e032204c913"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no evidence of experience with vector databases or embedding search in the provided excerpts."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "93ee652efa26",
+            "c92f23979edf",
+            "378cfdb8f71a",
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not published research or made open-source contributions in NLP; their project is personal and not mentioned as published or open-sourced."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2878,
+      "input_tokens": 1007,
+      "output_tokens": 437,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.001395,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 59,
+      "gold_score": 45,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "93ee652efa26",
+            "35752931da0c",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "93ee652efa26",
+            "35752931da0c",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c",
+            "f290d53a5e37",
+            "aef68fa56e1c"
+          ],
+          "gold_keys": [
+            "93ee652efa26",
+            "378cfdb8f71a",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate fine-tuned a DistilBERT model using Hugging Face Transformers, as shown in their personal project where they achieved 0.87 macro-F1 on a test set. They also list Hugging Face Transformers and PyTorch (basic) as skills."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 2,
+          "n_raw_valid": 2,
+          "cited": [
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "aef68fa56e1c",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "79ccb3c1250b",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "378cfdb8f71a",
+            "93ee652efa26",
+            "aef68fa56e1c",
+            "9ec4ff1dd1c1"
+          ],
+          "rationale": "The candidate demonstrated strong understanding of classification evaluation through their churn model work, where they compared logistic regression and gradient boosting using time-based validation and reported ROC AUC. In their product review classifier project, they hand-labeled 3,000 reviews into six classes and evaluated with macro-F1, noting issues with label quality such as reviews mentioning multiple problems."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "c92f23979edf",
+            "0e032204c913",
+            "91ff75861b63",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no evidence of building LLM applications with retrieval (RAG) or prompt design. Their projects involve fine-tuning a transformer for classification and building a churn model, but there is no mention of RAG, retrieval-augmented generation, or LLM application development."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "35752931da0c",
+            "aadd734eb42e",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "35752931da0c",
+            "aadd734eb42e",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "35752931da0c",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "gold_keys": [
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "rationale": "The candidate has solid Python engineering skills, as evidenced by their use of pandas, scikit-learn, and Hugging Face Transformers in multiple projects. They also built a FastAPI endpoint wrapped in Docker for their product review classifier, demonstrating API-building experience."
+        },
+        {
+          "req_id": "r05",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "raw_cited": [
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "378cfdb8f71a",
+            "9ec4ff1dd1c1",
+            "79ccb3c1250b",
+            "ddda83260954",
+            "93ee652efa26"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate identified that most remaining errors in their product review classifier were reviews mentioning two problems at once, suggesting the task should be multi-label. However, they did not implement a multi-label classification approach; they treated it as single-label."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63",
+            "0e032204c913"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no evidence of experience with vector databases or embedding search. The candidate worked with BigQuery, dbt, and Airflow, but no mention of vector databases or embedding-based search systems."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "93ee652efa26",
+            "c92f23979edf",
+            "378cfdb8f71a",
+            "aadd734eb42e",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not published research or made open-source contributions in NLP. Their project work includes fine-tuning a model and building an API, but there is no indication of academic publications or open-source contributions."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3138,
+      "input_tokens": 1007,
+      "output_tokens": 586,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.001767,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 1
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 8,
+      "gold_score": 4,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's experience is in data analysis and machine learning, not iOS development with Swift. No evidence of iOS or Swift work is present."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no experience with SwiftUI or UIKit. Their work focuses on data analysis tools like SQL, Python, dbt, and BigQuery, not mobile UI frameworks."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of HealthKit or other Apple frameworks in the candidate's evidence. Their work involves data modeling, experimentation, and churn prediction, not mobile platform integrations."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "fefc0709bbaa",
+            "79ccb3c1250b",
+            "4fb30d0fe626"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no experience shipping apps to the App Store or managing releases. Their work involves building dashboards, dbt models, and data pipelines, not mobile app deployment."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "1067330f8fdc",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "No evidence shows the candidate mentoring engineers. Their experience includes presenting insights to leadership and writing guides for experiments, but not mentoring development staff."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "aef68fa56e1c",
+            "ddda83260954",
+            "a8649d695266",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate built a churn prediction model with scikit-learn and deployed it in production, which involves machine learning concepts. However, this is server-side ML, not Core ML for on-device models on mobile."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate designed and analyzed 25+ A/B tests on web pages and wrote guidance on experiment design, but this is not mobile A/B testing specifically. The evidence shows experience with web experimentation, not mobile app experiments."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3252,
+      "input_tokens": 967,
+      "output_tokens": 473,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.001473,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "status": "ok",
+      "score": 8,
+      "gold_score": 4,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "e7629df2d725",
+            "ddda83260954",
+            "7df18caafa55",
+            "79ccb3c1250b",
+            "91ff75861b63"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's experience is in data analysis and machine learning, not iOS development with Swift. No evidence of iOS or Swift work is present."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no experience with SwiftUI or UIKit. Their work focuses on data analysis tools like SQL, Python, dbt, and BigQuery, not mobile UI frameworks."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "91ff75861b63",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "There is no mention of HealthKit or other Apple frameworks in the candidate's evidence. Their work involves data modeling, experimentation, and churn prediction, not mobile health or Apple-specific APIs."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "91ff75861b63",
+            "0e032204c913",
+            "fefc0709bbaa",
+            "79ccb3c1250b",
+            "4fb30d0fe626"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has no experience shipping apps to the App Store or managing releases. Their work involves building dashboards, dbt models, and Airflow DAGs for data pipelines, not mobile app deployment."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "ddda83260954",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "1067330f8fdc",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [],
+          "rationale": "No evidence shows the candidate mentoring engineers. Their work includes presenting insights to leadership and writing guides for experimentation, but not mentoring junior engineers."
+        },
+        {
+          "req_id": "r06",
+          "priority": "nice",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "raw_cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "aef68fa56e1c",
+            "ddda83260954",
+            "a8649d695266",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate built a churn prediction model with scikit-learn and deployed it in production, which involves machine learning concepts. However, this is server-side ML, not Core ML for on-device models on iOS."
+        },
+        {
+          "req_id": "r07",
+          "priority": "nice",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "raw_cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "candidates": [
+            "fefc0709bbaa",
+            "0e032204c913",
+            "4fb30d0fe626",
+            "7df18caafa55",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "fefc0709bbaa",
+            "0e032204c913"
+          ],
+          "rationale": "The candidate designed and analyzed 25+ A/B tests on web pages and wrote guidance on experiment design, but this is not mobile A/B testing. The evidence shows web-based experimentation, not mobile app testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2802,
+      "input_tokens": 967,
+      "output_tokens": 481,
+      "cache_read_tokens": 1957,
+      "cost_usd": 0.001639,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 1
+    }
+  ]
+}

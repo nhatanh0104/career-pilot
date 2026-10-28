@@ -1,4 +1,5 @@
-"""Eval metrics: retrieval (ranked chunk keys) and extraction (requirement matching).
+"""Eval metrics: retrieval (ranked chunk keys), extraction (requirement matching) and fit
+(level classification).
 Pure functions, no database or network."""
 
 import math
@@ -120,3 +121,38 @@ def percentile(values: Sequence[float], q: float) -> float | None:
     ordered = sorted(values)
     rank = max(1, math.ceil(q / 100 * len(ordered)))
     return ordered[rank - 1]
+
+
+# ---------------------------------------------------------------------------- fit
+
+
+def accuracy(pairs: Sequence[tuple[str, str]]) -> float | None:
+    """Share of (gold, predicted) pairs that agree."""
+    return sum(g == p for g, p in pairs) / len(pairs) if pairs else None
+
+
+def per_class_prf(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> dict[str, PRF]:
+    """Precision/recall/F1 per label, one-vs-rest. Recall for a label is e.g. gap recall
+    when the label is `none`."""
+    result = {}
+    for label in labels:
+        n_pred = sum(p == label for _, p in pairs)
+        n_gold = sum(g == label for g, _ in pairs)
+        n_both = sum(g == p == label for g, p in pairs)
+        result[label] = precision_recall_f1(n_pred, n_gold, n_both)
+    return result
+
+
+def macro_f1(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> float | None:
+    """Mean F1 over the labels that occur in gold. An undefined F1 (the label was never
+    predicted) counts as 0."""
+    per_class = per_class_prf(pairs, labels)
+    present = [label for label in labels if any(g == label for g, _ in pairs)]
+    if not present:
+        return None
+    return sum(per_class[label].f1 or 0.0 for label in present) / len(present)
+
+
+def confusion(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> dict[str, dict[str, int]]:
+    """gold label → predicted label → count."""
+    return {g: {p: sum(pair == (g, p) for pair in pairs) for p in labels} for g in labels}

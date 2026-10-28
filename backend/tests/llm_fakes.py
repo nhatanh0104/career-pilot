@@ -7,6 +7,7 @@ rather than hand-edited copies, so they stay in sync with the real response shap
 
 import copy
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -30,11 +31,54 @@ def extraction_response(jd_id: str = "jd01") -> dict[str, Any]:
     return recorded(f"nova-lite__extract__{jd_id}")
 
 
+def match_response(jd_id: str = "jd01") -> dict[str, Any]:
+    """Recorded by `evals.fit --record` on persona_sam; its chunk ids belong to the eval
+    database, so tests remap them with `remap_citations`."""
+    return recorded(f"nova-lite__match__{jd_id}")
+
+
+def shown_chunk_ids(request: dict[str, Any]) -> list[int]:
+    """The `[C<id>]` labels in the evidence block of a match request, in prompt order."""
+    text = " ".join(block.get("text", "") for block in request["system"])
+    return [int(c) for c in dict.fromkeys(re.findall(r"\[C(\d+)\]", text))]
+
+
+def remap_citations(response: dict[str, Any]) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """A queued item that answers with `response`, its recorded chunk labels mapped onto the
+    chunks actually shown in the request (first recorded id → first shown, and so on)."""
+
+    def answer(request: dict[str, Any]) -> dict[str, Any]:
+        shown = shown_chunk_ids(request)
+        tool_input = copy.deepcopy(_tool_input(response))
+        recorded_ids = list(
+            dict.fromkeys(c for m in tool_input["matches"] for c in m["evidence_chunk_ids"])
+        )
+        mapping = {c: f"C{shown[i % len(shown)]}" for i, c in enumerate(recorded_ids)}
+        for m in tool_input["matches"]:
+            m["evidence_chunk_ids"] = list(
+                dict.fromkeys(mapping[c] for c in m["evidence_chunk_ids"])
+            )
+        return with_tool_input(response, tool_input)
+
+    return answer
+
+
 def with_tool_input(response: dict[str, Any], tool_input: dict[str, Any]) -> dict[str, Any]:
     response = copy.deepcopy(response)
     for block in response["output"]["message"]["content"]:
         if "toolUse" in block:
             block["toolUse"]["input"] = tool_input
+    return response
+
+
+def split_tool_calls(response: dict[str, Any], key: str = "matches") -> dict[str, Any]:
+    """The same answer sent as one tool call per `key` item, as Nova Lite sometimes does."""
+    response = copy.deepcopy(response)
+    tool_input = _tool_input(response)
+    response["output"]["message"]["content"] = [
+        {"toolUse": {"toolUseId": f"tooluse_{i}", "name": "submit_result", "input": {key: [item]}}}
+        for i, item in enumerate(tool_input[key])
+    ]
     return response
 
 
@@ -76,9 +120,12 @@ def _tool_input(response: dict[str, Any]) -> dict[str, Any]:
 
 class FakeConverseClient:
     """Stands in for the boto3 bedrock-runtime client: returns (or raises) queued items in
-    order and keeps every request for assertions."""
+    order and keeps every request for assertions. A callable item is called with the request
+    and its result returned."""
 
-    def __init__(self, *items: dict[str, Any] | Exception) -> None:
+    def __init__(
+        self, *items: dict[str, Any] | Exception | Callable[[dict[str, Any]], dict[str, Any]]
+    ) -> None:
         self._items = list(items)
         self.requests: list[dict[str, Any]] = []
 
@@ -89,6 +136,8 @@ class FakeConverseClient:
         item = self._items.pop(0)
         if isinstance(item, Exception):
             raise item
+        if callable(item):
+            item = item(request)
         return copy.deepcopy(item)
 
 

@@ -9,6 +9,7 @@ import hashlib
 import json
 import logging
 import math
+import re
 import subprocess
 import time
 import uuid
@@ -16,7 +17,7 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, get_args
+from typing import Any, Literal, get_args
 
 from alembic import command
 from alembic.config import Config
@@ -29,6 +30,7 @@ from app.embeddings.voyage import Embedder
 from app.ingestion.service import ingest_document
 from app.models import Chunk, Document
 from app.schemas.documents import DocumentKind
+from app.schemas.fit import MatchLevel
 from app.schemas.jobs import Category, Priority
 
 logger = logging.getLogger(__name__)
@@ -48,6 +50,7 @@ RESUME_SUFFIXES = (".md", ".docx", ".pdf")
 # One source of truth: the API/LLM schemas.
 PRIORITIES = get_args(Priority)
 CATEGORIES = get_args(Category)
+LEVELS = get_args(MatchLevel)
 Bucket = Literal["well", "stretch", "mismatch"]
 BUCKETS = ("well", "stretch", "mismatch")
 # Fixed namespace so each profile maps to the same user id on every run.
@@ -86,6 +89,8 @@ class GoldRow:
     profile: str
     jd_id: str
     req_id: str
+    # Gold fit level (strong/partial/none) for the fit eval.
+    level: str
     gold_keys: tuple[str, ...]
     notes: str
 
@@ -151,12 +156,17 @@ def load_gold(requirements: dict[tuple[str, str], Requirement]) -> list[GoldRow]
                 profile=raw["profile"].strip(),
                 jd_id=raw["jd_id"].strip(),
                 req_id=raw["req_id"].strip(),
+                level=(raw.get("level") or "").strip(),
                 gold_keys=keys,
                 notes=(raw.get("notes") or "").strip(),
             )
             where = f"{path.name}:{line}"
             if (row.jd_id, row.req_id) not in requirements:
                 raise EvalDataError(f"{where}: unknown requirement {row.jd_id}/{row.req_id}")
+            if row.level not in LEVELS:
+                raise EvalDataError(f"{where}: level must be one of {LEVELS}")
+            if (row.level == "none") != (not row.gold_keys):
+                raise EvalDataError(f"{where}: level none if and only if there are no gold keys")
             if (row.profile, row.jd_id, row.req_id) in seen:
                 raise EvalDataError(f"{where}: duplicate label for {row.profile}/{row.req_id}")
             seen.add((row.profile, row.jd_id, row.req_id))
@@ -336,6 +346,10 @@ class CachingEmbedder:
             self._queries[text_] = self._inner.embed_query(text_)
         return self._queries[text_]
 
+    def embed_queries(self, texts: Sequence[str]) -> list[list[float]]:
+        self.prefetch_queries(texts)
+        return [self.embed_query(text_) for text_ in texts]
+
     def prefetch_queries(self, texts: Sequence[str]) -> None:
         todo = sorted(set(texts) - self._queries.keys())
         embed_queries = getattr(self._inner, "embed_queries", None)
@@ -349,3 +363,30 @@ class CachingEmbedder:
         if wait > 0:
             time.sleep(wait)
         self._last_call = time.monotonic()
+
+
+# ---------------------------------------------------------------------------- LLM
+
+
+class RecordingClient:
+    """Saves every raw Converse response (minus HTTP metadata) as `<model>__<case>__r<run>.json`,
+    a list in attempt order, for replay in the tests."""
+
+    def __init__(self, inner: Any, out_dir: Path, model: str) -> None:
+        self._inner = inner
+        self._out_dir = out_dir
+        self._slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
+        self._path: Path | None = None
+        self._responses: list[dict] = []
+
+    def start(self, case: str, run_index: int) -> None:
+        self._path = self._out_dir / f"{self._slug}__{case}__r{run_index}.json"
+        self._responses = []
+
+    def converse(self, **request: Any) -> dict[str, Any]:
+        response = self._inner.converse(**request)
+        assert self._path is not None, "call start() first"
+        self._responses.append({k: v for k, v in response.items() if k != "ResponseMetadata"})
+        self._out_dir.mkdir(parents=True, exist_ok=True)
+        self._path.write_text(json.dumps(self._responses, indent=2, ensure_ascii=False) + "\n")
+        return response
