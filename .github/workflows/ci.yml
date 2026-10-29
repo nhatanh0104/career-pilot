@@ -52,6 +52,51 @@ jobs:
       - name: Test
         run: uv run pytest
 
+      - name: Check the frontend's OpenAPI spec is current
+        run: |
+          uv run python -m app.openapi > ../frontend/openapi.json
+          git diff --exit-code ../frontend/openapi.json || (echo "Run 'make api-types' and commit the result." && exit 1)
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # Public placeholders: the build inlines NEXT_PUBLIC_* but never calls these.
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the generated API types are current
+        run: |
+          pnpm gen:api
+          git diff --exit-code src/lib/api/schema.d.ts || (echo "Run 'make api-types' and commit the result." && exit 1)
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
   gitleaks:
     runs-on: ubuntu-latest
     # On pull_request runs the action lists the PR's commits via the API; the repo's default

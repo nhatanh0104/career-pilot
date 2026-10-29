@@ -1,0 +1,77 @@
+import createClient, { type Middleware } from "openapi-fetch";
+
+import { env } from "@/lib/env";
+import { getSupabase } from "@/lib/supabase/client";
+
+import type { components, paths } from "./schema";
+
+export type Schemas = components["schemas"];
+
+/** A failed API call with a message that can be shown to the user as is. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    // 0 when the API couldn't be reached at all.
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+const authHeader: Middleware = {
+  async onRequest({ request }) {
+    const { data } = await getSupabase().auth.getSession();
+    const token = data.session?.access_token;
+    if (token) request.headers.set("Authorization", `Bearer ${token}`);
+    return request;
+  },
+};
+
+export const api = createClient<paths>({ baseUrl: env.apiUrl });
+api.use(authHeader);
+
+type Result<T> = { data?: T; error?: unknown; response: Response };
+
+/** Runs an openapi-fetch call and returns its data, or throws an `ApiError`. */
+export async function call<T>(
+  run: () => Promise<Result<T>>,
+): Promise<{ data: T; response: Response }> {
+  let result: Result<T>;
+  try {
+    result = await run();
+  } catch {
+    throw new ApiError(
+      `Can't reach the API at ${env.apiUrl}. Is the backend running (make dev)?`,
+      0,
+    );
+  }
+  const { data, error, response } = result;
+  if (error !== undefined || !response.ok) {
+    throw new ApiError(errorMessage(error, response.status), response.status);
+  }
+  return { data: data as T, response };
+}
+
+type ValidationIssue = { loc?: (string | number)[]; msg?: string };
+
+/** FastAPI errors are `{detail: string}` (our HTTPExceptions, written for display) or
+ * `{detail: ValidationIssue[]}` (request validation). */
+function errorMessage(error: unknown, status: number): string {
+  const detail = (error as { detail?: unknown } | undefined)?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    return (detail as ValidationIssue[])
+      .map(({ loc, msg }) => {
+        const field = loc?.filter((part) => part !== "body").join(".");
+        return field ? `${field}: ${msg}` : (msg ?? "Invalid value");
+      })
+      .join("; ");
+  }
+  if (status >= 500) return `The server failed (${status}). Check the backend logs.`;
+  return `Request failed (${status}).`;
+}
+
+export function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : "Something went wrong.";
+}
