@@ -48,7 +48,7 @@ function reportResult({ document, created, embedded, replaced_document_id }: Sch
   );
   if (!embedded) {
     toast.warning(
-      "Stored, but embeddings are pending: search is keyword-only until `make embed` runs.",
+      "Stored, but embedding failed: this file is keyword-search only for now. Use Retry in the list below.",
     );
   }
 }

@@ -1,22 +1,29 @@
 "use client";
 
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, Trash2Icon } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import { toast } from "sonner";
+
+import { ConfirmDelete } from "@/components/confirm-delete";
 
 import { PriorityBadge, StatusBadge } from "@/components/job-badges";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, errorText } from "@/lib/api/client";
-import { useJob } from "@/lib/api/queries";
+import { DELETE_JOB_DESCRIPTION } from "@/components/jobs-table";
+import { useDeleteJob, useJob } from "@/lib/api/queries";
 import { formatDate } from "@/lib/format";
 
 export function JobDetail() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
+  const router = useRouter();
   const { data: job, error, isPending } = useJob(id);
+  const deleteJob = useDeleteJob();
 
   if (!Number.isInteger(id) || id <= 0 || (error instanceof ApiError && error.status === 404)) {
     return <NotFound />;
@@ -39,6 +46,21 @@ export function JobDetail() {
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{job.title}</h1>
           <StatusBadge status={job.status} />
+          <ConfirmDelete
+            trigger={
+              <Button variant="outline" size="sm" className="ml-auto">
+                <Trash2Icon />
+                Delete job
+              </Button>
+            }
+            title={`Delete ${job.title} at ${job.company}?`}
+            description={DELETE_JOB_DESCRIPTION}
+            onConfirm={async () => {
+              await deleteJob.mutateAsync(job.id);
+              toast.success(`Deleted ${job.title} at ${job.company}.`);
+              router.push("/jobs");
+            }}
+          />
         </div>
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           {job.company} · added {formatDate(job.created_at)}

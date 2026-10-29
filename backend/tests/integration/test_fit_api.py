@@ -5,7 +5,7 @@ from sqlalchemy import Engine, delete, func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.llm.prompts import match_requirements as prompt
-from app.models import Chunk, Document, FitAnalysis, Job, LlmCall, Requirement, RequirementMatch
+from app.models import Chunk, FitAnalysis, Job, LlmCall, Requirement, RequirementMatch
 from tests.integration.helpers import NOTES, RESUME, FakeEmbedder, make_client, upload
 from tests.llm_fakes import (
     FakeConverseClient,
@@ -341,12 +341,32 @@ def test_removed_source_is_flagged(engine: Engine, db: Session, user_id: uuid.UU
     api, _ = _api(engine, user_id, cite_first_shown)
     body = api.post(f"/jobs/{job_id}/analyze").json()
     cited = body["matches"][0]["evidence"][0]
-    # Replacing or deleting a document removes its chunks; the analysis keeps the ids.
-    db.execute(delete(Document).where(Document.id == cited["document_id"]))
-    db.commit()
+    # Deleting (or replacing) a document removes its chunks; the analysis keeps the ids.
+    assert api.delete(f"/documents/{cited['document_id']}").status_code == 204
 
     match = api.get(f"/jobs/{job_id}/analyses/{body['id']}").json()["matches"][0]
 
     assert match["level"] == "strong"
     assert match["evidence"] == []
     assert match["flags"] == ["source_removed"]
+
+
+def test_deleting_a_job_deletes_its_analyses(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    _profile(engine, user_id)
+    job_id = _job(db, user_id)
+    api, _ = _api(engine, user_id, remap_citations(match_response()))
+    analysis_id = api.post(f"/jobs/{job_id}/analyze").json()["id"]
+
+    assert api.delete(f"/jobs/{job_id}").status_code == 204
+
+    assert _analysis_count(db, job_id) == 0
+    assert (
+        db.scalar(
+            select(func.count())
+            .select_from(RequirementMatch)
+            .where(RequirementMatch.analysis_id == analysis_id)
+        )
+        == 0
+    )

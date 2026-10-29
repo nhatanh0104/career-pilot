@@ -6,7 +6,14 @@ from sqlalchemy import Engine, func, select, text
 from sqlalchemy.orm import Session
 
 from app.models import Chunk, Document
-from tests.integration.helpers import FIXTURES, RESUME, make_client, upload
+from tests.integration.helpers import (
+    FIXTURES,
+    RESUME,
+    FailingEmbedder,
+    FakeEmbedder,
+    make_client,
+    upload,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -96,6 +103,84 @@ def test_documents_are_scoped_to_the_user(engine: Engine, api: TestClient) -> No
     assert other.get("/documents").json() == []
     # The same content is a new document for another user, not a dedup hit.
     assert upload(other, "resume.md", RESUME).status_code == 201
+
+
+def _unembedded_upload(api: TestClient) -> dict:
+    """Upload with no Voyage key (the `api` fixture), so every chunk is stored unembedded."""
+    document = upload(api, "resume.md", RESUME).json()["document"]
+    assert document["embedded_count"] == 0
+    return document
+
+
+def test_retry_embedding_fills_in_missing_embeddings(
+    engine: Engine, api: TestClient, user_id: uuid.UUID
+) -> None:
+    document = _unembedded_upload(api)
+    embedder = FakeEmbedder()
+    retry = make_client(engine, user_id, embedder=embedder)
+
+    response = retry.post(f"/documents/{document['id']}/embed")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["id"] == document["id"]
+    assert body["embedded_count"] == body["chunk_count"] == document["chunk_count"]
+    # Nothing left to do: a second retry makes no Voyage call.
+    calls = len(embedder.calls)
+    assert retry.post(f"/documents/{document['id']}/embed").json() == body
+    assert len(embedder.calls) == calls
+
+
+def test_retry_embedding_when_voyage_fails_is_503(
+    engine: Engine, api: TestClient, user_id: uuid.UUID
+) -> None:
+    document = _unembedded_upload(api)
+    retry = make_client(engine, user_id, embedder=FailingEmbedder())
+
+    response = retry.post(f"/documents/{document['id']}/embed")
+
+    assert response.status_code == 503
+    assert api.get("/documents").json()[0]["embedded_count"] == 0
+
+
+def test_retry_embedding_without_voyage_key_is_503(api: TestClient) -> None:
+    document = _unembedded_upload(api)
+
+    assert api.post(f"/documents/{document['id']}/embed").status_code == 503
+
+
+def test_retry_embedding_other_users_document_is_404(engine: Engine, api: TestClient) -> None:
+    document = _unembedded_upload(api)
+    other = make_client(engine, uuid.uuid4(), embedder=FakeEmbedder())
+
+    assert other.post(f"/documents/{document['id']}/embed").status_code == 404
+    assert api.get("/documents").json()[0]["embedded_count"] == 0
+
+
+def test_delete_document_removes_it_and_its_chunks(
+    api: TestClient, db: Session, user_id: uuid.UUID
+) -> None:
+    doc_id = upload(api, "resume.md", RESUME).json()["document"]["id"]
+
+    response = api.delete(f"/documents/{doc_id}")
+
+    assert response.status_code == 204
+    assert _document_count(db, user_id) == 0
+    assert db.scalar(select(func.count(Chunk.id)).where(Chunk.document_id == doc_id)) == 0
+    assert api.get("/documents").json() == []
+    assert api.delete(f"/documents/{doc_id}").status_code == 404
+    # The same file can be uploaded again afterwards (no stale dedup hit).
+    assert upload(api, "resume.md", RESUME).status_code == 201
+
+
+def test_other_users_document_cannot_be_deleted(
+    engine: Engine, api: TestClient, db: Session, user_id: uuid.UUID
+) -> None:
+    doc_id = upload(api, "resume.md", RESUME).json()["document"]["id"]
+    other = make_client(engine, uuid.uuid4())
+
+    assert other.delete(f"/documents/{doc_id}").status_code == 404
+    assert _document_count(db, user_id) == 1
 
 
 def test_list_documents(api: TestClient) -> None:
