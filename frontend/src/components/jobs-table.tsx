@@ -1,11 +1,13 @@
 "use client";
 
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, Trash2Icon } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { StatusBadge } from "@/components/job-badges";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -16,11 +18,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { errorText } from "@/lib/api/client";
-import { useJobs } from "@/lib/api/queries";
+import { useDeleteJob, useJobs } from "@/lib/api/queries";
 import { formatDate } from "@/lib/format";
+
+export const DELETE_JOB_DESCRIPTION =
+  "Its requirements and all its fit analyses are deleted too. Your documents are not affected. This can't be undone.";
 
 export function JobsTable() {
   const { data, error, isPending } = useJobs();
+  const deleteJob = useDeleteJob();
 
   if (isPending) return <Skeleton className="h-32 w-full" />;
   if (error) {
@@ -52,6 +58,9 @@ export function JobsTable() {
           <TableHead>Status</TableHead>
           <TableHead className="text-right">Requirements</TableHead>
           <TableHead>Added</TableHead>
+          <TableHead className="w-0">
+            <span className="sr-only">Actions</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -81,6 +90,25 @@ export function JobsTable() {
             </TableCell>
             <TableCell className="text-right tabular-nums">{job.requirement_count}</TableCell>
             <TableCell className="text-muted-foreground">{formatDate(job.created_at)}</TableCell>
+            <TableCell>
+              <ConfirmDelete
+                trigger={
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Delete ${job.title} at ${job.company}`}
+                  >
+                    <Trash2Icon />
+                  </Button>
+                }
+                title={`Delete ${job.title} at ${job.company}?`}
+                description={DELETE_JOB_DESCRIPTION}
+                onConfirm={async () => {
+                  await deleteJob.mutateAsync(job.id);
+                  toast.success(`Deleted ${job.title} at ${job.company}.`);
+                }}
+              />
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

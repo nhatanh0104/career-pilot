@@ -138,3 +138,30 @@ def test_jd_length_is_validated(engine: Engine, user_id: uuid.UUID, jd_text: str
     api = _api(engine, user_id, max_jd_chars=100)
 
     assert api.post("/jobs", json={**JOB, "jd_text": jd_text}).status_code == 422
+
+
+def test_delete_job_removes_it_and_its_requirements(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+
+    response = api.delete(f"/jobs/{job_id}")
+
+    assert response.status_code == 204
+    assert _job_count(db, user_id) == 0
+    assert (
+        db.scalar(select(func.count()).select_from(Requirement).where(Requirement.job_id == job_id))
+        == 0
+    )
+    assert api.get(f"/jobs/{job_id}").status_code == 404
+    assert api.delete(f"/jobs/{job_id}").status_code == 404
+
+
+def test_other_users_job_cannot_be_deleted(engine: Engine, db: Session, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+    other = make_client(engine, uuid.uuid4())
+
+    assert other.delete(f"/jobs/{job_id}").status_code == 404
+    assert _job_count(db, user_id) == 1

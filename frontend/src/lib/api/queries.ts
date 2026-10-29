@@ -42,6 +42,29 @@ export function useUploadDocument() {
   });
 }
 
+export function useEmbedDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) =>
+      (
+        await call(() =>
+          api.POST("/documents/{document_id}/embed", { params: { path: { document_id: id } } }),
+        )
+      ).data,
+    // Partial progress is kept on failure, so refresh the counts either way.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: keys.documents }),
+  });
+}
+
+export function useDeleteDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) =>
+      call(() => api.DELETE("/documents/{document_id}", { params: { path: { document_id: id } } })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.documents }),
+  });
+}
+
 export function useJobs() {
   return useQuery({
     queryKey: keys.jobs,
@@ -64,6 +87,18 @@ export function useCreateJob() {
     mutationFn: async (body: JobCreate) => (await call(() => api.POST("/jobs", { body }))).data,
     onSuccess: (job) => {
       queryClient.setQueryData(keys.job(job.id), job);
+      return queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true });
+    },
+  });
+}
+
+export function useDeleteJob() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: number) =>
+      call(() => api.DELETE("/jobs/{job_id}", { params: { path: { job_id: id } } })),
+    onSuccess: (_, id) => {
+      queryClient.removeQueries({ queryKey: keys.job(id) });
       return queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true });
     },
   });

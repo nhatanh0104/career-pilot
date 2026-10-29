@@ -2,7 +2,7 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.llm_errors import llm_http_error, no_llm
@@ -97,6 +97,15 @@ def get_job(job_id: int, session: DbSession, user_id: UserId) -> JobOut:
         # Same answer for "doesn't exist" and "someone else's": ids don't leak.
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Job not found.")
     return _job_out(job)
+
+
+@router.delete("/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_job(job_id: int, session: DbSession, user_id: UserId) -> None:
+    """Delete a job with its requirements and fit analyses (ON DELETE CASCADE)."""
+    deleted = session.execute(delete(Job).where(Job.id == job_id, Job.user_id == user_id)).rowcount
+    if not deleted:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Job not found.")
+    session.commit()
 
 
 def _job_out(job: Job) -> JobOut:

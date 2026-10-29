@@ -115,6 +115,28 @@ def list_documents(session: Session, user_id: uuid.UUID) -> list[DocumentOut]:
     return [_document_out(document, chunks, embedded) for document, chunks, embedded in rows]
 
 
+def embed_document(
+    session: Session, embedder: Embedder, user_id: uuid.UUID, document_id: int
+) -> DocumentOut | None:
+    """Embed the document's chunks that have no embedding yet (a retry after Voyage failed or
+    no key was set at upload time). Returns the updated document, or None if the user has no
+    such document.
+
+    Raises `EmbeddingError` if Voyage fails; batches finished before the failure are kept.
+    """
+    document = session.scalar(
+        select(Document).where(Document.id == document_id, Document.user_id == user_id)
+    )
+    if document is None:
+        return None
+    try:
+        embed_pending(session, embedder, document_id=document.id)
+    except EmbeddingError:
+        session.rollback()
+        raise
+    return _document_out(document, *_counts(session, document.id))
+
+
 def _embed_document(session: Session, embedder: Embedder | None, document_id: int) -> None:
     if embedder is None:
         return
@@ -134,15 +156,21 @@ def _find_by_hash(session: Session, user_id: uuid.UUID, digest: str) -> Document
 def _upload_result(
     session: Session, document: Document, created: bool, replaced_document_id: int | None = None
 ) -> UploadResult:
-    chunks, embedded = session.execute(
-        select(*_COUNTS).where(Chunk.document_id == document.id)
-    ).one()
+    chunks, embedded = _counts(session, document.id)
     return UploadResult(
         document=_document_out(document, chunks, embedded),
         created=created,
         embedded=embedded == chunks,
         replaced_document_id=replaced_document_id,
     )
+
+
+def _counts(session: Session, document_id: int) -> tuple[int, int]:
+    """(chunks, embedded chunks) for one document."""
+    chunks, embedded = session.execute(
+        select(*_COUNTS).where(Chunk.document_id == document_id)
+    ).one()
+    return chunks, embedded
 
 
 def _document_out(document: Document, chunk_count: int, embedded_count: int) -> DocumentOut:
