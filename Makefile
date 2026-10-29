@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval-extraction eval-fit eval dev lint format test check
+.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval-extraction eval-fit eval dev web api-types web-check lint format test check
 
 install:
 	cd backend && uv sync
@@ -46,6 +46,19 @@ eval: eval-retrieval eval-extraction eval-fit
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
+
+# Frontend (Next.js) on :3000; needs frontend/.env.local (copy frontend/.env.example).
+web:
+	cd frontend && pnpm dev
+
+# Regenerates the frontend's API types from the backend's OpenAPI spec (no server needed).
+# Run after changing a route or schema; CI fails if frontend/openapi.json is stale.
+api-types:
+	cd backend && uv run python -m app.openapi > ../frontend/openapi.json
+	cd frontend && pnpm gen:api
+
+web-check:
+	cd frontend && pnpm lint && pnpm typecheck && pnpm build
 
 lint:
 	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals
