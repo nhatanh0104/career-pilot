@@ -6,12 +6,20 @@ import { api, call, type Schemas } from "./client";
 
 export type DocumentKind = Schemas["DocumentOut"]["kind"];
 export type JobCreate = Schemas["JobCreate"];
+export type FitAnalysis = Schemas["FitAnalysisOut"];
+export type RequirementMatch = Schemas["RequirementMatchOut"];
 
 const keys = {
   documents: ["documents"] as const,
   jobs: ["jobs"] as const,
   job: (id: number) => ["jobs", id] as const,
+  // Under the job's key, so removing the job's queries removes these too.
+  analyses: (jobId: number) => ["jobs", jobId, "analyses"] as const,
+  analysis: (jobId: number, analysisId: number) =>
+    ["jobs", jobId, "analyses", analysisId] as const,
 };
+
+export const analyzeMutationKey = (jobId: number) => ["analyze", jobId] as const;
 
 export function useDocuments() {
   return useQuery({
@@ -100,6 +108,52 @@ export function useDeleteJob() {
     onSuccess: (_, id) => {
       queryClient.removeQueries({ queryKey: keys.job(id) });
       return queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true });
+    },
+  });
+}
+
+export function useAnalyses(jobId: number) {
+  return useQuery({
+    queryKey: keys.analyses(jobId),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/jobs/{job_id}/analyses", { params: { path: { job_id: jobId } } }),
+        )
+      ).data,
+  });
+}
+
+export function useAnalysis(jobId: number, analysisId: number | undefined) {
+  return useQuery({
+    queryKey: keys.analysis(jobId, analysisId ?? 0),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/jobs/{job_id}/analyses/{analysis_id}", {
+            params: { path: { job_id: jobId, analysis_id: analysisId! } },
+          }),
+        )
+      ).data,
+    enabled: analysisId !== undefined,
+  });
+}
+
+export function useAnalyzeJob(jobId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: analyzeMutationKey(jobId),
+    mutationFn: async () =>
+      (
+        await call(() =>
+          api.POST("/jobs/{job_id}/analyze", { params: { path: { job_id: jobId } } }),
+        )
+      ).data,
+    // Here rather than in mutate()'s options, which only run while the page still observes the
+    // mutation: the result is cached even if the user left before the request finished.
+    onSuccess: (analysis) => {
+      queryClient.setQueryData(keys.analysis(jobId, analysis.id), analysis);
+      return queryClient.invalidateQueries({ queryKey: keys.analyses(jobId), exact: true });
     },
   });
 }
