@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -52,6 +53,7 @@ export function AppNav() {
       </div>
       <div className="ml-auto flex items-center gap-3">
         {email && <span className="hidden text-sm text-muted-foreground sm:inline">{email}</span>}
+        <ThemeToggle />
         <Button variant="outline" size="sm" onClick={signOut}>
           Sign out
         </Button>

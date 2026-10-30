@@ -2,6 +2,23 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-10-30 · Fit analysis stays a synchronous request (no SSE, no status column)
+
+**Decision.** `POST /jobs/{id}/analyze` stays synchronous. While it runs, the job page shows
+client-side stages driven by elapsed time ("Retrieving evidence…", "Matching requirements…",
+"Validating citations and scoring…"). The stages follow the pipeline's order but aren't
+reported by the server.
+
+**Why.** PLAN §2 assumed 20–40 s per analysis and planned SSE or a polled `status` column for
+that. Measured: the match call is p50 3.5 s / p95 4.9 s on Nova Lite (`fit_v3.json`), and a
+whole request (one Voyage batch for the requirement queries + the match call + validation +
+insert) took 6.5–6.6 s locally on two jobs (7 and 9 requirements). Streaming progress for a
+request that short would add a job table, a background worker or SSE plumbing, and failure
+states for each, for no visible gain.
+
+**Revisit if** p95 on Render goes above ~20 s (cold starts, larger JDs, a slower model) or a
+proxy in front of Render starts timing requests out.
+
 ## 2026-10-28 · Match call: keep Nova Lite (re-test vs Nova 2 Lite)
 
 **Decision.** The fit-analysis match call (`match_requirements.v1`) stays on
