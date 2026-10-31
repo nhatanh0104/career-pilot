@@ -48,7 +48,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -90,7 +95,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/documents/{document_id}/embed": {
@@ -101,6 +111,11 @@
         "summary": "Retry Embedding",
         "description": "Embed the document's chunks that are still missing an embedding.\n\nUploads succeed even when Voyage fails; this is the retry. A no-op when every chunk is\nalready embedded.",
         "operationId": "retry_embedding_documents__document_id__embed_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "document_id",
@@ -144,6 +159,11 @@
         "summary": "Delete Document",
         "description": "Delete a document and its chunks (ON DELETE CASCADE).\n\nPast analyses keep their levels and scores; evidence they cited from this document is\nreported as `source_removed`.",
         "operationId": "delete_document_documents__document_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "document_id",
@@ -179,6 +199,11 @@
         ],
         "summary": "Search Chunks",
         "operationId": "search_chunks_search_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "q",
@@ -265,7 +290,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -305,7 +335,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/jobs/{job_id}": {
@@ -315,6 +350,11 @@
         ],
         "summary": "Get Job",
         "operationId": "get_job_jobs__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "job_id",
@@ -349,6 +389,62 @@
           }
         }
       },
+      "patch": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Update Job",
+        "description": "Change a job's tracker status.",
+        "operationId": "update_job_jobs__job_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
       "delete": {
         "tags": [
           "jobs"
@@ -356,6 +452,11 @@
         "summary": "Delete Job",
         "description": "Delete a job with its requirements and fit analyses (ON DELETE CASCADE).",
         "operationId": "delete_job_jobs__job_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "job_id",
@@ -392,6 +493,11 @@
         "summary": "Analyze",
         "description": "Run a fit analysis for the job against the user's r\u00e9sum\u00e9 and notes.\n\nSynchronous. The match call runs before anything is written, so a failure stores nothing\nand the client can retry. Each run adds a new analysis; older ones are kept.",
         "operationId": "analyze_jobs__job_id__analyze_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "job_id",
@@ -435,6 +541,11 @@
         "summary": "List Analyses",
         "description": "Newest first.",
         "operationId": "list_analyses_jobs__job_id__analyses_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "job_id",
@@ -481,6 +592,11 @@
         ],
         "summary": "Get Analysis",
         "operationId": "get_analysis_jobs__job_id__analyses__analysis_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "job_id",
@@ -942,6 +1058,27 @@
         ],
         "title": "JobSummary"
       },
+      "JobUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "saved",
+              "applied",
+              "interviewing",
+              "offer",
+              "rejected"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "JobUpdate"
+      },
       "RequirementMatchOut": {
         "properties": {
           "requirement_id": {
@@ -1245,6 +1382,12 @@
           "type"
         ],
         "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
       }
     }
   }

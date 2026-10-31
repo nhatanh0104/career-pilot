@@ -35,6 +35,13 @@ class LLMRequestError(LLMError):
     kind = "request_error"
 
 
+class LLMAccessError(LLMRequestError):
+    """The server can't use the model: no or invalid AWS credentials, missing IAM permission or
+    model access. A setup problem on our side; retrying won't help."""
+
+    kind = "access_error"
+
+
 class LLMRefusal(LLMError):
     """The model refused, or a guardrail / content filter stopped it."""
 

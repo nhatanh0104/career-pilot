@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     database_url: str = "postgresql+psycopg://careerpilot:careerpilot@localhost:5432/careerpilot"
+    # Supabase's session pooler caps clients per user (~15 on the free tier).
+    db_pool_size: int = Field(default=5, gt=0)
+    db_max_overflow: int = Field(default=2, ge=0)
 
     # Bedrock auth uses the standard AWS credential chain (env vars, profile or IAM role).
     aws_region: str = "us-east-1"
@@ -36,11 +39,14 @@ class Settings(BaseSettings):
     llm_max_output_tokens: int = Field(default=4096, gt=0)
     max_jd_chars: int = Field(default=15_000, gt=0)
 
+    # Set → every request needs a Supabase access token, verified against the project's JWKS
+    # (asymmetric signing keys, so no shared secret). Empty → `dev_user_id`, and only locally.
     supabase_url: str = ""
-    supabase_jwt_secret: SecretStr = SecretStr("")
-    supabase_service_role_key: SecretStr = SecretStr("")
+    jwt_audience: str = "authenticated"
+    jwks_cache_s: int = Field(default=600, gt=0)
+    jwt_leeway_s: int = Field(default=30, ge=0)
 
-    # Stand-in for the authenticated user until Supabase JWT auth lands (D10); local only.
+    # Stand-in for the authenticated user when `supabase_url` is empty; local only.
     dev_user_id: uuid.UUID = uuid.UUID("f9f73651-efc5-4776-a79a-e461f493780c")
     max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
 

@@ -2,6 +2,31 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-10-31 · Deploy: Render free plan in Singapore, migrations at container start, JWT via JWKS
+
+**Decision.** The API runs as one Docker web service on Render's **free** plan in
+**Singapore**; the Supabase project is in Tokyo, and Singapore is Render's closest region.
+Bedrock stays in **us-east-1** (`us.amazon.nova-lite-v1:0`). The container's start script runs
+`alembic upgrade head` before uvicorn. The API verifies Supabase access tokens with the
+project's **JWKS** (ES256), checking signature, `exp`, `aud = authenticated`, `iss` and
+`role = authenticated`, and uses `sub` as the user id.
+
+**Why.**
+- Free plan: it's a portfolio demo. The cost is a cold start of up to a minute after 15 idle
+  minutes and no pre-deploy command. One instance means migrating at start can't race another
+  container. Moving to the Starter plan needs only `plan:` in `render.yaml` and, optionally,
+  the migration moved to a pre-deploy command.
+- Bedrock region: an analysis makes two LLM calls, so us-east-1 adds roughly 2 × 150 ms to a
+  ~6.5 s request. The Tokyo profiles cost about 20% more and would need new pricing entries
+  and IAM changes, and every eval number so far was measured in us-east-1.
+- JWKS: Supabase signs with asymmetric keys, so there's no shared secret to keep, and the
+  key cache (`PyJWKClient`, refetched on an unknown `kid`) handles rotation.
+  `SUPABASE_JWT_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` were dropped from the settings.
+
+**Revisit if** cold starts hurt the demo (move to Starter), prod analyze latency on Render
+approaches the ~20 s threshold above (measure with `make smoke`), or Bedrock in us-east-1
+turns out to be the bulk of the latency.
+
 ## 2026-10-30 · Fit analysis stays a synchronous request (no SSE, no status column)
 
 **Decision.** `POST /jobs/{id}/analyze` stays synchronous. While it runs, the job page shows

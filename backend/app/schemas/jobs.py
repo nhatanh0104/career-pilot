@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, HttpUrl, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
 
 # Mirrors PRIORITIES in app/models/jobs.py (the CHECK constraint).
 Priority = Literal["must", "nice"]
@@ -41,6 +41,12 @@ class JobCreate(BaseModel):
     # Upper bound is MAX_JD_CHARS, checked in the route (it's a setting).
     jd_text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     url: HttpUrl | None = None
+
+
+class JobUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: JobStatus
 
 
 class RequirementOut(BaseModel):

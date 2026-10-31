@@ -9,7 +9,7 @@ const HOME_PATH = "/documents";
 /** Refreshes the Supabase session cookies and keeps signed-out users on /login.
  *
  * This is an optimistic check for routing only: the API authorizes every request itself
- * (bearer token, verified by the backend from D10 on).
+ * (bearer token, verified by the backend against the Supabase JWKS).
  */
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
   let response = NextResponse.next({ request });

@@ -6,6 +6,8 @@ import { api, call, type Schemas } from "./client";
 
 export type DocumentKind = Schemas["DocumentOut"]["kind"];
 export type JobCreate = Schemas["JobCreate"];
+export type JobStatus = Schemas["JobSummary"]["status"];
+export const JOB_STATUSES: JobStatus[] = ["saved", "applied", "interviewing", "offer", "rejected"];
 export type FitAnalysis = Schemas["FitAnalysisOut"];
 export type RequirementMatch = Schemas["RequirementMatchOut"];
 
@@ -108,6 +110,37 @@ export function useDeleteJob() {
     onSuccess: (_, id) => {
       queryClient.removeQueries({ queryKey: keys.job(id) });
       return queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true });
+    },
+  });
+}
+
+export function useUpdateJobStatus() {
+  const queryClient = useQueryClient();
+  type Job = Schemas["JobSummary"];
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: number; status: JobStatus }) =>
+      (
+        await call(() =>
+          api.PATCH("/jobs/{job_id}", { params: { path: { job_id: id } }, body: { status } }),
+        )
+      ).data,
+    // Optimistic: the list shows the new status at once and rolls back if the request fails.
+    onMutate: async ({ id, status }) => {
+      await queryClient.cancelQueries({ queryKey: keys.jobs, exact: true });
+      const previous = queryClient.getQueryData<Job[]>(keys.jobs);
+      queryClient.setQueryData<Job[]>(keys.jobs, (jobs) =>
+        jobs?.map((job) => (job.id === id ? { ...job, status } : job)),
+      );
+      return { previous };
+    },
+    onError: (_, __, context) => {
+      if (context?.previous) queryClient.setQueryData(keys.jobs, context.previous);
+    },
+    onSuccess: (updated) => {
+      queryClient.setQueryData<Job[]>(keys.jobs, (jobs) =>
+        jobs?.map((job) => (job.id === updated.id ? updated : job)),
+      );
+      return queryClient.invalidateQueries({ queryKey: keys.job(updated.id), exact: true });
     },
   });
 }

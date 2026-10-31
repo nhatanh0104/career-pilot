@@ -1,10 +1,12 @@
 from typing import Any
 
 import pytest
+from botocore.exceptions import NoCredentialsError, NoRegionError
 from pydantic import BaseModel
 
 from app.llm import (
     CostCapExceeded,
+    LLMAccessError,
     LLMNotConfigured,
     LLMRefusal,
     LLMRequestError,
@@ -135,20 +137,40 @@ def test_retries_run_out(rows) -> None:
     assert len(rows) == 3
 
 
-@pytest.mark.parametrize(
-    ("code", "status"),
-    [("AccessDeniedException", 403), ("ValidationException", 400)],
-)
-def test_request_errors_are_not_retried(rows, code: str, status: int) -> None:
-    fake = FakeConverseClient(client_error(code, status))
+def test_request_errors_are_not_retried(rows) -> None:
+    fake = FakeConverseClient(client_error("ValidationException", 400))
     llm, sleeps = make_llm(fake, _no_db)
 
-    with pytest.raises(LLMRequestError, match=code):
+    with pytest.raises(LLMRequestError, match="ValidationException"):
         _parse(llm)
 
     assert len(fake.requests) == 1
     assert sleeps == []
     assert rows[0]["status"] == "request_error"
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        client_error("AccessDeniedException", 403),
+        client_error("UnrecognizedClientException", 403),
+        client_error("InvalidSignatureException", 403),
+        client_error("ExpiredTokenException", 403),
+        NoCredentialsError(),
+        NoRegionError(),
+    ],
+    ids=["access-denied", "unknown-key", "wrong-secret", "expired", "no-credentials", "no-region"],
+)
+def test_setup_errors_are_access_errors_and_not_retried(rows, error: Exception) -> None:
+    fake = FakeConverseClient(error)
+    llm, sleeps = make_llm(fake, _no_db)
+
+    with pytest.raises(LLMAccessError):
+        _parse(llm)
+
+    assert len(fake.requests) == 1
+    assert sleeps == []
+    assert rows[0]["status"] == "access_error"
 
 
 def test_max_tokens_is_reported_before_parsing(rows) -> None:

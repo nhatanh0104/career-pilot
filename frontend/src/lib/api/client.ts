@@ -42,15 +42,30 @@ export async function call<T>(
     result = await run();
   } catch {
     throw new ApiError(
-      `Can't reach the API at ${env.apiUrl}. Is the backend running (make dev)?`,
+      process.env.NODE_ENV === "development"
+        ? `Can't reach the API at ${env.apiUrl}. Is the backend running (make dev)?`
+        : "Can't reach the server. It may be starting up; try again in a minute.",
       0,
     );
   }
   const { data, error, response } = result;
+  if (response.status === 401) void signOutExpired();
   if (error !== undefined || !response.ok) {
     throw new ApiError(errorMessage(error, response.status), response.status);
   }
   return { data: data as T, response };
+}
+
+let signingOut = false;
+
+/** The API rejected the token (expired or revoked session): sign out and go to the login page.
+ * A full page load, like the nav's sign-out, so no state carries over. */
+async function signOutExpired() {
+  if (signingOut) return;
+  signingOut = true;
+  await getSupabase().auth.signOut({ scope: "local" });
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intentional full reload
+  window.location.href = "/login";
 }
 
 type ValidationIssue = { loc?: (string | number)[]; msg?: string };

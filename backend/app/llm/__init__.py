@@ -4,6 +4,7 @@ this package and never a provider SDK."""
 from app.llm.client import LLM, Parsed, Prompt, build_llm, get_llm
 from app.llm.errors import (
     CostCapExceeded,
+    LLMAccessError,
     LLMError,
     LLMNotConfigured,
     LLMRefusal,
@@ -16,6 +17,7 @@ from app.llm.errors import (
 __all__ = [
     "LLM",
     "CostCapExceeded",
+    "LLMAccessError",
     "LLMError",
     "LLMNotConfigured",
     "LLMRefusal",
