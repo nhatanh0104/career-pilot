@@ -64,7 +64,7 @@ def ingest_document(
         kind=kind,
         filename=filename,
         content_hash=digest,
-        storage_path=None,  # TODO(D10): keep the original file in Supabase Storage
+        storage_path=None,  # TODO: keep the original file in Supabase Storage (deferred from D10)
         chunks=[
             Chunk(
                 user_id=user_id,

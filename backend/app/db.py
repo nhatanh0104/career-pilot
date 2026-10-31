@@ -23,7 +23,13 @@ class Base(DeclarativeBase):
 @lru_cache
 def get_engine() -> Engine:
     # Created on first use, so importing this module never opens a connection.
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    settings = get_settings()
+    return create_engine(
+        settings.database_url,
+        pool_pre_ping=True,
+        pool_size=settings.db_pool_size,
+        max_overflow=settings.db_max_overflow,
+    )
 
 
 @lru_cache

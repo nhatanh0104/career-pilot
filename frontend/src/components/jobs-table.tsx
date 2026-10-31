@@ -5,9 +5,15 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 import { ConfirmDelete } from "@/components/confirm-delete";
-import { StatusBadge } from "@/components/job-badges";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -18,7 +24,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { errorText } from "@/lib/api/client";
-import { useDeleteJob, useJobs } from "@/lib/api/queries";
+import {
+  JOB_STATUSES,
+  useDeleteJob,
+  useJobs,
+  useUpdateJobStatus,
+  type JobStatus,
+} from "@/lib/api/queries";
 import { formatDate } from "@/lib/format";
 
 export const DELETE_JOB_DESCRIPTION =
@@ -86,7 +98,7 @@ export function JobsTable() {
               </div>
             </TableCell>
             <TableCell>
-              <StatusBadge status={job.status} />
+              <StatusSelect id={job.id} status={job.status} label={`${job.title} at ${job.company}`} />
             </TableCell>
             <TableCell className="text-right tabular-nums">{job.requirement_count}</TableCell>
             <TableCell className="text-muted-foreground">{formatDate(job.created_at)}</TableCell>
@@ -113,5 +125,40 @@ export function JobsTable() {
         ))}
       </TableBody>
     </Table>
+  );
+}
+
+const STATUS_ITEMS = JOB_STATUSES.map((value) => ({
+  value,
+  label: value.charAt(0).toUpperCase() + value.slice(1),
+}));
+
+/** Tracker status, saved as soon as it's picked (optimistically; rolled back on failure). */
+function StatusSelect({ id, status, label }: { id: number; status: JobStatus; label: string }) {
+  const update = useUpdateJobStatus();
+  return (
+    <Select
+      items={STATUS_ITEMS}
+      value={status}
+      disabled={update.isPending}
+      onValueChange={(value) => {
+        if (!value || value === status) return;
+        update.mutate(
+          { id, status: value as JobStatus },
+          { onError: (error) => toast.error(`Couldn't update the status: ${errorText(error)}`) },
+        );
+      }}
+    >
+      <SelectTrigger size="sm" className="w-32" aria-label={`Status of ${label}`}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger={false}>
+        {STATUS_ITEMS.map(({ value, label }) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

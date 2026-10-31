@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed eval-chunks eval-retrieval eval-extraction eval-fit eval dev web api-types web-check lint format test check
+.PHONY: install db db-down migrate revision embed seed-demo smoke eval-chunks eval-retrieval eval-extraction eval-fit eval dev web api-types web-check lint format test check
 
 install:
 	cd backend && uv sync
@@ -21,6 +21,15 @@ revision:
 # Embeds chunks stored without embeddings (no VOYAGE_API_KEY at upload time, or Voyage failed).
 embed:
 	cd backend && uv run python -m app.ingestion.embed
+
+# Wipes and reseeds the demo user (persona_sam + 2 jobs + 1 analysis) in DATABASE_URL.
+# Dry run without a="--yes". Needs VOYAGE_API_KEY + Bedrock. Usage: make seed-demo u=<uuid> a=--yes
+seed-demo:
+	cd backend && PYTHONPATH=.. uv run python -m scripts.seed_demo $(u) $(a)
+
+# Post-deploy check of the live API (real LLM calls; never in CI). Env vars: backend/scripts/smoke.py
+smoke:
+	cd backend && uv run python -m scripts.smoke
 
 # Evals (manual, non-deterministic; never in CI). They use a throwaway <db>_eval database.
 # Export chunks with stable keys to label gold evidence from (see evals/README.md).

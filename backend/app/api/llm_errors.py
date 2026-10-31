@@ -2,6 +2,7 @@ from fastapi import HTTPException, status
 
 from app.llm import (
     CostCapExceeded,
+    LLMAccessError,
     LLMError,
     LLMNotConfigured,
     LLMRefusal,
@@ -11,6 +12,12 @@ from app.llm import (
 # User-facing messages only: details (AWS codes, validation errors) stay in logs/`llm_calls`.
 _RESPONSES: list[tuple[type[LLMError], int, str]] = [
     (LLMNotConfigured, status.HTTP_503_SERVICE_UNAVAILABLE, "The AI model is not configured."),
+    (
+        LLMAccessError,
+        status.HTTP_503_SERVICE_UNAVAILABLE,
+        "The server can't access the AI model (credentials or permissions). "
+        "This needs fixing on the server; retrying won't help.",
+    ),
     (
         LLMUnavailable,
         status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -30,8 +37,8 @@ _RESPONSES: list[tuple[type[LLMError], int, str]] = [
 
 
 def llm_http_error(exc: LLMError) -> HTTPException:
-    """Map an LLM failure to a response. Schema/truncation/request errors are our problem, not
-    the client's: 502."""
+    """Map an LLM failure to a response. Access errors are server setup: 503. Schema/truncation/
+    request errors are our problem, not the client's: 502."""
     for cls, code, message in _RESPONSES:
         if isinstance(exc, cls):
             return HTTPException(code, message)

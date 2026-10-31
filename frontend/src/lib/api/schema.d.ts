@@ -144,7 +144,11 @@ export interface paths {
         delete: operations["delete_job_jobs__job_id__delete"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Update Job
+         * @description Change a job's tracker status.
+         */
+        patch: operations["update_job_jobs__job_id__patch"];
         trace?: never;
     };
     "/jobs/{job_id}/analyze": {
@@ -376,6 +380,14 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** JobUpdate */
+        JobUpdate: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "saved" | "applied" | "interviewing" | "offer" | "rejected";
         };
         /** RequirementMatchOut */
         RequirementMatchOut: {
@@ -771,6 +783,41 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_job_jobs__job_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JobUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobSummary"];
+                };
             };
             /** @description Validation Error */
             422: {

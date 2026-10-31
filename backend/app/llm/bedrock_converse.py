@@ -11,11 +11,19 @@ from typing import Any
 
 import boto3
 from botocore.config import Config
-from botocore.exceptions import BotoCoreError, ClientError, ReadTimeoutError
+from botocore.exceptions import (
+    BotoCoreError,
+    ClientError,
+    CredentialRetrievalError,
+    NoCredentialsError,
+    NoRegionError,
+    PartialCredentialsError,
+    ReadTimeoutError,
+)
 from botocore.exceptions import ConnectionError as BotoConnectionError
 
 from app.llm.backend import RawResult, StopReason, StructuredRequest
-from app.llm.errors import LLMRequestError, LLMUnavailable
+from app.llm.errors import LLMAccessError, LLMRequestError, LLMUnavailable
 from app.llm.pricing import Usage
 
 logger = logging.getLogger(__name__)
@@ -43,6 +51,24 @@ STOP_REASONS: dict[str, StopReason] = {
 }
 
 
+# Bedrock answers these when the credentials or IAM/model access are wrong.
+ACCESS_ERROR_CODES = frozenset(
+    {
+        "AccessDeniedException",
+        "UnrecognizedClientException",  # unknown access key id
+        "InvalidSignatureException",  # wrong secret key
+        "ExpiredTokenException",
+    }
+)
+# botocore raises these before sending anything: no usable credentials or region.
+SETUP_ERRORS = (
+    NoCredentialsError,
+    PartialCredentialsError,
+    CredentialRetrievalError,
+    NoRegionError,
+)
+
+
 class ConverseBackend:
     def __init__(self, client: Any) -> None:
         # Any object with boto3's `converse(**kwargs)`; tests pass a recorded-response fake.
@@ -58,9 +84,14 @@ class ConverseBackend:
                 raise LLMUnavailable(code) from exc
             # The AWS message names the model/permission, never our prompt; log it for setup bugs.
             logger.error("bedrock rejected the request: %s: %s", code, exc)
+            if code in ACCESS_ERROR_CODES:
+                raise LLMAccessError(code) from exc
             raise LLMRequestError(code) from exc
         except (ReadTimeoutError, BotoConnectionError) as exc:
             raise LLMUnavailable(type(exc).__name__) from exc
+        except SETUP_ERRORS as exc:
+            logger.error("can't call bedrock: %s", exc)
+            raise LLMAccessError(type(exc).__name__) from exc
         except BotoCoreError as exc:
             raise LLMRequestError(type(exc).__name__) from exc
         return parse_converse_response(response, request.tool_name)

@@ -57,6 +57,15 @@ jobs:
           uv run python -m app.openapi > ../frontend/openapi.json
           git diff --exit-code ../frontend/openapi.json || (echo "Run 'make api-types' and commit the result." && exit 1)
 
+  docker:
+    # The image Render deploys: a broken Dockerfile fails the PR, not the deploy.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the backend image
+        run: docker build -t careerpilot-api backend
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

@@ -61,10 +61,24 @@ To migrate the hosted Supabase database, point `DATABASE_URL` at its **session p
 cd backend && DATABASE_URL='postgresql+psycopg://postgres.<ref>:<password>@<host>.pooler.supabase.com:5432/postgres?sslmode=require' uv run alembic upgrade head
 ```
 
+## Deploy
+
+Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Tokyo). Bedrock (Nova Lite) and Voyage are called only from the backend.
+
+- **Backend (Render):** Dashboard → New → Blueprint → this repo; `render.yaml` defines the service. Fill in the secrets it marks `sync: false`: `DATABASE_URL` (Supabase session pooler string above), `SUPABASE_URL`, `ALLOWED_ORIGINS` (the Vercel URL), `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (an IAM user limited to `bedrock:InvokeModel` on Nova Lite), `VOYAGE_API_KEY`. The container runs `alembic upgrade head` before starting uvicorn (`backend/docker/start.sh`). Deploys follow `main` once CI passes. The free plan sleeps after 15 idle minutes, so the first request after that takes up to a minute.
+- **Frontend (Vercel):** import the repo with Root Directory `frontend`; set `NEXT_PUBLIC_API_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In Supabase → Auth → URL Configuration, set the Site URL to the Vercel URL.
+- **Auth:** the API verifies Supabase access tokens against the project's JWKS (`backend/app/auth.py`); with `SUPABASE_URL` empty it uses a fixed dev user, and only with `ENV=local`.
+- **Demo user:** create it in Supabase → Auth → Users, then load the made-up persona, two jobs and one analysis into it (wipes that user's data first): `make seed-demo u=<user uuid> a=--yes`, with the production `DATABASE_URL`, `VOYAGE_API_KEY`, `MODEL_MAIN` and AWS credentials in the environment.
+- **Smoke test** after each deploy (real LLM calls, < $0.001): `make smoke`, with `SMOKE_API_URL`, `SMOKE_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SMOKE_EMAIL`, `SMOKE_PASSWORD` set (see `backend/scripts/smoke.py`). On a free Voyage key (~3 requests/min), wait a minute after seeding.
+
+To build and run the image locally: `docker build -t careerpilot-api backend`, then `docker run --rm --network host --env-file backend/.env -e PORT=8000 careerpilot-api`.
+
+## Single tests and CI
+
 To run a single test, from `backend/`:
 
 ```bash
 uv run pytest tests/unit/test_health.py::test_health_returns_ok
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint and tests (against a pgvector Postgres service container) on pushes to `main` and on pull requests, a frontend job (generated types current, lint, typecheck, build), plus a separate gitleaks secret scan.
+CI (`.github/workflows/ci.yml`) runs lint and tests (against a pgvector Postgres service container) on pushes to `main` and on pull requests, a frontend job (generated types current, lint, typecheck, build), a build of the backend Docker image, plus a separate gitleaks secret scan.

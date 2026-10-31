@@ -1,6 +1,7 @@
 import uuid
 
 import pytest
+from botocore.exceptions import NoCredentialsError
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, delete, func, select
 from sqlalchemy.orm import Session, sessionmaker
@@ -105,11 +106,21 @@ def test_no_llm_configured_is_503(engine: Engine, db: Session, user_id: uuid.UUI
     [
         ((invalid_extraction(), invalid_extraction()), 502),
         ((with_stop_reason(extraction_response(), "max_tokens"),), 502),
-        ((client_error("AccessDeniedException", 403),), 502),
+        ((client_error("ValidationException", 400),), 502),
+        ((client_error("AccessDeniedException", 403),), 503),
+        ((NoCredentialsError(),), 503),
         ((with_stop_reason(extraction_response(), "guardrail_intervened"),), 422),
         ((client_error("ThrottlingException", 429),) * 4, 503),
     ],
-    ids=["schema", "truncated", "access-denied", "refusal", "throttled"],
+    ids=[
+        "schema",
+        "truncated",
+        "rejected",
+        "access-denied",
+        "no-credentials",
+        "refusal",
+        "throttled",
+    ],
 )
 def test_llm_failures_store_nothing(
     engine: Engine, db: Session, user_id: uuid.UUID, responses, status: int
@@ -165,3 +176,42 @@ def test_other_users_job_cannot_be_deleted(engine: Engine, db: Session, user_id:
 
     assert other.delete(f"/jobs/{job_id}").status_code == 404
     assert _job_count(db, user_id) == 1
+
+
+def test_update_job_status(engine: Engine, db: Session, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+    created = db.get(Job, job_id)
+    assert created is not None
+    updated_at = created.updated_at
+
+    response = api.patch(f"/jobs/{job_id}", json={"status": "applied"})
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "applied"
+    assert response.json()["requirement_count"] == 8
+    assert api.get(f"/jobs/{job_id}").json()["status"] == "applied"
+    db.expire_all()
+    assert db.get(Job, job_id).updated_at > updated_at
+
+
+@pytest.mark.parametrize(
+    "body",
+    [{"status": "hired"}, {}, {"status": "applied", "title": "Renamed"}],
+    ids=["unknown-status", "empty", "extra-field"],
+)
+def test_update_job_validates_the_body(engine: Engine, user_id: uuid.UUID, body: dict) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+
+    assert api.patch(f"/jobs/{job_id}", json=body).status_code == 422
+    assert api.get(f"/jobs/{job_id}").json()["status"] == "saved"
+
+
+def test_other_users_job_cannot_be_updated(engine: Engine, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+    other = make_client(engine, uuid.uuid4())
+
+    assert other.patch(f"/jobs/{job_id}", json={"status": "offer"}).status_code == 404
+    assert api.get(f"/jobs/{job_id}").json()["status"] == "saved"

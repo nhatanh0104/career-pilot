@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.auth import TokenVerifier, get_token_verifier
 from app.config import Settings, get_settings
 from app.db import get_db
 from app.deps import get_current_user_id
@@ -69,10 +70,14 @@ def make_client(
     user_id: uuid.UUID,
     embedder: Embedder | None = None,
     llm: LLM | None = None,
+    verifier: TokenVerifier | None = None,
     **settings: object,
 ) -> TestClient:
     """An app wired to the test database. `embedder=None` / `llm=None` mean no Voyage key /
-    no model configured; the real Voyage and Bedrock clients are never used in tests."""
+    no model configured; the real Voyage and Bedrock clients are never used in tests.
+
+    Requests run as `user_id`, unless `verifier` is given: then the real auth dependency runs
+    and checks bearer tokens with it (`user_id` is ignored)."""
     app = create_app()
     make_session = sessionmaker(engine, expire_on_commit=False)
 
@@ -81,7 +86,10 @@ def make_client(
             yield session
 
     app.dependency_overrides[get_db] = override_db
-    app.dependency_overrides[get_current_user_id] = lambda: user_id
+    if verifier is None:
+        app.dependency_overrides[get_current_user_id] = lambda: user_id
+    else:
+        app.dependency_overrides[get_token_verifier] = lambda: verifier
     app.dependency_overrides[get_embedder] = lambda: embedder
     app.dependency_overrides[get_llm] = lambda: llm
     if settings:

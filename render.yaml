@@ -1,0 +1,49 @@
+# Render Blueprint for the FastAPI backend (Dashboard → New → Blueprint → this repo).
+# Free plan: sleeps after 15 min idle and has no pre-deploy command, so the container's
+# start script (backend/docker/start.sh) runs `alembic upgrade head` before uvicorn.
+services:
+  - type: web
+    name: careerpilot-api
+    runtime: docker
+    plan: free
+    # Closest Render region to the Supabase project (Tokyo).
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    # Deploy commits on main only once CI has passed.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+      ignoredPaths:
+        - backend/tests/**
+    envVars:
+      - key: ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: AWS_REGION
+        value: us-east-1
+      - key: MODEL_MAIN
+        value: us.amazon.nova-lite-v1:0
+      - key: MODEL_JUDGE
+        value: us.amazon.nova-lite-v1:0
+      - key: DAILY_COST_CAP_USD
+        value: "1"
+      # Secrets and per-deploy values: set in the dashboard, never committed.
+      # Supabase session pooler URL (postgresql+psycopg://...pooler.supabase.com:5432/postgres?sslmode=require)
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      # The Vercel URL(s), comma-separated
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: VOYAGE_API_KEY
+        sync: false
