@@ -4,7 +4,9 @@ An AI job-search workspace. Upload your résumé and notes, paste a job descript
 
 **Stack:** FastAPI · Postgres + pgvector (hybrid vector and full-text search) · Amazon Nova Lite on Bedrock · Voyage embeddings · Next.js.
 
-> **Status:** early development. The API ingests documents (parse → chunk → embed), runs hybrid search, extracts requirements from a job description and produces a cited fit analysis. The web app has login (Supabase Auth), document upload, and job creation; the fit-analysis page and deployment come next.
+**Live demo:** https://career-pilot-indol-omega.vercel.app (accounts are created by invitation; the API runs on Render's free plan, so the first request after a quiet period can take up to a minute).
+
+> **Status:** early development, deployed. The API ingests documents (parse → chunk → embed), runs hybrid search, extracts requirements from a job description and produces a cited fit analysis. The web app has login (Supabase Auth), document upload, jobs with a status dropdown, and the fit-analysis page. The tracker, cover-letter generator and interview coach come next.
 
 ## Prerequisites
 
@@ -63,7 +65,7 @@ cd backend && DATABASE_URL='postgresql+psycopg://postgres.<ref>:<password>@<host
 
 ## Deploy
 
-Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Tokyo). Bedrock (Nova Lite) and Voyage are called only from the backend.
+Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Mumbai). Bedrock (Nova Lite) and Voyage are called only from the backend.
 
 - **Backend (Render):** Dashboard → New → Blueprint → this repo; `render.yaml` defines the service. Fill in the secrets it marks `sync: false`: `DATABASE_URL` (Supabase session pooler string above), `SUPABASE_URL`, `ALLOWED_ORIGINS` (the Vercel URL), `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (an IAM user limited to `bedrock:InvokeModel` on Nova Lite), `VOYAGE_API_KEY`. The container runs `alembic upgrade head` before starting uvicorn (`backend/docker/start.sh`). Deploys follow `main` once CI passes. The free plan sleeps after 15 idle minutes, so the first request after that takes up to a minute.
 - **Frontend (Vercel):** import the repo with Root Directory `frontend`; set `NEXT_PUBLIC_API_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In Supabase → Auth → URL Configuration, set the Site URL to the Vercel URL.

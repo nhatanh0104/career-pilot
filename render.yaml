@@ -6,7 +6,7 @@ services:
     name: careerpilot-api
     runtime: docker
     plan: free
-    # Closest Render region to the Supabase project (Tokyo).
+    # Closest Render region to the Supabase project (Mumbai, ap-south-1).
     region: singapore
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend

@@ -5,7 +5,8 @@ Dated records of choices that shape the system, with the data behind them. Newes
 ## 2026-10-31 · Deploy: Render free plan in Singapore, migrations at container start, JWT via JWKS
 
 **Decision.** The API runs as one Docker web service on Render's **free** plan in
-**Singapore**; the Supabase project is in Tokyo, and Singapore is Render's closest region.
+**Singapore**; the Supabase project is in Mumbai (`ap-south-1`), and Render has no India
+region, so Singapore is the closest.
 Bedrock stays in **us-east-1** (`us.amazon.nova-lite-v1:0`). The container's start script runs
 `alembic upgrade head` before uvicorn. The API verifies Supabase access tokens with the
 project's **JWKS** (ES256), checking signature, `exp`, `aud = authenticated`, `iss` and
@@ -17,11 +18,19 @@ project's **JWKS** (ES256), checking signature, `exp`, `aud = authenticated`, `i
   container. Moving to the Starter plan needs only `plan:` in `render.yaml` and, optionally,
   the migration moved to a pre-deploy command.
 - Bedrock region: an analysis makes two LLM calls, so us-east-1 adds roughly 2 × 150 ms to a
-  ~6.5 s request. The Tokyo profiles cost about 20% more and would need new pricing entries
-  and IAM changes, and every eval number so far was measured in us-east-1.
+  ~6.5 s request. Asia-Pacific inference profiles would need new pricing entries and IAM
+  changes (and cost more in Tokyo, about 20%), and every eval number so far was measured in
+  us-east-1.
 - JWKS: Supabase signs with asymmetric keys, so there's no shared secret to keep, and the
   key cache (`PyJWKClient`, refetched on an unknown `kid`) handles rotation.
   `SUPABASE_JWT_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` were dropped from the settings.
+
+**Measured on Render** (`make smoke`, 2026-10-31, one run, server already awake): extraction
+request 2.7 s; analysis request 11.9 s (8 requirements, score 36), against ~6.5 s locally;
+upload of a 4-chunk note 6.2 s, mostly the Voyage call. The extra time comes from
+Singapore → Mumbai database round trips and Singapore → us-east-1 model calls; the analysis
+stays under the ~20 s threshold above, so it stays synchronous. A cold start wasn't measured
+in this run.
 
 **Revisit if** cold starts hurt the demo (move to Starter), prod analyze latency on Render
 approaches the ~20 s threshold above (measure with `make smoke`), or Bedrock in us-east-1
