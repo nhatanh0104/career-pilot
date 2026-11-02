@@ -5,16 +5,9 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 import { ConfirmDelete } from "@/components/confirm-delete";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ScoreLink } from "@/components/jobs/score-link";
+import { StatusSelect } from "@/components/jobs/status-select";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -23,43 +16,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { errorText } from "@/lib/api/client";
-import {
-  JOB_STATUSES,
-  useDeleteJob,
-  useJobs,
-  useUpdateJobStatus,
-  type JobStatus,
-} from "@/lib/api/queries";
+import { useDeleteJob } from "@/lib/api/queries";
 import { formatDate } from "@/lib/format";
+import type { JobSummary } from "@/lib/jobs";
 
 export const DELETE_JOB_DESCRIPTION =
   "Its requirements and all its fit analyses are deleted too. Your documents are not affected. This can't be undone.";
 
-export function JobsTable() {
-  const { data, error, isPending } = useJobs();
+export function JobsTable({ jobs }: { jobs: JobSummary[] }) {
   const deleteJob = useDeleteJob();
-
-  if (isPending) return <Skeleton className="h-32 w-full" />;
-  if (error) {
-    return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
-    );
-  }
-  if (data.length === 0) {
-    return (
-      <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed p-8 text-center">
-        <p className="text-sm text-muted-foreground">
-          No jobs yet. Paste a job description to extract its requirements.
-        </p>
-        <Link href="/jobs/new" className={buttonVariants()}>
-          New job
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <Table>
@@ -68,7 +33,9 @@ export function JobsTable() {
           <TableHead>Company</TableHead>
           <TableHead>Title</TableHead>
           <TableHead>Status</TableHead>
+          <TableHead>Fit</TableHead>
           <TableHead className="text-right">Requirements</TableHead>
+          <TableHead>Updated</TableHead>
           <TableHead>Added</TableHead>
           <TableHead className="w-0">
             <span className="sr-only">Actions</span>
@@ -76,7 +43,7 @@ export function JobsTable() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {data.map((job) => (
+        {jobs.map((job) => (
           <TableRow key={job.id}>
             <TableCell className="font-medium">{job.company}</TableCell>
             <TableCell>
@@ -100,7 +67,11 @@ export function JobsTable() {
             <TableCell>
               <StatusSelect id={job.id} status={job.status} label={`${job.title} at ${job.company}`} />
             </TableCell>
+            <TableCell>
+              <ScoreLink job={job} />
+            </TableCell>
             <TableCell className="text-right tabular-nums">{job.requirement_count}</TableCell>
+            <TableCell className="text-muted-foreground">{formatDate(job.updated_at)}</TableCell>
             <TableCell className="text-muted-foreground">{formatDate(job.created_at)}</TableCell>
             <TableCell>
               <ConfirmDelete
@@ -125,40 +96,5 @@ export function JobsTable() {
         ))}
       </TableBody>
     </Table>
-  );
-}
-
-const STATUS_ITEMS = JOB_STATUSES.map((value) => ({
-  value,
-  label: value.charAt(0).toUpperCase() + value.slice(1),
-}));
-
-/** Tracker status, saved as soon as it's picked (optimistically; rolled back on failure). */
-function StatusSelect({ id, status, label }: { id: number; status: JobStatus; label: string }) {
-  const update = useUpdateJobStatus();
-  return (
-    <Select
-      items={STATUS_ITEMS}
-      value={status}
-      disabled={update.isPending}
-      onValueChange={(value) => {
-        if (!value || value === status) return;
-        update.mutate(
-          { id, status: value as JobStatus },
-          { onError: (error) => toast.error(`Couldn't update the status: ${errorText(error)}`) },
-        );
-      }}
-    >
-      <SelectTrigger size="sm" className="w-32" aria-label={`Status of ${label}`}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false}>
-        {STATUS_ITEMS.map(({ value, label }) => (
-          <SelectItem key={value} value={value}>
-            {label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }

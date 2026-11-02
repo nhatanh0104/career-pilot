@@ -274,6 +274,7 @@
           "jobs"
         ],
         "summary": "List Jobs",
+        "description": "Newest first, each with its requirement count and latest fit analysis.",
         "operationId": "list_jobs_jobs_get",
         "responses": {
           "200": {
@@ -979,6 +980,11 @@
             "format": "date-time",
             "title": "Created At"
           },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
           "requirements": {
             "items": {
               "$ref": "#/components/schemas/RequirementOut"
@@ -996,6 +1002,7 @@
           "status",
           "jd_text",
           "created_at",
+          "updated_at",
           "requirements"
         ],
         "title": "JobOut"
@@ -1040,10 +1047,29 @@
             "type": "integer",
             "title": "Requirement Count"
           },
+          "analysis_count": {
+            "type": "integer",
+            "title": "Analysis Count"
+          },
+          "latest_analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatestAnalysis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
             "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
           }
         },
         "type": "object",
@@ -1054,7 +1080,10 @@
           "url",
           "status",
           "requirement_count",
-          "created_at"
+          "analysis_count",
+          "latest_analysis",
+          "created_at",
+          "updated_at"
         ],
         "title": "JobSummary"
       },
@@ -1078,6 +1107,36 @@
           "status"
         ],
         "title": "JobUpdate"
+      },
+      "LatestAnalysis": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "overall_score": {
+            "type": "integer",
+            "title": "Overall Score"
+          },
+          "degraded": {
+            "type": "boolean",
+            "title": "Degraded"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "overall_score",
+          "degraded",
+          "created_at"
+        ],
+        "title": "LatestAnalysis",
+        "description": "The newest fit analysis of a job, as shown in the tracker."
       },
       "RequirementMatchOut": {
         "properties": {

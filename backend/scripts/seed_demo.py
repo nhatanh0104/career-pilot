@@ -26,7 +26,8 @@ from app.pipelines.extraction import new_job
 from app.pipelines.fit_analysis import analyze_job
 
 PROFILE = "persona_sam"
-JOBS = ("jd01", "jd02")  # synthetic postings; the first one gets an analysis
+# Synthetic postings with their tracker status; the first one gets an analysis.
+JOBS = (("jd01", "saved"), ("jd02", "applied"))
 
 
 def main() -> None:
@@ -72,7 +73,7 @@ def main() -> None:
                 raise SystemExit(f"{exc} Rerun the seed in a minute.") from exc
             print(f"Embedded {embedded} chunks.")
 
-            for i, jd_id in enumerate(JOBS):
+            for i, (jd_id, status) in enumerate(JOBS):
                 jd = jds[jd_id]
                 job = new_job(
                     llm,
@@ -81,9 +82,11 @@ def main() -> None:
                     title=jd.title,
                     jd_text=(DATA / "jds" / jd.file).read_text(),
                 )
+                job.status = status
                 session.add(job)
                 session.commit()
-                print(f"Job {job.id}: {jd.title} at {jd.company}, {len(job.requirements)} reqs")
+                reqs = len(job.requirements)
+                print(f"Job {job.id}: {jd.title} at {jd.company}, {reqs} reqs, {status}")
                 if i == 0:
                     run = analyze_job(session, llm, embedder, user_id, job)
                     session.commit()
