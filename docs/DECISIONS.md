@@ -2,6 +2,36 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-02 · Tracker: client-side status filter, state in the URL, dnd-kit board
+
+**Decision.** `/jobs` is the tracker. `GET /jobs` returns every job of the user with
+`analysis_count`, `latest_analysis` (`id`, `overall_score`, `degraded`, `created_at`; Postgres
+`DISTINCT ON (job_id)`) and `updated_at`, in one query; `PATCH /jobs/{id}` returns the same
+row. The status filter is applied in the browser over that one cached list, not via a
+`?status=` API parameter. The view and the filter live in the page URL
+(`/jobs?view=board&status=applied,interviewing`). The board uses `@dnd-kit/core` (pointer and
+keyboard sensors) and every card keeps the status dropdown.
+
+**Why.**
+- Client-side filter: a user tracks tens of jobs, not thousands. One `["jobs"]` cache entry
+  keeps the optimistic status change (dropdown or drag) a single write with a single rollback;
+  per-filter cache entries would each need patching on every move.
+- Latest analysis in the summary: the tracker shows each job's fit without an N+1 of
+  `/jobs/{id}/analyses` calls. The score links to the job page, which already opens the
+  newest run, so no deep-link parameter was added. `useAnalyzeJob` now also invalidates the
+  list.
+- URL state: reloads, Back/Forward and shared links keep the view; it also sidesteps the
+  hidden-page state Next keeps across navigations (`<Activity>`).
+- `updated_at` stands for "last status change", since `status` is the only editable field.
+  A status-history table is future work (PLAN §1).
+- dnd-kit: small, headless, works with React 19, and has keyboard dragging and screen-reader
+  announcements built in. Keyboard drags start from a grip button and Left/Right jump a whole
+  column, so Enter on a card's links or dropdown keeps its normal meaning. The dropdown
+  covers anyone who doesn't drag.
+
+**Revisit if** a user's list gets long enough to need pagination (then filter on the server),
+or more fields become editable (then add a `status_changed_at` or a history table).
+
 ## 2026-10-31 · Deploy: Render free plan in Singapore, migrations at container start, JWT via JWKS
 
 **Decision.** The API runs as one Docker web service on Render's **free** plan in

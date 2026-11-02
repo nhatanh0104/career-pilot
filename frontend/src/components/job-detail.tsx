@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { FitAnalysisSection } from "@/components/fit/fit-analysis";
-import { StatusBadge } from "@/components/job-badges";
+import { StatusSelect } from "@/components/jobs/status-select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -43,7 +43,7 @@ export function JobDetail() {
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{job.title}</h1>
-          <StatusBadge status={job.status} />
+          <StatusSelect id={job.id} status={job.status} label={`${job.title} at ${job.company}`} />
           <ConfirmDelete
             trigger={
               <Button variant="outline" size="sm" className="ml-auto">

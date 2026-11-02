@@ -1,4 +1,5 @@
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from botocore.exceptions import NoCredentialsError
@@ -6,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, delete, func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Job, LlmCall, Requirement
+from app.models import FitAnalysis, Job, LlmCall, Requirement
 from tests.integration.helpers import make_client
 from tests.llm_fakes import (
     FakeConverseClient,
@@ -39,6 +40,23 @@ def _api(engine: Engine, user_id: uuid.UUID, *responses, **settings) -> TestClie
         FakeConverseClient(*responses), sessionmaker(engine, expire_on_commit=False), **settings
     )
     return make_client(engine, user_id, llm=llm, **settings)
+
+
+def _add_analysis(
+    db: Session, job_id: int, user_id: uuid.UUID, score: int, minutes_ago: int, **fields
+) -> int:
+    analysis = FitAnalysis(
+        job_id=job_id,
+        user_id=user_id,
+        overall_score=score,
+        model="test-model",
+        prompt_version="test.v1",
+        created_at=datetime.now(UTC) - timedelta(minutes=minutes_ago),
+        **fields,
+    )
+    db.add(analysis)
+    db.commit()
+    return analysis.id
 
 
 def _job_count(db: Session, user_id: uuid.UUID) -> int:
@@ -82,6 +100,49 @@ def test_get_job_and_list(engine: Engine, user_id: uuid.UUID) -> None:
     assert detail.json() == first
     assert [j["id"] for j in listing.json()] == [second["id"], first["id"]]
     assert listing.json()[1]["requirement_count"] == 8
+    assert detail.json()["updated_at"] == first["updated_at"]
+
+
+def test_list_without_analyses(engine: Engine, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job = api.post("/jobs", json=JOB).json()
+
+    [row] = api.get("/jobs").json()
+
+    assert row["analysis_count"] == 0
+    assert row["latest_analysis"] is None
+    assert row["updated_at"] == job["updated_at"]
+
+
+def test_list_shows_each_jobs_latest_analysis(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"), extraction_response("jd05"))
+    first = api.post("/jobs", json=JOB).json()["id"]
+    second = api.post("/jobs", json={**JOB, "title": "Senior iOS Engineer"}).json()["id"]
+    _add_analysis(db, first, user_id, 40, minutes_ago=30)
+    newest = _add_analysis(db, first, user_id, 75, minutes_ago=5, degraded=True)
+    only = _add_analysis(db, second, user_id, 20, minutes_ago=60)
+
+    rows = {row["id"]: row for row in api.get("/jobs").json()}
+
+    assert rows[first]["analysis_count"] == 2
+    latest = rows[first]["latest_analysis"]
+    assert (latest["id"], latest["overall_score"], latest["degraded"]) == (newest, 75, True)
+    assert rows[second]["analysis_count"] == 1
+    assert rows[second]["latest_analysis"]["id"] == only
+
+
+def test_other_users_analyses_are_ignored(engine: Engine, db: Session, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+    # Can't happen through the API (analyses copy the job's user_id); the list filters anyway.
+    _add_analysis(db, job_id, uuid.uuid4(), 99, minutes_ago=1)
+
+    [row] = api.get("/jobs").json()
+
+    assert row["analysis_count"] == 0
+    assert row["latest_analysis"] is None
 
 
 def test_other_users_job_is_not_found(engine: Engine, user_id: uuid.UUID) -> None:
@@ -193,6 +254,28 @@ def test_update_job_status(engine: Engine, db: Session, user_id: uuid.UUID) -> N
     assert api.get(f"/jobs/{job_id}").json()["status"] == "applied"
     db.expire_all()
     assert db.get(Job, job_id).updated_at > updated_at
+
+
+def test_update_returns_a_tracker_row(engine: Engine, db: Session, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job_id = api.post("/jobs", json=JOB).json()["id"]
+    analysis_id = _add_analysis(db, job_id, user_id, 60, minutes_ago=1)
+
+    response = api.patch(f"/jobs/{job_id}", json={"status": "interviewing"})
+
+    [row] = api.get("/jobs").json()
+    assert response.json() == row
+    assert row["latest_analysis"]["id"] == analysis_id
+
+
+def test_same_status_keeps_updated_at(engine: Engine, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response("jd01"))
+    job = api.post("/jobs", json=JOB).json()
+
+    response = api.patch(f"/jobs/{job['id']}", json={"status": "saved"})
+
+    assert response.status_code == 200
+    assert response.json()["updated_at"] == job["updated_at"]
 
 
 @pytest.mark.parametrize(

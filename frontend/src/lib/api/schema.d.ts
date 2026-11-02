@@ -109,7 +109,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Jobs */
+        /**
+         * List Jobs
+         * @description Newest first, each with its requirement count and latest fit analysis.
+         */
         get: operations["list_jobs_jobs_get"];
         put?: never;
         /**
@@ -355,6 +358,11 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
             /** Requirements */
             requirements: components["schemas"]["RequirementOut"][];
         };
@@ -375,11 +383,19 @@ export interface components {
             status: "saved" | "applied" | "interviewing" | "offer" | "rejected";
             /** Requirement Count */
             requirement_count: number;
+            /** Analysis Count */
+            analysis_count: number;
+            latest_analysis: components["schemas"]["LatestAnalysis"] | null;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** JobUpdate */
         JobUpdate: {
@@ -388,6 +404,23 @@ export interface components {
              * @enum {string}
              */
             status: "saved" | "applied" | "interviewing" | "offer" | "rejected";
+        };
+        /**
+         * LatestAnalysis
+         * @description The newest fit analysis of a job, as shown in the tracker.
+         */
+        LatestAnalysis: {
+            /** Id */
+            id: number;
+            /** Overall Score */
+            overall_score: number;
+            /** Degraded */
+            degraded: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** RequirementMatchOut */
         RequirementMatchOut: {

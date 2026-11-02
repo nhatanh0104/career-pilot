@@ -57,6 +57,15 @@ class RequirementOut(BaseModel):
     ordinal: int
 
 
+class LatestAnalysis(BaseModel):
+    """The newest fit analysis of a job, as shown in the tracker."""
+
+    id: int
+    overall_score: int
+    degraded: bool
+    created_at: datetime
+
+
 class JobSummary(BaseModel):
     id: int
     company: str
@@ -64,7 +73,11 @@ class JobSummary(BaseModel):
     url: str | None
     status: JobStatus
     requirement_count: int
+    analysis_count: int
+    latest_analysis: LatestAnalysis | None
     created_at: datetime
+    # Only the status is editable, so for now this is the time of the last status change.
+    updated_at: datetime
 
 
 class JobOut(BaseModel):
@@ -75,4 +88,5 @@ class JobOut(BaseModel):
     status: JobStatus
     jd_text: str
     created_at: datetime
+    updated_at: datetime
     requirements: list[RequirementOut]

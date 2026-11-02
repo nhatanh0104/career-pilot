@@ -2,12 +2,12 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import type { JobStatus } from "@/lib/jobs";
+
 import { api, call, type Schemas } from "./client";
 
 export type DocumentKind = Schemas["DocumentOut"]["kind"];
 export type JobCreate = Schemas["JobCreate"];
-export type JobStatus = Schemas["JobSummary"]["status"];
-export const JOB_STATUSES: JobStatus[] = ["saved", "applied", "interviewing", "offer", "rejected"];
 export type FitAnalysis = Schemas["FitAnalysisOut"];
 export type RequirementMatch = Schemas["RequirementMatchOut"];
 
@@ -117,6 +117,7 @@ export function useDeleteJob() {
 export function useUpdateJobStatus() {
   const queryClient = useQueryClient();
   type Job = Schemas["JobSummary"];
+  type JobDetail = Schemas["JobOut"];
   return useMutation({
     mutationFn: async ({ id, status }: { id: number; status: JobStatus }) =>
       (
@@ -124,23 +125,36 @@ export function useUpdateJobStatus() {
           api.PATCH("/jobs/{job_id}", { params: { path: { job_id: id } }, body: { status } }),
         )
       ).data,
-    // Optimistic: the list shows the new status at once and rolls back if the request fails.
+    // Optimistic: the list (and the job page, if cached) show the new status at once and roll
+    // back if the request fails. The local updated_at moves the card to the top of its column
+    // until the server's value replaces it.
     onMutate: async ({ id, status }) => {
-      await queryClient.cancelQueries({ queryKey: keys.jobs, exact: true });
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: keys.jobs, exact: true }),
+        queryClient.cancelQueries({ queryKey: keys.job(id), exact: true }),
+      ]);
       const previous = queryClient.getQueryData<Job[]>(keys.jobs);
+      const previousJob = queryClient.getQueryData<JobDetail>(keys.job(id));
+      const updated_at = new Date().toISOString();
       queryClient.setQueryData<Job[]>(keys.jobs, (jobs) =>
-        jobs?.map((job) => (job.id === id ? { ...job, status } : job)),
+        jobs?.map((job) => (job.id === id ? { ...job, status, updated_at } : job)),
       );
-      return { previous };
+      queryClient.setQueryData<JobDetail>(keys.job(id), (job) =>
+        job ? { ...job, status, updated_at } : job,
+      );
+      return { previous, previousJob };
     },
-    onError: (_, __, context) => {
+    onError: (_, { id }, context) => {
       if (context?.previous) queryClient.setQueryData(keys.jobs, context.previous);
+      if (context?.previousJob) queryClient.setQueryData(keys.job(id), context.previousJob);
     },
     onSuccess: (updated) => {
       queryClient.setQueryData<Job[]>(keys.jobs, (jobs) =>
         jobs?.map((job) => (job.id === updated.id ? updated : job)),
       );
-      return queryClient.invalidateQueries({ queryKey: keys.job(updated.id), exact: true });
+      queryClient.setQueryData<JobDetail>(keys.job(updated.id), (job) =>
+        job ? { ...job, status: updated.status, updated_at: updated.updated_at } : job,
+      );
     },
   });
 }
@@ -186,7 +200,11 @@ export function useAnalyzeJob(jobId: number) {
     // mutation: the result is cached even if the user left before the request finished.
     onSuccess: (analysis) => {
       queryClient.setQueryData(keys.analysis(jobId, analysis.id), analysis);
-      return queryClient.invalidateQueries({ queryKey: keys.analyses(jobId), exact: true });
+      // The tracker shows each job's latest score.
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: keys.analyses(jobId), exact: true }),
+        queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true }),
+      ]);
     },
   });
 }
