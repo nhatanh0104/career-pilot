@@ -1,0 +1,73 @@
+{
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_J7yeVkiT3L5mqLrnLXvlWS",
+            "name": "submit_result",
+            "input": {
+              "verdicts": [
+                {
+                  "claim": "K1",
+                  "reason": "Quoted from [C2]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K2",
+                  "reason": "Quoted from [C3] and [C17]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K3",
+                  "reason": "Quoted from [C4] and [C19]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K4",
+                  "reason": "Quoted from [C6]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K5",
+                  "reason": "Quoted from [C19]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K6",
+                  "reason": "Quoted from [C22] and [C24]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K7",
+                  "reason": "Quoted from [C18]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K8",
+                  "reason": "No evidence cited",
+                  "verdict": "no_claim"
+                },
+                {
+                  "claim": "K9",
+                  "reason": "No evidence cited",
+                  "verdict": "no_claim"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 2355,
+    "outputTokens": 272,
+    "totalTokens": 2627
+  },
+  "metrics": {
+    "latencyMs": 1725
+  }
+}

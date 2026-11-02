@@ -35,6 +35,9 @@ RETRYABLE_CODES = frozenset(
         "InternalServerException",
         "ModelNotReadyException",
         "ModelTimeoutException",
+        # HTTP 424 "Model produced invalid sequence as part of ToolUse": Nova sometimes samples
+        # a malformed tool call; the same request usually succeeds on the next try.
+        "ModelErrorException",
     }
 )
 

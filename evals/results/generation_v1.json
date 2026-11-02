@@ -1,0 +1,1012 @@
+{
+  "eval": "generation",
+  "version": "v1",
+  "created_at": "2026-11-02T07:50:30+00:00",
+  "git_sha": "3dc7207",
+  "data_hash": "428efad4673d8281",
+  "prompt_versions": {
+    "cover_letter": "generate_cover_letter.v1",
+    "resume_suggestions": "suggest_resume_bullets.v1",
+    "verify": "verify_claims.v1"
+  },
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "verifier": "us.amazon.nova-lite-v1:0",
+    "kinds": [
+      "cover_letter",
+      "resume_suggestions"
+    ],
+    "cases": [
+      "persona_sam/jd01",
+      "persona_sam/jd02",
+      "persona_sam/jd03",
+      "persona_sam/jd04",
+      "persona_sam/jd05"
+    ],
+    "runs": 1,
+    "requirements": "gold",
+    "embedding_model": "voyage-3.5",
+    "fake_llm": false
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "cover_letter": {
+        "n_calls": 5,
+        "ok_rate": 1.0,
+        "errors": {},
+        "n_claims": 43,
+        "mean_claims_per_doc": 8.6,
+        "verdicts": {
+          "supported": 23,
+          "partial": 4,
+          "unsupported": 10,
+          "no_claim": 6
+        },
+        "unsupported_rate": 0.2703,
+        "partial_rate": 0.1081,
+        "uncited_factual_rate": 0.1081,
+        "raw_citation_validity": 1.0,
+        "flags": {},
+        "latency_ms_p50": 6528,
+        "latency_ms_p95": 7044,
+        "generate_latency_ms_p50": 3809,
+        "verify_latency_ms_p50": 2270,
+        "mean_cost_usd": 0.000408,
+        "total_cost_usd": 0.002041
+      },
+      "resume_suggestions": {
+        "n_calls": 5,
+        "ok_rate": 1.0,
+        "errors": {},
+        "n_claims": 40,
+        "mean_claims_per_doc": 8.0,
+        "verdicts": {
+          "supported": 30,
+          "partial": 1,
+          "unsupported": 8,
+          "no_claim": 1
+        },
+        "unsupported_rate": 0.2051,
+        "partial_rate": 0.0256,
+        "uncited_factual_rate": 0.0,
+        "raw_citation_validity": 1.0,
+        "flags": {},
+        "latency_ms_p50": 5030,
+        "latency_ms_p95": 6297,
+        "generate_latency_ms_p50": 2827,
+        "verify_latency_ms_p50": 2158,
+        "mean_cost_usd": 0.000327,
+        "total_cost_usd": 0.001633
+      }
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 11,
+      "claims": [
+        {
+          "text": "I am a data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted as '[C2]'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have built and shipped a churn prediction model using scikit-learn gradient boosting, achieving a 0.81 ROC AUC.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted as '[C3]' and '[C17]'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have designed and analyzed over 25 A/B tests on checkout and pricing pages, ensuring proper sample sizes and guardrail metrics.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted as '[C4]' and '[C19]'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have experience with Airflow, having scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted as '[C6]'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have strong communication skills, having become the go-to person for product experiments at Brightbasket.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted as '[C19]'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience with Docker, having served a model behind a FastAPI endpoint in Docker for a personal project.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted as '[C22]' and '[C24]'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have exposure to BigQuery, having moved recurring reports from spreadsheets to dbt models on BigQuery.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted as '[C5]'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I am currently learning to automate model retraining and would like to gain experience in a team with ML engineers.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted as '[C18]'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I am excited about the opportunity to join Cartwheel Retail and contribute to your ML team.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 4774,
+      "generate_cost_usd": 0.00019,
+      "generate_input_tokens": 1213,
+      "generate_output_tokens": 490,
+      "verify_latency_ms": 2270,
+      "verify_cost_usd": 0.00021,
+      "verify_input_tokens": 2405,
+      "verify_output_tokens": 274,
+      "latency_ms": 7044,
+      "cost_usd": 0.0004,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 15,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Product Data Scientist role at Lumen Payments.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "This is a greeting and does not contain checkable claims about the candidate.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "With a strong background in SQL and Python (pandas) for analysis, I have successfully designed and analyzed numerous experiments.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'With a strong background in SQL and Python (pandas) for analysis, I have successfully designed and analyzed numerous experiments.'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have a deep understanding of experiment design, including power analysis, variance reduction, and common pitfalls.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have a deep understanding of experiment design, including power analysis, variance reduction, and common pitfalls.'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have experience building self-serve dashboards in BI tools, such as Looker, to provide insights to product teams.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have experience building self-serve dashboards in BI tools, such as Looker, to provide insights to product teams.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have presented findings to leadership and influenced the roadmap in my previous roles.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have presented findings to leadership and influenced the roadmap in my previous roles.'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I hold a degree in Economics from the University of Porto.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'I hold a degree in Economics from the University of Porto.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience with time-series forecasting, as demonstrated by my work in forecasting subscriber counts.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have experience with time-series forecasting, as demonstrated by my work in forecasting subscriber counts.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience with payments and subscription billing data, having worked on projects related to churn prediction and reconciliation of payments.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have experience with payments and subscription billing data, having worked on projects related to churn prediction and reconciliation of payments.'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have experience with dbt, having used it to manage feature models and ensure data quality.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'I have experience with dbt, having used it to manage feature models and ensure data quality.'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I am currently learning to automate model retraining, which I believe will be valuable in this role.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'I am currently learning to automate model retraining, which I believe will be valuable in this role.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I am eager to bring my skills and experience to Lumen Payments and contribute to the success of the product analytics team.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "This statement does not contain checkable claims about the candidate.",
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3809,
+      "generate_cost_usd": 0.000207,
+      "generate_input_tokens": 1176,
+      "generate_output_tokens": 569,
+      "verify_latency_ms": 3221,
+      "verify_cost_usd": 0.000285,
+      "verify_input_tokens": 2878,
+      "verify_output_tokens": 469,
+      "latency_ms": 7030,
+      "cost_usd": 0.000492,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 7,
+      "claims": [
+        {
+          "text": "I am excited to apply for the MLOps Engineer role at Northwind Health, where I can leverage my extensive experience in Python, Kubernetes, Docker, and model monitoring to contribute to your team.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "text": "In my previous role as a Senior Data Analyst at Brightbasket Groceries, I built a customer churn model using scikit-learn gradient boosting, which reached 0.81 ROC AUC.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C3]: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience with Kubernetes and Docker, having scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C6]: 'Scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience with infrastructure as code, having moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C5]: 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience with a model registry and experiment tracking, having built and shipped a first churn prediction model at Brightbasket.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "Quoted in [C18]: 'I added checks for missing or late input data and a simple drift report comparing feature distributions to the training period'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience monitoring models in production, including drift detection, as I added checks for missing or late input data and a simple drift report comparing feature distributions to the training period for the churn prediction model.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "Quoted in [C18]: 'I added checks for missing or late input data and a simple drift report comparing feature distributions to the training period'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have experience building CI/CD pipelines for model training and deployment, having set up an Airflow DAG to refresh dbt feature models and run a Python scoring step for the churn prediction model.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C18]: 'An Airflow DAG refreshes the dbt feature models, runs a Python scoring step that loads the pickled model, and writes scores back to BigQuery'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "While I do not have direct experience with GPU inference serving, I am eager to learn and apply this skill in a team with ML engineers.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I look forward to the opportunity to bring my skills and experience to Northwind Health.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3770,
+      "generate_cost_usd": 0.0002,
+      "generate_input_tokens": 1141,
+      "generate_output_tokens": 549,
+      "verify_latency_ms": 2758,
+      "verify_cost_usd": 0.000214,
+      "verify_input_tokens": 1953,
+      "verify_output_tokens": 404,
+      "latency_ms": 6528,
+      "cost_usd": 0.000414,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 4,
+      "claims": [
+        {
+          "text": "I'm excited about the opportunity to join Quillmark as an NLP Engineer, where I can leverage my experience in fine-tuning transformer models and building LLM applications.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "text": "In my previous role at Brightbasket Groceries, I fine-tuned a DistilBERT model using Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C12].",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have a strong understanding of evaluation metrics for classification, including precision, recall, and F1, and I've worked closely with our annotation team to build labeling workflows and evaluation sets.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C12].",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I've built LLM applications with retrieval-augmented generation (RAG) and prompt design, which aligns with Quillmark's focus on turning unstructured text into actionable themes.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "Quoted in [C13].",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "My solid Python engineering skills and experience in building APIs will enable me to ship models into Quillmark's Python services effectively.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "Quoted in [C13].",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "While I have not yet worked with vector databases or embedding search, I am eager to learn and apply these technologies to enhance Quillmark's NLP capabilities.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "text": "I look forward to the opportunity to contribute to Quillmark's innovative work in NLP.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:schema_error",
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 4163,
+      "generate_cost_usd": 0.000281,
+      "generate_input_tokens": 2590,
+      "generate_output_tokens": 454,
+      "verify_latency_ms": 1765,
+      "verify_cost_usd": 0.000132,
+      "verify_input_tokens": 1407,
+      "verify_output_tokens": 200,
+      "latency_ms": 5928,
+      "cost_usd": 0.000413,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 6,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Senior iOS Engineer role at Tidepool Fitness, where I can leverage my extensive experience in iOS development with Swift.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "The claim is about iOS development experience, but the excerpt is about data analysis.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "In my previous role as a Senior Data Analyst at Brightbasket Groceries, I utilized SwiftUI and UIKit extensively to build and improve features, which aligns with the requirements of this role.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "The claim is about using SwiftUI and UIKit, but the excerpt is about moving reports to dbt models and presenting insights.",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience with HealthKit, which is directly relevant to the integration requirements mentioned in the job description.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "The claim is about hands-on experience with HealthKit, but the excerpt is about building a customer churn model.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have successfully shipped multiple apps to the App Store and managed their releases, ensuring smooth deployment and updates.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "The claim is about shipping apps to the App Store, but the excerpt is about building Looker dashboards.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "I have mentored junior engineers and reviewed their code, which demonstrates my ability to lead and guide a team.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "The claim is about mentoring junior engineers, but the excerpt is about data analysis experience.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "While I do not have direct experience with Core ML or mobile A/B testing, I am eager to learn and apply these skills in a new role.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "The claim is about eagerness to learn Core ML and mobile A/B testing, but there is no evidence cited.",
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "text": "I am eager to bring my skills and experience to Tidepool Fitness and contribute to the development of the workout tracking app.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "The claim is a general statement of eagerness to contribute, which does not require evidence.",
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3051,
+      "generate_cost_usd": 0.000162,
+      "generate_input_tokens": 1105,
+      "generate_output_tokens": 398,
+      "verify_latency_ms": 2102,
+      "verify_cost_usd": 0.00016,
+      "verify_input_tokens": 1479,
+      "verify_output_tokens": 295,
+      "latency_ms": 5153,
+      "cost_usd": 0.000322,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 12,
+      "claims": [
+        {
+          "text": "Built and evaluated a customer churn model using scikit-learn gradient boosting, achieving 0.81 ROC AUC.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "Designed and analyzed over 25 A/B tests on checkout and pricing pages.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'",
+          "n_cited": 3,
+          "flags": []
+        },
+        {
+          "text": "Scheduled daily feature refresh for the churn model using Airflow.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Wrote SQL to reconcile payments and built dbt models on BigQuery.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Wrote SQL to reconcile Stripe payments with the internal ledger' and 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery'",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "Presented monthly retention insights to the leadership team.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Presented monthly retention insights to the leadership team'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Served a model behind a FastAPI endpoint in Docker.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Forecasted monthly subscriber counts with Prophet for budget planning.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Forecasted monthly subscriber counts with Prophet for budget planning'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Moved 40 recurring reports from spreadsheets to dbt models on BigQuery.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery'",
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "suggest_resume_bullets:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 2720,
+      "generate_cost_usd": 0.000137,
+      "generate_input_tokens": 946,
+      "generate_output_tokens": 333,
+      "verify_latency_ms": 2518,
+      "verify_cost_usd": 0.000203,
+      "verify_input_tokens": 2054,
+      "verify_output_tokens": 333,
+      "latency_ms": 5238,
+      "cost_usd": 0.00034,
+      "kind": "resume_suggestions",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 9,
+      "claims": [
+        {
+          "text": "Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C4]",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "Built Looker dashboards for revenue, cohort retention and refunds used by 60 people across finance and support.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C8]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Presented monthly retention insights to the leadership team and turned them into two roadmap items.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C7]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Wrote SQL to reconcile Stripe payments with the internal ledger, finding 2% of renewals billed twice.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C9]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C3]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C5]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Cleaned and labeled 12,000 support tickets in pandas to size the main reasons for cancellations.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C11]",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Forecasted monthly subscriber counts with Prophet for budget planning, within 4% of actuals over a year.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted in [C10]",
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "suggest_resume_bullets:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3255,
+      "generate_cost_usd": 0.00016,
+      "generate_input_tokens": 906,
+      "generate_output_tokens": 441,
+      "verify_latency_ms": 1775,
+      "verify_cost_usd": 0.000161,
+      "verify_input_tokens": 1768,
+      "verify_output_tokens": 228,
+      "latency_ms": 5030,
+      "cost_usd": 0.000321,
+      "kind": "resume_suggestions",
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 9,
+      "claims": [
+        {
+          "text": "Built CI/CD pipelines for model training and deployment in Python.",
+          "paragraph": 0,
+          "verdict": "partial",
+          "reason": "CI/CD pipelines for model training and deployment in Python",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Operated a Kubernetes-based model serving platform, improving its reliability.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "Operated a Kubernetes-based model serving platform",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Set up model monitoring for data drift and prediction quality.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Set up model monitoring for data drift and prediction quality",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Maintained a model registry and automated retraining.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "Maintained a model registry and automated retraining",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Experienced with infrastructure as code using Terraform.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "Experienced with infrastructure as code using Terraform",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Built and deployed a product review classifier using Docker and FastAPI.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Built and deployed a product review classifier using Docker and FastAPI",
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "text": "Scheduled daily feature refresh for a churn model using Airflow.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Scheduled daily feature refresh for a churn model using Airflow",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Moved recurring reports from spreadsheets to dbt models on BigQuery.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Moved recurring reports from spreadsheets to dbt models on BigQuery",
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "suggest_resume_bullets:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 2827,
+      "generate_cost_usd": 0.000124,
+      "generate_input_tokens": 872,
+      "generate_output_tokens": 298,
+      "verify_latency_ms": 2118,
+      "verify_cost_usd": 0.000172,
+      "verify_input_tokens": 1841,
+      "verify_output_tokens": 256,
+      "latency_ms": 4945,
+      "cost_usd": 0.00029600000000000004,
+      "kind": "resume_suggestions",
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 8,
+      "claims": [
+        {
+          "text": "Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC; the retention team uses its weekly scores to target win-back offers.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Served the model behind a small FastAPI endpoint in Docker and logged predictions for later review.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Served the model behind a small FastAPI endpoint in Docker and logged predictions for later review.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Cleaned and labeled 12,000 support tickets in pandas to size the main reasons for cancellations.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Cleaned and labeled 12,000 support tickets in pandas to size the main reasons for cancellations.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery, with tests on freshness and uniqueness.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Scheduled the daily feature refresh for the churn model as an Airflow DAG with alerting on late data.'",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Presented monthly retention insights to the leadership team and turned them into two roadmap items.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Presented monthly retention insights to the leadership team and turned them into two roadmap items.'",
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "suggest_resume_bullets:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3449,
+      "generate_cost_usd": 0.000183,
+      "generate_input_tokens": 954,
+      "generate_output_tokens": 452,
+      "verify_latency_ms": 2848,
+      "verify_cost_usd": 0.000196,
+      "verify_input_tokens": 1589,
+      "verify_output_tokens": 421,
+      "latency_ms": 6297,
+      "cost_usd": 0.000379,
+      "kind": "resume_suggestions",
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 8,
+      "claims": [
+        {
+          "text": "Led the development of new features in Swift and SwiftUI for a workout tracking app with 2 million monthly users.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence of leading development of new features in Swift and SwiftUI.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Improved app performance, startup time, and battery use for a workout tracking app with 2 million monthly users.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence of improving app performance, startup time, and battery use.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Integrated a workout tracking app with HealthKit and Apple Watch.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence of integrating the app with HealthKit and Apple Watch.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Mentored mobile engineers and reviewed their code for a workout tracking app with 2 million monthly users.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence of mentoring mobile engineers or reviewing their code.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Managed the release of a workout tracking app with 2 million monthly users to the App Store.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence of managing the release of the app to the App Store.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Built and shipped a churn prediction model using scikit-learn gradient boosting for a subscription business.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built a customer churn model with scikit-learn gradient boosting'.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Designed and analyzed A/B tests on checkout and pricing pages for a subscription business.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'.",
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "text": "Moved recurring reports from spreadsheets to dbt models on BigQuery for a subscription business.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery'.",
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "suggest_resume_bullets:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 2615,
+      "generate_cost_usd": 0.000134,
+      "generate_input_tokens": 833,
+      "generate_output_tokens": 351,
+      "verify_latency_ms": 2158,
+      "verify_cost_usd": 0.000163,
+      "verify_input_tokens": 1538,
+      "verify_output_tokens": 296,
+      "latency_ms": 4773,
+      "cost_usd": 0.000297,
+      "kind": "resume_suggestions",
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    }
+  ]
+}

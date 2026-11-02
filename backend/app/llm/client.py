@@ -75,6 +75,11 @@ class LLM:
         self._session_factory = session_factory
         self._sleep = sleep
 
+    @property
+    def judge_model(self) -> str | None:
+        """MODEL_JUDGE for checking routes (e.g. `verify_claims`); None means MODEL_MAIN."""
+        return self._settings.model_judge or None
+
     def parse[T: BaseModel](
         self,
         schema: type[T],

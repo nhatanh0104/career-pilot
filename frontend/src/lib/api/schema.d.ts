@@ -214,6 +214,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/jobs/{job_id}/generated": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Generated
+         * @description Newest first, optionally of one kind.
+         */
+        get: operations["list_generated_jobs__job_id__generated_get"];
+        put?: never;
+        /**
+         * Generate
+         * @description Write a cover letter or résumé suggestions for the job from the user's documents, then
+         *     check every claim against the excerpts it cites.
+         *
+         *     Synchronous: two LLM calls (write, verify) before anything is written, so a failure stores
+         *     nothing and the client can retry. Each run adds a new document; older ones are kept.
+         */
+        post: operations["generate_jobs__job_id__generated_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs/{job_id}/generated/{doc_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Generated */
+        get: operations["get_generated_jobs__job_id__generated__doc_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Generated */
+        delete: operations["delete_generated_jobs__job_id__generated__doc_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -227,6 +273,28 @@ export interface components {
              * @enum {string}
              */
             kind: "resume" | "notes";
+        };
+        /** ClaimOut */
+        ClaimOut: {
+            /** Text */
+            text: string;
+            /** Paragraph */
+            paragraph: number;
+            /** Requirement Id */
+            requirement_id: number | null;
+            /** Requirement Text */
+            requirement_text: string | null;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "supported" | "partial" | "unsupported" | "no_claim";
+            /** Reason */
+            reason: string;
+            /** Evidence */
+            evidence: components["schemas"]["EvidenceOut"][];
+            /** Flags */
+            flags: string[];
         };
         /** DocumentOut */
         DocumentOut: {
@@ -307,6 +375,72 @@ export interface components {
             prompt_version: string;
             /** Degraded */
             degraded: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** GenerateRequest */
+        GenerateRequest: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cover_letter" | "resume_suggestions";
+        };
+        /** GeneratedDocOut */
+        GeneratedDocOut: {
+            /** Id */
+            id: number;
+            /** Job Id */
+            job_id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cover_letter" | "resume_suggestions";
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Verifier Model */
+            verifier_model: string;
+            /** Verifier Prompt Version */
+            verifier_prompt_version: string;
+            /** Degraded */
+            degraded: boolean;
+            counts: components["schemas"]["VerdictCounts"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Claims */
+            claims: components["schemas"]["ClaimOut"][];
+        };
+        /** GeneratedDocSummary */
+        GeneratedDocSummary: {
+            /** Id */
+            id: number;
+            /** Job Id */
+            job_id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cover_letter" | "resume_suggestions";
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Verifier Model */
+            verifier_model: string;
+            /** Verifier Prompt Version */
+            verifier_prompt_version: string;
+            /** Degraded */
+            degraded: boolean;
+            counts: components["schemas"]["VerdictCounts"];
             /**
              * Created At
              * Format: date-time
@@ -532,6 +666,29 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VerdictCounts */
+        VerdictCounts: {
+            /**
+             * Supported
+             * @default 0
+             */
+            supported: number;
+            /**
+             * Partial
+             * @default 0
+             */
+            partial: number;
+            /**
+             * Unsupported
+             * @default 0
+             */
+            unsupported: number;
+            /**
+             * No Claim
+             * @default 0
+             */
+            no_claim: number;
         };
     };
     responses: never;
@@ -945,6 +1102,136 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["FitAnalysisOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_generated_jobs__job_id__generated_get: {
+        parameters: {
+            query?: {
+                kind?: ("cover_letter" | "resume_suggestions") | null;
+            };
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedDocSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_jobs__job_id__generated_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedDocOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_generated_jobs__job_id__generated__doc_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+                doc_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedDocOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_generated_jobs__job_id__generated__doc_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+                doc_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

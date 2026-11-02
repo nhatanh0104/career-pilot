@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.documents import router as documents_router
 from app.api.fit import router as fit_router
+from app.api.generation import router as generation_router
 from app.api.health import router as health_router
 from app.api.jobs import router as jobs_router
 from app.api.search import router as search_router
@@ -25,6 +26,7 @@ def create_app() -> FastAPI:
     app.include_router(search_router)
     app.include_router(jobs_router)
     app.include_router(fit_router)
+    app.include_router(generation_router)
     return app
 
 

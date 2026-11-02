@@ -6,7 +6,6 @@ outputs and without a database.
 """
 
 import logging
-import re
 import uuid
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -19,8 +18,9 @@ from app.embeddings.voyage import Embedder
 from app.llm import LLM, Parsed
 from app.llm.prompts import match_requirements as prompt
 from app.models import Chunk, FitAnalysis, Job, Requirement, RequirementMatch
+from app.pipelines.citations import validate_citations
 from app.retrieval.search import search_many
-from app.schemas.fit import MAX_CITATIONS, FitMatchOutput, MatchLevel
+from app.schemas.fit import FitMatchOutput, MatchLevel
 
 logger = logging.getLogger(__name__)
 
@@ -30,10 +30,6 @@ MAX_OUTPUT_TOKENS = 3072
 
 LEVEL_POINTS: dict[str, float] = {"strong": 1.0, "partial": 0.5, "none": 0.0}
 PRIORITY_WEIGHTS: dict[str, int] = {"must": 2, "nice": 1}
-
-# "C12"; surrounding brackets are tolerated because the prompt shows labels as "[C12]".
-_CHUNK_LABEL = re.compile(r"^\[?C(\d+)\]?$")
-_MAX_FLAGGED_LABEL = 20
 
 
 class NoProfileError(Exception):
@@ -91,18 +87,7 @@ def validate_matches(
                 validated[req_id].flags.append("duplicate")
             continue
 
-        flags: list[str] = []
-        cited: list[int] = []
-        for raw in entry.evidence_chunk_ids:
-            m = _CHUNK_LABEL.match(raw.strip())
-            chunk_id = int(m.group(1)) if m else None
-            if chunk_id is None or chunk_id not in shown_chunk_ids:
-                flags.append(f"invalid_citation:{raw.strip()[:_MAX_FLAGGED_LABEL]}")
-            elif chunk_id not in cited:
-                cited.append(chunk_id)
-        if len(cited) > MAX_CITATIONS:
-            cited = cited[:MAX_CITATIONS]
-            flags.append("too_many_citations")
+        cited, flags = validate_citations(entry.evidence_chunk_ids, shown_chunk_ids)
 
         level: MatchLevel = entry.level
         rationale = entry.rationale

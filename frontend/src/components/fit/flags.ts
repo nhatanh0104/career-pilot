@@ -1,5 +1,5 @@
-// Flags set by the citation validator (app/pipelines/fit_analysis.validate_matches) and by
-// the analysis route ("source_removed"), in words a user can act on.
+// Flags set by the validators (app/pipelines/fit_analysis.validate_matches,
+// app/pipelines/generation) and by the routes ("source_removed"), in words a user can act on.
 const FLAG_LABELS: Record<string, string> = {
   uncited_strong: "Downgraded: no valid citation",
   uncited_partial: "Downgraded: no valid citation",
@@ -7,6 +7,9 @@ const FLAG_LABELS: Record<string, string> = {
   not_assessed: "Not assessed by the model",
   duplicate: "Duplicate answer ignored",
   source_removed: "Some cited evidence was deleted",
+  uncited: "No valid evidence cited",
+  not_verified: "Not checked by the verifier",
+  unknown_requirement: "Unknown requirement label ignored",
 };
 
 export function flagLabel(flag: string): string {

@@ -13,6 +13,7 @@ def test_metadata_has_all_tables() -> None:
         "llm_calls",
         "fit_analyses",
         "requirement_matches",
+        "generated_docs",
     }
 
 

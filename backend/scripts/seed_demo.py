@@ -5,11 +5,12 @@
 
 Runs against whatever DATABASE_URL / VOYAGE_API_KEY / MODEL_MAIN / AWS credentials are in the
 environment (or backend/.env). The demo user itself is created in the Supabase dashboard.
-Idempotent, so it doubles as the demo reset. Costs three Nova Lite calls (< $0.002).
+Idempotent, so it doubles as the demo reset. Costs five Nova Lite calls (< $0.003).
 """
 
 import argparse
 import uuid
+from collections import Counter
 
 from evals.common import DATA, find_profiles, load_jds
 from sqlalchemy import delete
@@ -24,9 +25,11 @@ from app.llm import LLMNotConfigured, build_llm
 from app.models import Document, Job
 from app.pipelines.extraction import new_job
 from app.pipelines.fit_analysis import analyze_job
+from app.pipelines.generation import GenerationRun, generate_document
 
 PROFILE = "persona_sam"
-# Synthetic postings with their tracker status; the first one gets an analysis.
+# Synthetic postings with their tracker status; the first one gets an analysis and a cover
+# letter.
 JOBS = (("jd01", "saved"), ("jd02", "applied"))
 
 
@@ -91,9 +94,16 @@ def main() -> None:
                     run = analyze_job(session, llm, embedder, user_id, job)
                     session.commit()
                     print(f"  analysis {run.analysis.id}: score {run.analysis.overall_score}")
+                    letter = generate_document(session, llm, embedder, user_id, job, "cover_letter")
+                    session.commit()
+                    print(f"  cover letter {letter.doc.id}: {dict(_verdicts(letter))}")
     finally:
         embedder.close()
     print("Done.")
+
+
+def _verdicts(run: GenerationRun) -> Counter[str]:
+    return Counter(c.verdict for c in run.claims)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,48 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-02 · Application assistant: claims + a separate verifier, fresh retrieval, fail together
+
+**Decision.** Cover letters and résumé suggestions (`POST /jobs/{id}/generated`, table
+`generated_docs`) are a fixed pipeline like fit analysis: hybrid retrieval for the job's
+requirements → one writer call (`generate_cover_letter` / `suggest_resume_bullets`) returning
+`claims[]`, each with `evidence_chunk_ids` → the shared citation validator
+(`app/pipelines/citations.py`, also used by `validate_matches`) → one `verify_claims` call
+(`MODEL_JUDGE`) that sees each claim with **only the excerpts it cites** → verdict
+validator → one row with the claims, verdicts and flags as JSONB. Verdicts are `supported`,
+`partial`, `unsupported` and `no_claim`. Unsupported claims are kept and marked in the UI
+(wavy red underline, a warning above the letter, a confirm before copying), never removed
+silently.
+
+**Why.**
+- Separate verifier: the writer can't grade its own work, and restricting the verifier to a
+  claim's own citations is what makes a wrong citation fail instead of being rescued by
+  other evidence. In generation_v1 (`evals/README.md`) it flagged every invented claim on the
+  mismatched iOS job.
+- `no_claim` (a fourth verdict beyond PLAN's three): greetings, interest in the role and
+  closing lines have nothing to cite; with three verdicts every letter would show 2–3 false
+  flags. Code still forbids `supported`/`partial` without a valid citation (→ `unsupported`
+  + `uncited`), so only `no_claim` can be uncited. Whether the verifier abuses `no_claim` is
+  part of the D16 judge calibration.
+- Fresh retrieval instead of reusing the latest fit analysis's citations: generation works
+  before any analysis exists, sees the same top-5-per-requirement evidence as the match call,
+  and doesn't inherit a stale run after documents change. It costs one extra Voyage batch.
+- No "search first" lists in the writer prompts (unlike `match_requirements.v3`): in a trial
+  run Nova Lite cited each list wholesale and wrote one sentence per requirement.
+- Writer or verifier failure stores nothing (502/503, like analyze). An unverified letter
+  can't be shown as checked, and a "verify later" state would need a status column and a
+  retry path for a ~$0.0004, ~6 s request. Both calls are still in `llm_calls`.
+- Claims as JSONB rather than a `claims` table: a document is read and written whole, and
+  there is nothing to query per claim yet. Chunk ids have no FK (like `requirement_matches`),
+  so readers add `source_removed`.
+- Synchronous: p95 7.0 s (cover letter) in the eval, under the ~20 s line in the fit-analysis
+  decision below.
+
+**Revisit if** D16's judge calibration shows the verifier disagrees with human labels by more
+than noise (then try Nova 2 Lite as `MODEL_JUDGE`, or a stricter prompt), users want to edit
+claims in place (then a claims table), or the writer's invented-claim rate stays high after a
+v2 prompt (then drop unsupported claims from the copy text by default).
+
 ## 2026-11-02 · Tracker: client-side status filter, state in the URL, dnd-kit board
 
 **Decision.** `/jobs` is the tracker. `GET /jobs` returns every job of the user with

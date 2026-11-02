@@ -125,6 +125,17 @@ def test_throttling_is_retried_with_backoff(rows) -> None:
     assert rows[0]["error"] == "ThrottlingException"
 
 
+def test_malformed_tool_call_is_retried(rows) -> None:
+    fake = FakeConverseClient(client_error("ModelErrorException", 424), extraction_response())
+    llm, sleeps = make_llm(fake, _no_db)
+
+    parsed = _parse(llm)
+
+    assert parsed.attempts == 2
+    assert len(sleeps) == 1
+    assert [r["status"] for r in rows] == ["unavailable", "ok"]
+
+
 def test_retries_run_out(rows) -> None:
     fake = FakeConverseClient(*[client_error("ServiceUnavailableException", 503)] * 3)
     llm, sleeps = make_llm(fake, _no_db, llm_max_retries=2)
