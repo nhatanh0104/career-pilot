@@ -10,6 +10,10 @@ export type DocumentKind = Schemas["DocumentOut"]["kind"];
 export type JobCreate = Schemas["JobCreate"];
 export type FitAnalysis = Schemas["FitAnalysisOut"];
 export type RequirementMatch = Schemas["RequirementMatchOut"];
+export type GeneratedDoc = Schemas["GeneratedDocOut"];
+export type GeneratedKind = GeneratedDoc["kind"];
+export type Claim = Schemas["ClaimOut"];
+export type ClaimVerdict = Claim["verdict"];
 
 const keys = {
   documents: ["documents"] as const,
@@ -19,9 +23,15 @@ const keys = {
   analyses: (jobId: number) => ["jobs", jobId, "analyses"] as const,
   analysis: (jobId: number, analysisId: number) =>
     ["jobs", jobId, "analyses", analysisId] as const,
+  generatedList: (jobId: number, kind: GeneratedKind) =>
+    ["jobs", jobId, "generated", kind] as const,
+  generatedDoc: (jobId: number, docId: number) =>
+    ["jobs", jobId, "generated", "doc", docId] as const,
 };
 
 export const analyzeMutationKey = (jobId: number) => ["analyze", jobId] as const;
+export const generateMutationKey = (jobId: number, kind: GeneratedKind) =>
+  ["generate", jobId, kind] as const;
 
 export function useDocuments() {
   return useQuery({
@@ -205,6 +215,78 @@ export function useAnalyzeJob(jobId: number) {
         queryClient.invalidateQueries({ queryKey: keys.analyses(jobId), exact: true }),
         queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true }),
       ]);
+    },
+  });
+}
+
+export function useGeneratedDocs(jobId: number, kind: GeneratedKind) {
+  return useQuery({
+    queryKey: keys.generatedList(jobId, kind),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/jobs/{job_id}/generated", {
+            params: { path: { job_id: jobId }, query: { kind } },
+          }),
+        )
+      ).data,
+  });
+}
+
+export function useGeneratedDoc(jobId: number, docId: number | undefined) {
+  return useQuery({
+    queryKey: keys.generatedDoc(jobId, docId ?? 0),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/jobs/{job_id}/generated/{doc_id}", {
+            params: { path: { job_id: jobId, doc_id: docId! } },
+          }),
+        )
+      ).data,
+    enabled: docId !== undefined,
+  });
+}
+
+export function useGenerateDocument(jobId: number, kind: GeneratedKind) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: generateMutationKey(jobId, kind),
+    mutationFn: async () =>
+      (
+        await call(() =>
+          api.POST("/jobs/{job_id}/generated", {
+            params: { path: { job_id: jobId } },
+            body: { kind },
+          }),
+        )
+      ).data,
+    // In the hook (not mutate()'s options) so the result is cached even if the user left.
+    onSuccess: (doc) => {
+      queryClient.setQueryData(keys.generatedDoc(jobId, doc.id), doc);
+      return queryClient.invalidateQueries({
+        queryKey: keys.generatedList(jobId, kind),
+        exact: true,
+      });
+    },
+  });
+}
+
+export function useDeleteGeneratedDoc(jobId: number, kind: GeneratedKind) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (docId: number) =>
+      call(() =>
+        api.DELETE("/jobs/{job_id}/generated/{doc_id}", {
+          params: { path: { job_id: jobId, doc_id: docId } },
+        }),
+      ),
+    onSuccess: (_, docId) => {
+      queryClient.removeQueries({ queryKey: keys.generatedDoc(jobId, docId) });
+      return queryClient.invalidateQueries({
+        queryKey: keys.generatedList(jobId, kind),
+        exact: true,
+      });
     },
   });
 }

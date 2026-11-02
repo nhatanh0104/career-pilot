@@ -37,24 +37,38 @@ def match_response(jd_id: str = "jd01") -> dict[str, Any]:
     return recorded(f"nova-lite__match__{jd_id}")
 
 
+def generation_response(kind: str, jd_id: str = "jd01") -> dict[str, Any]:
+    """Recorded by `evals.generation --record` on persona_sam (`kind`: cover_letter or
+    resume); remap its chunk ids with `remap_citations(..., key="claims")`."""
+    return recorded(f"nova-lite__{kind}__{jd_id}")
+
+
+def verify_response(kind: str, jd_id: str = "jd01") -> dict[str, Any]:
+    """The verifier's answer to `generation_response(kind)`; its K labels are positional."""
+    return recorded(f"nova-lite__verify_{kind}__{jd_id}")
+
+
 def shown_chunk_ids(request: dict[str, Any]) -> list[int]:
     """The `[C<id>]` labels in the evidence block of a match request, in prompt order."""
     text = " ".join(block.get("text", "") for block in request["system"])
     return [int(c) for c in dict.fromkeys(re.findall(r"\[C(\d+)\]", text))]
 
 
-def remap_citations(response: dict[str, Any]) -> Callable[[dict[str, Any]], dict[str, Any]]:
-    """A queued item that answers with `response`, its recorded chunk labels mapped onto the
-    chunks actually shown in the request (first recorded id → first shown, and so on)."""
+def remap_citations(
+    response: dict[str, Any], key: str = "matches"
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """A queued item that answers with `response`, the recorded chunk labels of its `key`
+    items mapped onto the chunks actually shown in the request (first recorded id → first
+    shown, and so on)."""
 
     def answer(request: dict[str, Any]) -> dict[str, Any]:
         shown = shown_chunk_ids(request)
-        tool_input = copy.deepcopy(_tool_input(response))
+        tool_input = copy.deepcopy(tool_input_of(response))
         recorded_ids = list(
-            dict.fromkeys(c for m in tool_input["matches"] for c in m["evidence_chunk_ids"])
+            dict.fromkeys(c for m in tool_input[key] for c in m["evidence_chunk_ids"])
         )
         mapping = {c: f"C{shown[i % len(shown)]}" for i, c in enumerate(recorded_ids)}
-        for m in tool_input["matches"]:
+        for m in tool_input[key]:
             m["evidence_chunk_ids"] = list(
                 dict.fromkeys(mapping[c] for c in m["evidence_chunk_ids"])
             )
@@ -74,7 +88,7 @@ def with_tool_input(response: dict[str, Any], tool_input: dict[str, Any]) -> dic
 def split_tool_calls(response: dict[str, Any], key: str = "matches") -> dict[str, Any]:
     """The same answer sent as one tool call per `key` item, as Nova Lite sometimes does."""
     response = copy.deepcopy(response)
-    tool_input = _tool_input(response)
+    tool_input = tool_input_of(response)
     response["output"]["message"]["content"] = [
         {"toolUse": {"toolUseId": f"tooluse_{i}", "name": "submit_result", "input": {key: [item]}}}
         for i, item in enumerate(tool_input[key])
@@ -85,7 +99,7 @@ def split_tool_calls(response: dict[str, Any], key: str = "matches") -> dict[str
 def invalid_extraction() -> dict[str, Any]:
     """Schema-invalid: a priority outside the enum."""
     response = extraction_response()
-    tool_input = copy.deepcopy(_tool_input(response))
+    tool_input = copy.deepcopy(tool_input_of(response))
     tool_input["requirements"][0]["priority"] = "required"
     return with_tool_input(response, tool_input)
 
@@ -114,7 +128,7 @@ def client_error(code: str, status: int) -> ClientError:
     )
 
 
-def _tool_input(response: dict[str, Any]) -> dict[str, Any]:
+def tool_input_of(response: dict[str, Any]) -> dict[str, Any]:
     return next(b["toolUse"]["input"] for b in response["output"]["message"]["content"])
 
 

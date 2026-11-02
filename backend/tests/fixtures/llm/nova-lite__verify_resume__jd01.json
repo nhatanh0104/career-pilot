@@ -1,0 +1,68 @@
+{
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_siWXblIBxi1QV0UeSJ1xmH",
+            "name": "submit_result",
+            "input": {
+              "verdicts": [
+                {
+                  "claim": "K1",
+                  "reason": "Quoted in [C3] and [C17]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K2",
+                  "reason": "Quoted in [C4]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K3",
+                  "reason": "Quoted in [C6]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K4",
+                  "reason": "Quoted in [C9]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K5",
+                  "reason": "Quoted in [C5]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K6",
+                  "reason": "Quoted in [C10]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K7",
+                  "reason": "Quoted in [C22] and [C24]",
+                  "verdict": "supported"
+                },
+                {
+                  "claim": "K8",
+                  "reason": "Quoted in [C2]",
+                  "verdict": "supported"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1919,
+    "outputTokens": 242,
+    "totalTokens": 2161
+  },
+  "metrics": {
+    "latencyMs": 1821
+  }
+}

@@ -12,12 +12,13 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.llm.client import Prompt
-from app.llm.prompts.common import escape_data
+from app.llm.prompts.common import EVIDENCE_TAG, Evidence, chunk_label, escape_data, evidence_block
 from app.schemas.fit import MAX_CITATIONS
+
+__all__ = ["VERSION", "Evidence", "RequirementInput", "build", "chunk_label"]
 
 VERSION = "match_requirements.v3"
 
-EVIDENCE_TAG = "candidate_evidence"
 REQUIREMENTS_TAG = "requirements"
 
 SYSTEM = f"""\
@@ -52,23 +53,11 @@ Assess every requirement, in the given order.
 
 
 @dataclass(frozen=True)
-class Evidence:
-    chunk_id: int
-    filename: str
-    section: str
-    text: str
-
-
-@dataclass(frozen=True)
 class RequirementInput:
     label: str  # "R1"
     priority: str
     text: str
     candidate_chunk_ids: Sequence[int]
-
-
-def chunk_label(chunk_id: int) -> str:
-    return f"C{chunk_id}"
 
 
 def _hints(chunk_ids: Sequence[int]) -> str:
@@ -78,12 +67,6 @@ def _hints(chunk_ids: Sequence[int]) -> str:
 
 def build(requirements: Sequence[RequirementInput], evidence: Sequence[Evidence]) -> Prompt:
     """The evidence block comes first, as the cacheable prefix."""
-    excerpts = "\n\n".join(
-        f"[{chunk_label(e.chunk_id)}] {e.filename}"
-        + (f" > {e.section}" if e.section else "")
-        + f"\n{e.text}"
-        for e in evidence
-    )
     reqs = "\n".join(
         f"{r.label} [{r.priority}] {r.text}\n   search first: {_hints(r.candidate_chunk_ids)}"
         for r in requirements
@@ -91,8 +74,6 @@ def build(requirements: Sequence[RequirementInput], evidence: Sequence[Evidence]
     return Prompt(
         version=VERSION,
         system=SYSTEM,
-        cacheable_prefix=(
-            f"<{EVIDENCE_TAG}>\n{escape_data(excerpts, EVIDENCE_TAG)}\n</{EVIDENCE_TAG}>"
-        ),
+        cacheable_prefix=evidence_block(evidence),
         user=f"<{REQUIREMENTS_TAG}>\n{escape_data(reqs, REQUIREMENTS_TAG)}\n</{REQUIREMENTS_TAG}>",
     )

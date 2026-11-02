@@ -12,6 +12,8 @@ make eval-extraction m="<model id> <model id>"  # needs AWS + VOYAGE_API_KEY →
 make eval-extraction m=x a="--fake-llm"         # offline dry run, writes nothing
 make eval-fit m="<model id> <model id>"         # needs AWS + VOYAGE_API_KEY → results/fit_v3.json
 make eval-fit m=x a="--fake-llm"                # offline dry run, writes nothing
+make eval-generation m="<model id>"             # needs AWS + VOYAGE_API_KEY → results/generation_v1.json
+make eval-generation m=x a="--fake-llm"         # offline dry run, writes nothing
 ```
 
 All scripts use a throwaway `<db>_eval` database (dropped afterwards), never the dev data.
@@ -135,7 +137,64 @@ Same shape as the extraction rule, on the harder task:
 Gap recall is reported next to it and read before accepting the result: a model that wins on
 macro-F1 by calling gaps partial is worse for this product (it hides gaps from the user).
 
+## Generation eval (cover letter, résumé suggestions)
+
+For each (profile, labeled JD) the eval stores a job with the JD text and its **gold**
+requirements and runs `app.pipelines.generation.generate_document` for each kind (the code
+`POST /jobs/{id}/generated` runs): hybrid retrieval per requirement → one writer call
+returning claims with citations → citation validator → one verifier call per document, each
+claim judged against only its own cited excerpts → verdict validator.
+
+There are no human claim labels yet, so these numbers are **what the verifier says**, not
+whether it is right. Judge-vs-human agreement and the unsupported-claim rate the user ends up
+seeing come on D16, from 30 hand-labeled claims.
+
+- **verdicts**: counts of supported / partial / unsupported / no_claim.
+- **unsupported rate**, **partial rate**: over factual claims (everything but `no_claim`).
+- **uncited factual rate**: factual claims with no valid citation.
+- **raw citation validity**: share of the writer's citations that name a shown chunk.
+- p50/p95 latency (writer + verifier), cost per document.
+
 ## Results log
+
+### generation_v1
+
+2026-11-02 · prompts `generate_cover_letter.v1`, `suggest_resume_bullets.v1`,
+`verify_claims.v1` · Nova Lite as writer and verifier · persona_sam × 5 labeled JDs × 1 run.
+
+| Kind | claims / doc | supported | partial | unsupported | no_claim | unsupported rate | p50 ms | $/doc |
+|---|---|---|---|---|---|---|---|---|
+| Cover letter | 8.6 | 23 | 4 | 10 | 6 | 0.27 | 6528 | 0.00041 |
+| Résumé suggestions | 8.0 | 30 | 1 | 8 | 1 | 0.21 | 5030 | 0.00033 |
+
+Citation validity was 1.00 for both (no `invalid_citation` flags). p95 is 7.0 s / 6.3 s
+(writer ~3.8 s / 2.8 s, verifier ~2.2 s), so generation stays a synchronous request.
+
+Per JD (cover letter): jd01/jd02 (well matched) had no unsupported claims; jd03/jd04
+(stretch) 2 each; jd05 (the deliberately mismatched iOS role) 6 of 6 factual claims.
+
+- **The writer invents experience when the job doesn't fit.** On jd05, Nova Lite wrote
+  "I utilized SwiftUI and UIKit extensively", "hands-on experience with HealthKit", "shipped
+  multiple apps to the App Store", and the résumé suggestions invented a "workout tracking app
+  with 2 million monthly users", each citing an unrelated excerpt (dbt reports, Looker
+  dashboards, the churn model). The prompt says to skip requirements the excerpts don't show,
+  and Nova Lite ignores it under pressure. **The verifier flagged every one of these**: the
+  design (generate, then check each claim against only its own citations) is what keeps them
+  from being presented as fact. A writer-prompt v2 should make "write a shorter letter about
+  transferable work" the explicit fallback for low-fit jobs.
+- **Verifier false positives, by eye:** honest-gap sentences ("While I don't have direct
+  experience with GPU inference serving, I am eager to learn…") came back `unsupported`
+  instead of `no_claim` 3 times; an opening line that also says "my extensive experience" is
+  a fair `unsupported`. The D16 labels will measure this properly.
+- **Verifier leniency, by eye:** "strong communication skills, having served as the go-to
+  person for product experiments" was `supported`; a stricter reading is `partial`. Its
+  `supported` reasons are mostly bare label quotes ("Quoted in [C14]").
+- **Letters are short**: 160–245 words against the prompt's 250–350, about 9 sentences.
+- **Development notes** (trial runs on jd01, not logged as results): with the
+  per-requirement "search first" lists that `match_requirements.v3` uses, the writer cited
+  each list wholesale (5 ids per sentence, the match v1 failure) and wrote one "I have
+  experience with X" sentence per requirement; the lists were dropped. Nova Lite returns the
+  string `"null"` for "no requirement"; the schema normalizes it.
 
 ### retrieval_v0
 

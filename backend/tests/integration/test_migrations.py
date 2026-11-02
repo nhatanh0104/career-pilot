@@ -36,11 +36,11 @@ def test_rls_enabled_on_all_tables(migrated_session: Session) -> None:
         text(
             "SELECT relname, relrowsecurity FROM pg_class "
             "WHERE relname IN ('documents', 'chunks', 'jobs', 'requirements', 'llm_calls', "
-            "'fit_analyses', 'requirement_matches')"
+            "'fit_analyses', 'requirement_matches', 'generated_docs')"
         )
     ).all()
 
-    assert len(rows) == 7
+    assert len(rows) == 8
     assert all(enabled for _, enabled in rows)
 
 

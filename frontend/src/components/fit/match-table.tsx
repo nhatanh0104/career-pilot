@@ -85,7 +85,7 @@ function MatchRow({ match }: { match: RequirementMatch }) {
   );
 }
 
-function EvidenceItem({ evidence }: { evidence: Evidence }) {
+export function EvidenceItem({ evidence }: { evidence: Evidence }) {
   const [expanded, setExpanded] = useState(false);
   const long = evidence.text.length > CLAMP_CHARS;
 
