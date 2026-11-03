@@ -65,9 +65,25 @@ cd backend && DATABASE_URL='postgresql+psycopg://postgres.<ref>:<password>@<host
 
 ## Deploy
 
-Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Mumbai). Bedrock (Nova Lite) and Voyage are called only from the backend.
+Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Mumbai). Bedrock (Nova Lite; Kimi K2.5 for interview questions) and Voyage are called only from the backend.
 
-- **Backend (Render):** Dashboard → New → Blueprint → this repo; `render.yaml` defines the service. Fill in the secrets it marks `sync: false`: `DATABASE_URL` (Supabase session pooler string above), `SUPABASE_URL`, `ALLOWED_ORIGINS` (the Vercel URL), `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (an IAM user limited to `bedrock:InvokeModel` on Nova Lite), `VOYAGE_API_KEY`. The container runs `alembic upgrade head` before starting uvicorn (`backend/docker/start.sh`). Deploys follow `main` once CI passes. The free plan sleeps after 15 idle minutes, so the first request after that takes up to a minute.
+- **Backend (Render):** Dashboard → New → Blueprint → this repo; `render.yaml` defines the service. Fill in the secrets it marks `sync: false`: `DATABASE_URL` (Supabase session pooler string above), `SUPABASE_URL`, `ALLOWED_ORIGINS` (the Vercel URL), `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (see the IAM policy below), `VOYAGE_API_KEY`. The container runs `alembic upgrade head` before starting uvicorn (`backend/docker/start.sh`). Deploys follow `main` once CI passes. The free plan sleeps after 15 idle minutes, so the first request after that takes up to a minute.
+- **AWS IAM:** give Render its own IAM user, allowed only `bedrock:InvokeModel` on the models `render.yaml` names (`MODEL_MAIN`/`MODEL_JUDGE`, `MODEL_INTERVIEW`). Nova Lite goes through the `us.` cross-region inference profile, which needs the profile and the model in every US region it routes to; Kimi K2.5 is a plain model ID in us-east-1. A model missing from the policy fails with "The server can't access the AI model" (`LLMAccessError`, `AccessDeniedException` in the Render logs), so update the policy whenever a `MODEL_*` value changes:
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [{
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:<account id>:inference-profile/us.amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/moonshotai.kimi-k2.5"
+      ]
+    }]
+  }
+  ```
 - **Frontend (Vercel):** import the repo with Root Directory `frontend`; set `NEXT_PUBLIC_API_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In Supabase → Auth → URL Configuration, set the Site URL to the Vercel URL.
 - **Auth:** the API verifies Supabase access tokens against the project's JWKS (`backend/app/auth.py`); with `SUPABASE_URL` empty it uses a fixed dev user, and only with `ENV=local`.
 - **Demo user:** create it in Supabase → Auth → Users, then load the made-up persona, two jobs and one analysis into it (wipes that user's data first): `make seed-demo u=<user uuid> a=--yes`, with the production `DATABASE_URL`, `VOYAGE_API_KEY`, `MODEL_MAIN` and AWS credentials in the environment.
