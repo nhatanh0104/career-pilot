@@ -2,6 +2,98 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-03 · Interview questions run on Kimi K2.5 (`MODEL_INTERVIEW`)
+
+**Decision.** The interview-question route uses its own model setting, `MODEL_INTERVIEW`
+(empty → `MODEL_MAIN`), set to `moonshotai.kimi-k2.5` on Render. Every other route stays on
+Nova Lite. Prompt v4 targets Kimi's weaknesses.
+
+**Why** (`evals/README.md`, interview_questions_v3 and the ×3 repeats, persona_sam × 5 JDs):
+- Nova Lite (v1–v3) wrote generic "can you describe a project…" questions and asked about
+  gaps as if they were experience; prompt changes moved the regex rates a little and the
+  questions not at all.
+- Nova 2 Lite is grounded but silently skips gap requirements and returned an empty set for
+  the all-gap jd05 (→ 502).
+- Kimi K2 Thinking used the whole output budget reasoning (truncated, 25 s).
+- Claude Haiku 4.5 and Kimi K2.5 both write real interviewer questions about the candidate's
+  own work. Over 15 sessions each, Kimi grounded every question (Haiku 0.76), presupposed a
+  gap 3/27 times (Haiku 6/27), and costs $0.0032 per session (Haiku $0.0073, billed through
+  AWS Marketplace). Haiku has the better kind mix (30/75 behavioral vs 13/75) and shorter
+  questions (30 vs 42 words), which v4 asks Kimi for.
+
+**Costs.** Kimi on Bedrock has no prompt caching, so the evidence prefix is sent uncached
+(Converse rejects a `cachePoint` for it; `pricing.supports_caching` drops it). p50 7.3 s, but
+p95 18 s in the repeats, close to the ~20 s synchronous budget.
+
+**Kinds from code (v5).** v4's "at least 2 behavioral" rule fixed length (42 → 23 words, p95
+18 → 9 s) but held only when five requirements had evidence (jd03/jd04 got 0–1; jd05's
+mentoring gap was asked as a past situation every run). So code assigns the kind per
+requirement (`pipelines.interview.assign_kinds`): a gap is always technical (an approach
+question), and of the rest 2 are behavioral from 4 questions (1 from 3), preferring
+`soft`/`practice`/`experience_years`/`domain`/`education` categories. Each line in the prompt
+carries its kind; a different kind back is kept and flagged `kind_mismatch` (the text is
+what the model wrote, so relabeling it would mislead).
+
+Measured on v5 (Kimi, 3 runs): kind mismatch 0, 2 behavioral questions in every session with
+evidence, no gap question presupposing experience, p95 6.6 s, $0.0027 per session.
+
+**Revisit if** `kind_mismatch` flags show up in production, p95 on Render passes 20 s, or a
+Claude 5 model becomes available on the account.
+
+## 2026-11-03 · Interview questions: code picks the requirements, grounded questions, no scoring yet
+
+**Decision.** `POST /jobs/{id}/interviews` (tables `interview_sessions`, `interview_turns`) is a
+fixed pipeline: code picks the `question_count` (3–8, default 5) requirements to practise →
+hybrid retrieval for those → one `generate_interview_questions` call returning one question
+per requirement (`kind` behavioral/technical, 2–4 `rubric_hints`, optional
+`evidence_chunk_ids`) → validator → a session with one turn per question. Answers are saved
+per turn (`PATCH /interviews/{id}/turns/{turn_id}`); scoring them is the coach's job (D14),
+so `scores`/`weakness_tags`/`feedback` exist but stay null.
+
+**Why.**
+- Selection in code, not by the model: must-haves before nice-to-haves, and within each, the
+  requirements the job's **latest** fit analysis rated `none`/`partial` first (practise the
+  gaps), ties in JD order. Deterministic and unit-tested; a nice-to-have gap never outranks a
+  must-have. The validator puts questions back in that order, drops ones for requirements that
+  weren't asked for (and repeats), and fails the request (502, nothing stored) only if none
+  survive.
+- Grounded questions: retrieved excerpts let a question name the candidate's own project
+  ("In the churn model, how did you…"), which is what real interviewers do. Citations follow
+  the shared rules (`validate_citations`), the UI shows them under "Based on your experience",
+  and readers flag `source_removed`. It costs one Voyage batch per session. A gap gets a
+  question about how they'd approach it or about adjacent experience (see v2 below).
+- `R<n>` labels index the job's full requirement list (only the picked ones are listed), so a
+  label means the same requirement on every route.
+- Rubric hints are stored per turn: the UI hides them until asked (answer first), and the
+  coach will get them as the evaluation rubric.
+- Session progress is derived from the turns (answered/total), so there's no status column.
+- Answers use `PATCH` (CORS already allows it) and can be replaced until scoring exists;
+  whether an evaluated answer can be edited is decided with the coach.
+
+**Measured (v1, 2026-11-03; `evals/README.md`).** Mechanically sound: coverage 1.00, citation
+validity 1.00, no failures, p50 3.0 s, $0.00016 per session. The questions were weak: 7/25
+generic "what experience do you have with X", 13/17 "behavioral" labels on non-situation
+questions, and 8 of the 9 questions on gold-`none` requirements presupposed the missing
+experience (jd05: "Tell me about a time you managed the release of an app to the App Store").
+The model doesn't judge gaps reliably from the excerpts, so **v2 gets them from code**: a
+picked requirement the latest fit analysis rated `none` is marked `[gap]` in the prompt and
+gets an approach question ("How would you…"); `partial` stays unmarked, since there's related
+work to ask about. Without an analysis nothing is marked (the v1 behaviour). v2 also bans the
+generic openers, defines both kinds by their opening, and requires a cited question to name
+the cited work. The eval gained `--levels gold` (a stand-in analysis with the gold levels)
+and two regex checks, the generic-opener and gap-presupposes rates (v1: 0.28 and 8/9).
+
+**v2 measured (same day).** Generic openers 0.28 → 0.16 and gap questions that presuppose
+experience 8/9 → 6/9 with the gold levels (7/9 without), grounded 0.48 → 0.56. Kind labels and
+hints didn't improve, and the only question naming the cited work copies the prompt's example
+(which matches the test persona; to be replaced). v2 stays because it is better on every
+measured rate, but Nova Lite mostly ignores the content rules: the next step is a model
+comparison on this route.
+
+**Revisit if** v2 still asks generic or presupposing questions (then examples in the prompt
+or a stronger model for this route), or users want to choose the requirements themselves
+(then a picker on top of the same ordering).
+
 ## 2026-11-02 · Application assistant: claims + a separate verifier, fresh retrieval, fail together
 
 **Decision.** Cover letters and résumé suggestions (`POST /jobs/{id}/generated`, table

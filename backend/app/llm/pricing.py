@@ -52,11 +52,24 @@ PRICES: dict[str, ModelPrice] = {
     # Sold through AWS Marketplace: promotional credits may not cover it.
     "us.anthropic.claude-haiku-4-5-20251001-v1:0": _price("1.10", "5.50", "0.11", "1.375"),
     "global.anthropic.claude-haiku-4-5-20251001-v1:0": _price("1.00", "5.00", "0.10", "1.25"),
+    # Moonshot on Bedrock (us-east-1 price list, checked 2026-10-28; no prompt caching listed).
+    # The only third-party models probed that honour a forced named toolChoice; DeepSeek, Qwen3
+    # and MiniMax ignore or reject it, so they can't run behind `ConverseBackend`.
+    "moonshot.kimi-k2-thinking": _price("0.60", "2.50"),
+    "moonshotai.kimi-k2.5": _price("0.60", "3.00"),
 }
 
 
 def is_priced(model: str) -> bool:
     return model in PRICES
+
+
+def supports_caching(model: str) -> bool:
+    """Whether Bedrock prices (and so offers) prompt caching for `model`. Converse rejects a
+    `cachePoint` with AccessDeniedException on models without it (e.g. Kimi). An unpriced model
+    still gets one (only local runs reach Bedrock with it)."""
+    price = PRICES.get(model)
+    return price is None or price.cache_read > 0
 
 
 def cost_usd(model: str, usage: Usage) -> Decimal:

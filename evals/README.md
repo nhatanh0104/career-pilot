@@ -14,6 +14,9 @@ make eval-fit m="<model id> <model id>"         # needs AWS + VOYAGE_API_KEY →
 make eval-fit m=x a="--fake-llm"                # offline dry run, writes nothing
 make eval-generation m="<model id>"             # needs AWS + VOYAGE_API_KEY → results/generation_v1.json
 make eval-generation m=x a="--fake-llm"         # offline dry run, writes nothing
+make eval-interview m="<model id>"              # needs AWS + VOYAGE_API_KEY → results/interview_questions_<prompt version>.json
+make eval-interview m=x a="--levels none"       # no fit analysis (as the v1 run) → interview_questions_<prompt version>_nolevels.json
+make eval-interview m=x a="--fake-llm"          # offline dry run, writes nothing
 ```
 
 All scripts use a throwaway `<db>_eval` database (dropped afterwards), never the dev data.
@@ -155,7 +158,230 @@ seeing come on D16, from 30 hand-labeled claims.
 - **raw citation validity**: share of the writer's citations that name a shown chunk.
 - p50/p95 latency (writer + verifier), cost per document.
 
+## Interview-question eval
+
+For each (profile, labeled JD) the eval stores a job with the JD text and its **gold**
+requirements and runs `app.pipelines.interview.start_interview` (the code
+`POST /jobs/{id}/interviews` runs; 5 questions by default, `--questions N`). With `--levels
+gold` (the default since v2) each job also gets a stand-in fit analysis holding the gold
+levels from `gold/retrieval.csv`, so requirements are picked gaps first and `none` ones are
+marked `[gap]` in the prompt, as after a real analysis; `--levels none` leaves the jobs
+unanalyzed (must-haves in JD order, no marks), which is how v1 ran. There are no labels for
+question quality: read `per_call[].questions` by hand. Answer scoring (5 strong and 5 weak
+answers, PLAN §4) comes with the coach.
+
+- **schema valid rate**: API attempts whose output validated.
+- **coverage**: picked requirements that got a usable question.
+- **kinds**: behavioral / technical counts.
+- **grounded rate**: questions that cite at least one of the candidate's excerpts.
+- **multi-question rate**: questions with more than one "?" (a rough multi-part check).
+- **raw citation validity**: share of the model's citations that name a shown chunk.
+- **generic opener rate** (since v2): questions matching "what experience do you have /
+  can you describe your experience / have you worked" (regex, `GENERIC_OPENER`).
+- **gap presupposes rate** (since v2): of the questions on gold-`none` requirements, those
+  that ask for a past situation or "your experience" instead of an approach (regex,
+  `PRESUPPOSES`). Both regexes are rough; read the questions too.
+- p50/p95 latency, cost per session.
+
 ## Results log
+
+### interview_questions_v5
+
+2026-11-03 · prompt `generate_interview_questions.v5` (kinds assigned by code) · Kimi K2.5 ·
+persona_sam × 5 labeled JDs × 3 runs · gold levels.
+
+| Prompt | grounded | gap presupposes | behavioral / technical | sessions < 2 behavioral | kind mismatch | words | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|---|
+| v4 (×3) | 1.00 | 3/27 | 19 / 56 | 9 of 15 | – | 23 | 5320 | 8959 | 0.0028 |
+| v5 (×3) | 0.91 | 0/27 (printed 2/27) | 24 / 51 | 3 of 15 (jd05) | 0.00 | 21 | 5322 | 6585 | 0.0027 |
+
+- **The kind follows the code every time** (kind mismatch 0). jd01–jd04 got exactly 2 behavioral
+  questions in every session; jd05 (all gaps) got none, by design.
+- **No gap question presupposes experience.** The run printed 0.07: the two flagged questions
+  were "Walk me through how you'd prepare and ship a major app update to the App Store" and
+  "Walk me through how you would onboard a junior engineer…", which ask for an approach. The
+  `PRESUPPOSES` regex now skips "walk me through how you'd/would".
+- **Grounded 1.00 → 0.91 only on gaps**: every requirement with evidence still cites it. The
+  7 uncited questions are approach questions on gaps (jd04's RAG requirement, four jd05
+  questions), which the prompt allows when no excerpt is related. In v4 gap questions always
+  cited something, partly because 3 of them were the presupposing behavioral ones.
+- One questionable gap question tied the mentoring gap to the candidate's own project ("onboard
+  a junior engineer to your team's churn prediction project at Brightbasket"). That's the
+  "closest thing they have done" rule working, not a false claim.
+
+→ Keep v5 on Kimi K2.5. Open: human labels for question quality (D14 will score the answers
+against the rubric hints).
+
+### interview_questions_v4
+
+2026-11-03 · prompt `generate_interview_questions.v4` (behavioral minimum, ≤ 35 words,
+single-excerpt details) · Kimi K2.5 · persona_sam × 5 labeled JDs × 3 runs · gold levels.
+
+| Prompt | grounded | gap presupposes | behavioral / technical | sessions < 2 behavioral | words | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|
+| v3 (×3) | 1.00 | 3/27 | 13 / 62 | 12 of 15 | 42 | 7268 | 18172 | 0.0032 |
+| v4 (×3) | 1.00 | 3/27 | 19 / 56 | 9 of 15 | 23 | 5320 | 8959 | 0.0028 |
+
+- **Length fixed** (23 words, 4% over 35) and with it latency (p95 9 s) and cost.
+- **The behavioral minimum held only with five requirements that have evidence**: jd01 and
+  jd02 got exactly 2 in all six sessions; jd03 and jd04 (three such requirements each) got
+  1, 1, 1, 0, 1, 0. On jd05 (all gaps) the mentoring gap was labeled behavioral every run
+  ("Tell me about a time you helped someone on your team improve…"), which is all 3 of the
+  gap-presupposes cases.
+- Grounding and gap handling kept their v3 level; no conflated excerpts seen this time.
+
+→ v5: code assigns each requirement its kind (`assign_kinds`: gaps technical; of the rest,
+2 behavioral from 4 questions, 1 from 3, preferring `soft`/`practice`/`experience_years`/
+`domain`/`education`), and the validator flags `kind_mismatch`.
+
+### interview_questions_v3 (model comparison)
+
+2026-11-03 · prompt `generate_interview_questions.v3` (v2 with examples not drawn from
+persona_sam) · persona_sam × 5 labeled JDs × 1 run × 5 questions · gold levels.
+
+| Model | ok | questions | grounded | generic opener | gap presupposes | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|
+| Nova Lite | 5/5 | 25 | 0.40 | 0.08 | 6/9 | 3174 | 4069 | 0.00018 |
+| Nova 2 Lite | 4/5 | 16 | 1.00 | 0.00 | – (asked none) | 3810 | 4482 | 0.00147 |
+| Claude Haiku 4.5 | 5/5 | 25 | 0.76 | 0.00 | 2/9 | 5684 | 6601 | 0.0074 |
+| Kimi K2 Thinking, K2.5 | 0/5 | – | – | – | – | – | – | – |
+
+Citation validity 1.00 for all that answered (one `too_many_citations` cut on Nova Lite).
+
+- **Haiku 4.5 is the first model that writes interviewer questions.** 24 of 25 name the
+  candidate's own work and ask a real how/why ("Walk me through how you reconciled Stripe
+  payments with the internal ledger at Fernway… what SQL patterns you used to find the 2% of
+  renewals billed twice", "Your churn model is currently retrained manually every quarter
+  and stored as a pickle file—how would you redesign this to use a model registry like
+  MLflow"). Gaps become approach questions built on adjacent work (jd04 multi-label: "you
+  noted that most remaining errors were reviews mentioning two problems at once—how would
+  you redesign the task"); on jd05 3 of 5 are approach questions, the App Store and mentoring
+  ones still ask for a past situation. Kinds are labeled sensibly (15 technical / 10
+  behavioral). Rubric hints are specific and checkable, often with the excerpt's facts
+  ("0.81 vs 0.74 ROC AUC", "time-based split"), which is what the D14 evaluator needs.
+  Downsides: questions are long and often compound ("what did you build, and why did you
+  need both?"), which the one-"?" multi-part check doesn't catch; 41× Nova Lite's cost, still
+  under a cent; ~2.5 s slower.
+- **Nova 2 Lite is grounded but skips gaps.** Every question it wrote names the work, but it
+  silently left out the gold-`none` requirements (coverage 0.80: jd03 3/5, jd04 3/5) and on
+  jd05, where all five are gaps, returned an empty list twice (`schema_error` → 502).
+- **Nova Lite on v3 ≈ v2**: still "Can you describe a project…", 21 of 25 labeled
+  behavioral, hints generic. With one run per case the v2 → v3 differences are noise.
+- **Kimi** was rejected at first (`AccessDeniedException: … did not allow prompt caching`):
+  Kimi on Bedrock has no prompt caching and Converse refuses a `cachePoint`. Fixed
+  (`pricing.supports_caching`: no cache point for models without a cache price) and re-run
+  separately → `interview_questions_v3_kimi.json`:
+
+| Model | ok | questions | grounded | generic opener | gap presupposes | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|
+| Kimi K2 Thinking | 0/5 (`truncated`) | – | – | – | – | 25607 | – | 0.0077 |
+| Kimi K2.5 | 5/5 | 25 | 1.00 | 0.00 | 1/9 | 7041 | 7289 | 0.0032 |
+
+- **Kimi K2 Thinking** spends the whole 2048-token budget reasoning and never finishes the
+  tool call (25 s per attempt). Not worth a bigger budget at that latency.
+- **Kimi K2.5 is as specific as Haiku and handles gaps best.** Every question cites and names
+  the work, with facts that check out against the persona (isotonic calibration, the 45%
+  fewer discounts, CUPED shortening tests from four weeks to under three, the sample ratio
+  mismatch check that caught the mobile assignment bug twice). Gaps become bridging approach
+  questions: on jd05 four of five ("If you wanted to port a simplified version of [the churn
+  model] to run on-device using Apple's Core ML…", "how would you set up your CI/CD pipeline
+  and release process" from its Airflow alerting work); the fifth (mentoring) asks for a
+  situation but anchors it on the real "go-to person for experiments" excerpt, which is
+  fair. Downsides: heavy technical skew (21/4), every question is a context sentence plus a
+  two-part question (breaks the 2-sentence rule), one conflation ("In your churn prediction
+  model, you moved 40 recurring reports to dbt": two separate bullets), and the slowest of
+  the usable models.
+
+Repeat runs (3 runs × 5 JDs each, `interview_questions_v3_{haiku,kimi}_x3.json`):
+
+| Model | ok | grounded | gap presupposes | behavioral / technical | sessions with 0 behavioral | words / question | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|---|
+| Haiku 4.5 | 15/15 | 0.76 | 6/27 | 30 / 45 | 0 | 30 | 5689 | 6397 | 0.0073 |
+| Kimi K2.5 | 15/15 | 1.00 | 3/27 | 13 / 62 | 6 | 42 | 7268 | 18172 | 0.0032 |
+
+The single-run picture holds. **Decision: Kimi K2.5 for this route** (`MODEL_INTERVIEW`,
+`docs/DECISIONS.md`), cheaper and better on grounding and gaps, with prompt v4 for its kind
+skew and length. Watch its p95 (one 18 s session in 15) against the ~20 s synchronous budget.
+
+### interview_questions_v2
+
+2026-11-03 · prompt `generate_interview_questions.v2` · Nova Lite · persona_sam × 5 labeled
+JDs × 1 run × 5 questions · two runs: `--levels gold` (stand-in analysis with the gold levels,
+`none` marked `[gap]`) and `--levels none` (as v1) · working tree on `bb5291c`.
+
+| Run | grounded | multi-part | generic opener | gap presupposes¹ | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|
+| v1 (no levels) | 0.48 | 0.04 | 0.28 | 8/9 | 3023 | 3388 | 0.000156 |
+| v2, no levels | 0.68 | 0.04 | 0.12 | 7/9 | 2932 | 3790 | 0.000176 |
+| v2, gold levels | 0.56 | 0.12 | 0.16 | 6/9 | 3103 | 3639 | 0.000172 |
+
+¹ Of the 9 questions on gold-`none` requirements, those asking for a past situation or "your
+experience" (`_presupposes`, applied to all three runs for comparison). Coverage, schema
+validity and citation validity were 1.00 everywhere; kinds 17 behavioral / 8 technical in
+every run.
+
+A small gain, not a fix. By eye:
+
+- **The `[gap]` marks are mostly ignored.** On jd05 all 5 requirements were marked and 2 got
+  an approach question ("How do you approach designing user interfaces using SwiftUI and
+  UIKit?"); the rest still ask for the missing experience ("Describe your experience with
+  shipping apps to the App Store", "Tell me about a time you integrated an Apple framework").
+  On jd03 the marked Terraform requirement became "How would you approach setting up
+  infrastructure as code using Terraform?" (fixed), the marked model-registry one stayed
+  "What experience do you have with…". Without marks it was worse (jd03: "How have you used
+  Terraform in your previous roles?").
+- **Naming the cited work happened once in 25**: "In the churn model you built at
+  Brightbasket, why did you choose gradient boosting over logistic regression?", which is
+  almost word for word the prompt's own example. The example happened to match persona_sam's
+  real churn model (the question is grounded), so it is contaminated: it shows copying, not
+  following the rule. Every other grounded question is still "Can you describe a project
+  where you used X".
+- **Kind labels are unchanged**: "How do you ensure effective communication with non-technical
+  stakeholders?" and "Can you describe a dashboard…" are labeled behavioral.
+- **Hints are still generic** ("describes the outcome", "details the project"), despite the
+  banned examples.
+- With gold levels the selection reorders jd03/jd04 to gaps first, as designed; jd01/jd02 (no
+  gaps) came out nearly identical in both runs.
+
+→ Nova Lite follows the structure (one question per label, valid citations) but not the
+content rules. The next step is a model comparison on this route before more prompt
+iterations; any v3 must replace the contaminated example with one not drawn from
+persona_sam.
+
+### interview_questions_v1
+
+2026-11-03 · prompt `generate_interview_questions.v1` · Nova Lite · persona_sam × 5 labeled
+JDs × 1 run × 5 questions · no fit analysis (must-haves in JD order) · git `bb5291c`.
+
+| ok | schema valid | questions | coverage | grounded | multi-part | citation validity | p50 ms | p95 ms | $/session |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.00 | 1.00 | 25 | 1.00 | 0.48 | 0.04 | 1.00 | 3023 | 3388 | 0.000156 |
+
+Kinds: 17 behavioral, 8 technical. Mean 3.0 rubric hints. Grounded per JD: jd01 4/5, jd02
+5/5, jd03 0/5, jd04 3/5, jd05 0/5. The jd01 recording is the test fixture
+(`tests/fixtures/llm/nova-lite__interview_questions__jd01.json`).
+
+The mechanics hold (every requirement got one question, no bad citations, no failures, ~3 s,
+a fraction of a cent). The questions themselves are weak, by eye:
+
+- **Generic, even when grounded.** 7 of 25 open with "What experience do you have with…" /
+  "Can you describe your experience with…" / "Have you worked on…" (the v2 regex counts
+  0.28). Citing an excerpt didn't make a question specific: jd02 cites on all 5 and still
+  asks "Can you discuss your experience with building dashboards in a BI tool?" without
+  naming the Looker work it cites.
+- **Kind labels don't match the question.** 13 of the 17 "behavioral" ones aren't about a
+  situation ("How have you presented findings to leadership in the past?"); jd04 labels
+  everything technical, including "Have you worked on any multi-label classification
+  projects?".
+- **Gaps are asked as if they were experience.** Against the gold levels, 8 of the 9
+  questions on `none` requirements presuppose the experience: on jd05 (the mismatched iOS
+  job) "Tell me about a time you managed the release of an app to the App Store" and "What
+  experience do you have with integrating HealthKit". The prompt's "ask how they'd approach
+  it" rule needs the model to judge the gap itself; it doesn't.
+- **Hints are partly generic** ("Mentions specific tools", "Describes the outcome").
+
+→ v2: gaps decided in code (`[gap]` marks from the latest fit analysis), banned openers,
+stricter kind definitions, a cited question must name the cited work, specific hints.
 
 ### generation_v1
 

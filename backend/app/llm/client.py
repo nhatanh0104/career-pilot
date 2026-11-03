@@ -80,6 +80,11 @@ class LLM:
         """MODEL_JUDGE for checking routes (e.g. `verify_claims`); None means MODEL_MAIN."""
         return self._settings.model_judge or None
 
+    @property
+    def interview_model(self) -> str | None:
+        """MODEL_INTERVIEW for the interview routes; None means MODEL_MAIN."""
+        return self._settings.model_interview or None
+
     def parse[T: BaseModel](
         self,
         schema: type[T],
@@ -260,7 +265,9 @@ def build_llm(settings: Settings, session_factory: SessionFactory | None = None)
     if not settings.model_main:
         raise LLMNotConfigured("MODEL_MAIN is not set.")
     # An unpriced model would log cost 0 and the daily cap would never trip.
-    for model in filter(None, (settings.model_main, settings.model_judge)):
+    for model in filter(
+        None, (settings.model_main, settings.model_judge, settings.model_interview)
+    ):
         if not is_priced(model) and settings.env != "local":
             raise LLMNotConfigured(f"No price entry for {model} in app/llm/pricing.py.")
     backend = ConverseBackend(converse_client(settings.aws_region, settings.llm_timeout_s))

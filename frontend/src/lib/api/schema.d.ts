@@ -260,10 +260,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/jobs/{job_id}/interviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Interviews
+         * @description Newest first, with progress.
+         */
+        get: operations["list_interviews_jobs__job_id__interviews_get"];
+        put?: never;
+        /**
+         * Create Interview
+         * @description Start a mock interview: questions for the job's requirements most worth practising
+         *     (must-have gaps first), grounded in the user's documents.
+         *
+         *     Synchronous: one LLM call before anything is written, so a failure stores nothing.
+         */
+        post: operations["create_interview_jobs__job_id__interviews_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/interviews/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Interview */
+        get: operations["get_interview_interviews__session_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Interview */
+        delete: operations["delete_interview_interviews__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/interviews/{session_id}/turns/{turn_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Answer Turn
+         * @description Save (or replace) the answer to one question.
+         */
+        patch: operations["answer_turn_interviews__session_id__turns__turn_id__patch"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnswerRequest */
+        AnswerRequest: {
+            /** Answer */
+            answer: string;
+        };
         /** Body_upload_document_documents_post */
         Body_upload_document_documents_post: {
             /** File */
@@ -459,6 +529,56 @@ export interface components {
             /** Env */
             env: string;
         };
+        /** InterviewOut */
+        InterviewOut: {
+            /** Id */
+            id: number;
+            /** Job Id */
+            job_id: number;
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Degraded */
+            degraded: boolean;
+            /** Question Count */
+            question_count: number;
+            /** Answered Count */
+            answered_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Job Title */
+            job_title: string;
+            /** Job Company */
+            job_company: string;
+            /** Turns */
+            turns: components["schemas"]["TurnOut"][];
+        };
+        /** InterviewSummary */
+        InterviewSummary: {
+            /** Id */
+            id: number;
+            /** Job Id */
+            job_id: number;
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Degraded */
+            degraded: boolean;
+            /** Question Count */
+            question_count: number;
+            /** Answered Count */
+            answered_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** JobCreate */
         JobCreate: {
             /** Company */
@@ -643,6 +763,59 @@ export interface components {
             degraded: boolean;
             /** Hits */
             hits: components["schemas"]["SearchHit"][];
+        };
+        /** StartInterviewRequest */
+        StartInterviewRequest: {
+            /**
+             * Question Count
+             * @default 5
+             */
+            question_count: number;
+        };
+        /** TurnOut */
+        TurnOut: {
+            /** Id */
+            id: number;
+            /** Ordinal */
+            ordinal: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "behavioral" | "technical";
+            /** Question */
+            question: string;
+            /** Rubric Hints */
+            rubric_hints: string[];
+            requirement: components["schemas"]["TurnRequirement"];
+            /** Evidence */
+            evidence: components["schemas"]["EvidenceOut"][];
+            /** Flags */
+            flags: string[];
+            /** Answer */
+            answer: string | null;
+            /** Answered At */
+            answered_at: string | null;
+            /** Scores */
+            scores: {
+                [key: string]: unknown;
+            } | null;
+            /** Weakness Tags */
+            weakness_tags: string[] | null;
+            /** Feedback */
+            feedback: string | null;
+        };
+        /** TurnRequirement */
+        TurnRequirement: {
+            /** Id */
+            id: number;
+            /** Text */
+            text: string;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "must" | "nice";
         };
         /** UploadResult */
         UploadResult: {
@@ -1232,6 +1405,168 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_interviews_jobs__job_id__interviews_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterviewSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_interview_jobs__job_id__interviews_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartInterviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interview_interviews__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InterviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_interview_interviews__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_turn_interviews__session_id__turns__turn_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                turn_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnOut"];
+                };
             };
             /** @description Validation Error */
             422: {

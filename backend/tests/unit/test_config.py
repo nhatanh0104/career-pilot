@@ -26,11 +26,13 @@ def test_secrets_are_not_exposed_in_repr(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_models_are_unset_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("MODEL_MAIN", raising=False)
     monkeypatch.delenv("MODEL_JUDGE", raising=False)
+    monkeypatch.delenv("MODEL_INTERVIEW", raising=False)
 
     settings = Settings(_env_file=None)
 
     assert settings.model_main == ""
     assert settings.model_judge == ""
+    assert settings.model_interview == ""
 
 
 def test_llm_limits_have_defaults_and_read_the_env(monkeypatch: pytest.MonkeyPatch) -> None:

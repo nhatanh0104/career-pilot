@@ -18,7 +18,7 @@ from app.embeddings.voyage import Embedder
 from app.llm import LLM, Parsed
 from app.llm.prompts import match_requirements as prompt
 from app.models import Chunk, FitAnalysis, Job, Requirement, RequirementMatch
-from app.pipelines.citations import validate_citations
+from app.pipelines.citations import collect_evidence, validate_citations
 from app.retrieval.search import search_many
 from app.schemas.fit import FitMatchOutput, MatchLevel
 
@@ -140,12 +140,7 @@ def analyze_job(
         r.id: [hit.chunk_id for hit in hits]
         for r, hits in zip(requirements, hits_per_req, strict=True)
     }
-    evidence: dict[int, prompt.Evidence] = {}
-    for hits in hits_per_req:
-        for hit in hits:
-            evidence.setdefault(
-                hit.chunk_id, prompt.Evidence(hit.chunk_id, hit.filename, hit.section, hit.text)
-            )
+    evidence = collect_evidence(hits_per_req)
     built = prompt.build(
         [
             prompt.RequirementInput(requirement_label(i), r.priority, r.text, candidates[r.id])

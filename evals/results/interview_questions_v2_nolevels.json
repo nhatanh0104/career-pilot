@@ -1,0 +1,510 @@
+{
+  "eval": "interview_questions",
+  "version": "v2",
+  "created_at": "2026-11-03T13:41:04+00:00",
+  "git_sha": "bb5291c",
+  "data_hash": "428efad4673d8281",
+  "prompt_version": "generate_interview_questions.v2",
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "cases": [
+      "persona_sam/jd01",
+      "persona_sam/jd02",
+      "persona_sam/jd03",
+      "persona_sam/jd04",
+      "persona_sam/jd05"
+    ],
+    "questions": 5,
+    "runs": 1,
+    "requirements": "gold",
+    "fit_analysis": "none (must-haves first, JD order)",
+    "embedding_model": "voyage-3.5",
+    "fake_llm": false
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n_calls": 5,
+      "ok_rate": 1.0,
+      "errors": {},
+      "schema_valid_rate": 1.0,
+      "n_degraded": 0,
+      "n_questions": 25,
+      "coverage": 1.0,
+      "kinds": {
+        "behavioral": 17,
+        "technical": 8
+      },
+      "grounded_rate": 0.68,
+      "mean_hints": 3.2,
+      "multi_question_rate": 0.04,
+      "generic_opener_rate": 0.12,
+      "n_gap_questions": 0,
+      "gap_presupposes_rate": null,
+      "raw_citation_validity": 1.0,
+      "flags": {},
+      "latency_ms_p50": 2932,
+      "latency_ms_p95": 3790,
+      "mean_cost_usd": 0.000176,
+      "total_cost_usd": 0.000878
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 11,
+      "questions": [
+        {
+          "requirement": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you describe a project where you used Python and SQL together to solve a business problem?",
+          "rubric_hints": [
+            "details the project and its business context",
+            "explains how Python and SQL were used in tandem",
+            "describes the outcome and its impact"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "In the churn model you built at Brightbasket, why did you choose gradient boosting over logistic regression?",
+          "rubric_hints": [
+            "explains the choice of model",
+            "compares the performance of gradient boosting and logistic regression",
+            "mentions the ROC AUC scores"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Tell me about a time you designed or analyzed an A/B test. What was the outcome?",
+          "rubric_hints": [
+            "describes the A/B test design or analysis process",
+            "explains the hypothesis and metrics used",
+            "summarizes the test results and their impact"
+          ],
+          "n_cited": 3,
+          "flags": []
+        },
+        {
+          "requirement": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you walk me through how you used Airflow to manage your data pipelines?",
+          "rubric_hints": [
+            "explains the use of Airflow in the context of data pipelines",
+            "describes the DAGs and tasks created",
+            "mentions any challenges or optimizations"
+          ],
+          "n_cited": 3,
+          "flags": []
+        },
+        {
+          "requirement": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "How do you ensure effective communication with non-technical stakeholders?",
+          "rubric_hints": [
+            "describes methods for clear communication",
+            "gives examples of stakeholder engagement",
+            "explains how feedback is incorporated into work"
+          ],
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3790,
+      "cost_usd": 0.000185,
+      "input_tokens": 1242,
+      "output_tokens": 461,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 10,
+      "questions": [
+        {
+          "requirement": "Strong SQL and Python (pandas) for analysis",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "Can you walk me through how you've used SQL and Python (pandas) in your past projects?",
+          "rubric_hints": [
+            "details the specific SQL queries used",
+            "explains how pandas was used for data manipulation",
+            "mentions any optimizations or challenges faced"
+          ],
+          "n_cited": 3,
+          "flags": []
+        },
+        {
+          "requirement": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Tell me about a time you designed an experiment. What steps did you take to ensure its validity?",
+          "rubric_hints": [
+            "describes the hypothesis and experimental design",
+            "explains the power analysis and variance reduction techniques used",
+            "discusses any common pitfalls encountered and how they were addressed"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you describe a dashboard you've built in a BI tool and how it was used by the team?",
+          "rubric_hints": [
+            "details the BI tool used and the dashboard's purpose",
+            "explains the metrics and visualizations included",
+            "discusses how the dashboard influenced decision-making"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "How have you presented complex data insights to leadership in the past?",
+          "rubric_hints": [
+            "describes the data and the presentation method",
+            "explains how the presentation influenced the roadmap",
+            "discusses any challenges in communicating the findings"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you discuss how your degree in a quantitative field has influenced your approach to data analysis?",
+          "rubric_hints": [
+            "explains how the degree has shaped the candidate's analytical skills",
+            "gives examples of how the degree was applied in past projects",
+            "discusses any specific coursework or projects that were particularly influential"
+          ],
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3600,
+      "cost_usd": 0.000188,
+      "input_tokens": 1198,
+      "output_tokens": 485,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 4,
+      "questions": [
+        {
+          "requirement": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you describe a project where you used Python for a significant software engineering task?",
+          "rubric_hints": [
+            "details the project",
+            "explains the role of Python",
+            "describes the outcome"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Tell me about a time you used Kubernetes and Docker in a production environment.",
+          "rubric_hints": [
+            "details the environment",
+            "explains the use of Kubernetes and Docker",
+            "describes the outcome"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "How have you used Terraform in your previous roles to manage infrastructure?",
+          "rubric_hints": [
+            "details the use of Terraform",
+            "explains the benefits",
+            "describes the outcome"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you walk me through how you've used a model registry and experiment tracking in a project?",
+          "rubric_hints": [
+            "details the model registry and tracking",
+            "explains the process",
+            "describes the outcome"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Describe a situation where you had to monitor a model in production for drift detection.",
+          "rubric_hints": [
+            "details the monitoring process",
+            "explains the detection of drift",
+            "describes the outcome"
+          ],
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2894,
+      "cost_usd": 0.000161,
+      "input_tokens": 1181,
+      "output_tokens": 374,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 4,
+      "questions": [
+        {
+          "requirement": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "Can you describe your experience fine-tuning transformer models using Hugging Face or PyTorch?",
+          "rubric_hints": [
+            "explains the process of fine-tuning a transformer model",
+            "mentions the specific models or libraries used",
+            "discusses the performance metrics achieved"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "How do you ensure the quality of labeled data when working on classification tasks?",
+          "rubric_hints": [
+            "explains the importance of labeled data quality",
+            "describes methods for assessing and improving data quality",
+            "mentions specific metrics or tools used"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "What experience do you have with building LLM applications using retrieval-augmented generation (RAG) and prompt design?",
+          "rubric_hints": [
+            "describes a project or application built using RAG",
+            "explains the role of prompt design in the application",
+            "mentions the outcomes or challenges faced"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Solid Python engineering and experience building APIs",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "Can you walk me through your experience with solid Python engineering and building APIs?",
+          "rubric_hints": [
+            "explains the Python projects or APIs built",
+            "describes the engineering practices followed",
+            "mentions the challenges and solutions encountered"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with multi-label classification",
+          "priority": "nice",
+          "level": null,
+          "kind": "technical",
+          "question": "Have you worked on multi-label classification tasks before? If so, can you describe your approach?",
+          "rubric_hints": [
+            "explains the concept of multi-label classification",
+            "describes a specific multi-label classification project",
+            "mentions the challenges and solutions encountered"
+          ],
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2932,
+      "cost_usd": 0.00018,
+      "input_tokens": 1228,
+      "output_tokens": 443,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 0,
+      "questions": [
+        {
+          "requirement": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Can you describe a significant project you led using Swift, and what challenges you faced?",
+          "rubric_hints": [
+            "details of the project",
+            "challenges faced",
+            "how you overcame them",
+            "outcomes"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "level": null,
+          "kind": "technical",
+          "question": "How do you approach designing a user interface using SwiftUI and UIKit?",
+          "rubric_hints": [
+            "explanation of design approach",
+            "use of SwiftUI and UIKit",
+            "trade-offs considered",
+            "examples of past work"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Tell me about a time you integrated a feature using HealthKit or a similar Apple framework.",
+          "rubric_hints": [
+            "description of the feature",
+            "integration process",
+            "challenges and solutions",
+            "impact on the app"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Walk me through your experience with shipping apps to the App Store and managing releases.",
+          "rubric_hints": [
+            "process followed",
+            "tools and methodologies used",
+            "challenges and resolutions",
+            "results or outcomes"
+          ],
+          "n_cited": 0,
+          "flags": []
+        },
+        {
+          "requirement": "Experience mentoring engineers",
+          "priority": "must",
+          "level": null,
+          "kind": "behavioral",
+          "question": "Describe a situation where you mentored a junior engineer. What was the outcome?",
+          "rubric_hints": [
+            "description of the mentoring situation",
+            "methods used",
+            "challenges faced",
+            "results of the mentoring"
+          ],
+          "n_cited": 0,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2834,
+      "cost_usd": 0.000164,
+      "input_tokens": 1216,
+      "output_tokens": 379,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    }
+  ]
+}
