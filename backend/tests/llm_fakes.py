@@ -48,6 +48,12 @@ def verify_response(kind: str, jd_id: str = "jd01") -> dict[str, Any]:
     return recorded(f"nova-lite__verify_{kind}__{jd_id}")
 
 
+def interview_questions_response(jd_id: str = "jd01") -> dict[str, Any]:
+    """Recorded by `evals.interview --record` on persona_sam (5 questions, R1-R5, no fit
+    analysis); remap its chunk ids with `remap_citations(..., key="questions")`."""
+    return recorded(f"nova-lite__interview_questions__{jd_id}")
+
+
 def shown_chunk_ids(request: dict[str, Any]) -> list[int]:
     """The `[C<id>]` labels in the evidence block of a match request, in prompt order."""
     text = " ".join(block.get("text", "") for block in request["system"])
@@ -94,6 +100,45 @@ def split_tool_calls(response: dict[str, Any], key: str = "matches") -> dict[str
         for i, item in enumerate(tool_input[key])
     ]
     return response
+
+
+def listed_requirements(request: dict[str, Any]) -> list[str]:
+    """The `R<n>` labels listed in the job block of a request, in prompt order."""
+    text = " ".join(block.get("text", "") for block in request["messages"][0]["content"])
+    return re.findall(r"^(R\d+) \[", text, flags=re.MULTILINE)
+
+
+def listed_kinds(request: dict[str, Any]) -> list[tuple[str, str]]:
+    """(label, kind) of each requirement listed in an interview-question request."""
+    text = " ".join(block.get("text", "") for block in request["messages"][0]["content"])
+    return re.findall(r"^(R\d+) \[\w+\] \[(behavioral|technical)\]", text, flags=re.MULTILINE)
+
+
+def interview_questions(
+    edit: Callable[[list[dict[str, Any]]], list[dict[str, Any]]] | None = None,
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """A queued item that answers `generate_interview_questions` with one question per listed
+    requirement, of the kind its line asks for, citing the first shown chunk on technical
+    ones. Built on a recorded response's envelope (stop reason, usage); `edit` can rewrite
+    the question list (e.g. to add bad labels or citations)."""
+
+    def answer(request: dict[str, Any]) -> dict[str, Any]:
+        shown = shown_chunk_ids(request)
+        questions = [
+            {
+                "requirement": label,
+                "kind": kind,
+                "question": f"Walk me through how you handled {label} in your recent work?",
+                "rubric_hints": ["names a concrete project", "states the measured result"],
+                "evidence_chunk_ids": [f"C{shown[0]}"] if kind == "technical" and shown else [],
+            }
+            for label, kind in listed_kinds(request)
+        ]
+        if edit:
+            questions = edit(questions)
+        return with_tool_input(match_response(), {"questions": questions})
+
+    return answer
 
 
 def invalid_extraction() -> dict[str, Any]:

@@ -21,10 +21,9 @@ from sqlalchemy.orm import Session
 from app.embeddings.voyage import Embedder
 from app.llm import LLM, Parsed
 from app.llm.prompts import generate_cover_letter, suggest_resume_bullets, verify_claims
-from app.llm.prompts.common import Evidence
 from app.llm.prompts.generate_cover_letter import RequirementInput
 from app.models import Chunk, GeneratedDoc, Job, Requirement
-from app.pipelines.citations import validate_citations
+from app.pipelines.citations import collect_evidence, validate_citations
 from app.pipelines.fit_analysis import NoProfileError, requirement_label
 from app.retrieval.search import search_many
 from app.schemas.generation import ClaimSetOutput, ClaimVerdict, ClaimVerdicts, GeneratedKind
@@ -154,12 +153,7 @@ def generate_document(
         raise NoProfileError("Upload a résumé or notes before generating documents.")
 
     hits_per_req, degraded = search_many(session, embedder, user_id, [r.text for r in requirements])
-    evidence: dict[int, Evidence] = {}
-    for hits in hits_per_req:
-        for hit in hits:
-            evidence.setdefault(
-                hit.chunk_id, Evidence(hit.chunk_id, hit.filename, hit.section, hit.text)
-            )
+    evidence = collect_evidence(hits_per_req)
     built = PROMPTS[kind].build(
         job.title,
         job.company,

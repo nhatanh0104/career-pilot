@@ -14,6 +14,9 @@ export type GeneratedDoc = Schemas["GeneratedDocOut"];
 export type GeneratedKind = GeneratedDoc["kind"];
 export type Claim = Schemas["ClaimOut"];
 export type ClaimVerdict = Claim["verdict"];
+export type Interview = Schemas["InterviewOut"];
+export type InterviewSummary = Schemas["InterviewSummary"];
+export type InterviewTurn = Schemas["TurnOut"];
 
 const keys = {
   documents: ["documents"] as const,
@@ -27,9 +30,12 @@ const keys = {
     ["jobs", jobId, "generated", kind] as const,
   generatedDoc: (jobId: number, docId: number) =>
     ["jobs", jobId, "generated", "doc", docId] as const,
+  interviews: (jobId: number) => ["jobs", jobId, "interviews"] as const,
+  interview: (id: number) => ["interviews", id] as const,
 };
 
 export const analyzeMutationKey = (jobId: number) => ["analyze", jobId] as const;
+export const startInterviewMutationKey = (jobId: number) => ["interview", jobId] as const;
 export const generateMutationKey = (jobId: number, kind: GeneratedKind) =>
   ["generate", jobId, kind] as const;
 
@@ -287,6 +293,94 @@ export function useDeleteGeneratedDoc(jobId: number, kind: GeneratedKind) {
         queryKey: keys.generatedList(jobId, kind),
         exact: true,
       });
+    },
+  });
+}
+
+export function useInterviews(jobId: number) {
+  return useQuery({
+    queryKey: keys.interviews(jobId),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/jobs/{job_id}/interviews", { params: { path: { job_id: jobId } } }),
+        )
+      ).data,
+  });
+}
+
+export function useInterview(id: number) {
+  return useQuery({
+    queryKey: keys.interview(id),
+    queryFn: async () =>
+      (
+        await call(() =>
+          api.GET("/interviews/{session_id}", { params: { path: { session_id: id } } }),
+        )
+      ).data,
+    enabled: Number.isInteger(id) && id > 0,
+  });
+}
+
+export function useStartInterview(jobId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: startInterviewMutationKey(jobId),
+    mutationFn: async (questionCount: number) =>
+      (
+        await call(() =>
+          api.POST("/jobs/{job_id}/interviews", {
+            params: { path: { job_id: jobId } },
+            body: { question_count: questionCount },
+          }),
+        )
+      ).data,
+    // In the hook (not mutate()'s options) so the result is cached even if the user left.
+    onSuccess: (interview) => {
+      queryClient.setQueryData(keys.interview(interview.id), interview);
+      return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
+    },
+  });
+}
+
+export function useAnswerTurn(interviewId: number, jobId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ turnId, answer }: { turnId: number; answer: string }) =>
+      (
+        await call(() =>
+          api.PATCH("/interviews/{session_id}/turns/{turn_id}", {
+            params: { path: { session_id: interviewId, turn_id: turnId } },
+            body: { answer },
+          }),
+        )
+      ).data,
+    onSuccess: (turn) => {
+      queryClient.setQueryData<Interview>(keys.interview(interviewId), (interview) => {
+        if (!interview) return interview;
+        const turns = interview.turns.map((t) => (t.id === turn.id ? turn : t));
+        return {
+          ...interview,
+          turns,
+          answered_count: turns.filter((t) => t.answer !== null).length,
+        };
+      });
+      // The job page lists each session's progress.
+      return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
+    },
+  });
+}
+
+export function useDeleteInterview(jobId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      call(() =>
+        api.DELETE("/interviews/{session_id}", { params: { path: { session_id: id } } }),
+      ),
+    onSuccess: (_, id) => {
+      queryClient.removeQueries({ queryKey: keys.interview(id) });
+      return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
     },
   });
 }

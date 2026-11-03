@@ -1,0 +1,621 @@
+{
+  "eval": "interview_questions",
+  "version": "v3",
+  "created_at": "2026-11-03T14:05:05+00:00",
+  "git_sha": "bb5291c",
+  "data_hash": "428efad4673d8281",
+  "prompt_version": "generate_interview_questions.v3",
+  "config": {
+    "models": [
+      "moonshot.kimi-k2-thinking",
+      "moonshotai.kimi-k2.5"
+    ],
+    "cases": [
+      "persona_sam/jd01",
+      "persona_sam/jd02",
+      "persona_sam/jd03",
+      "persona_sam/jd04",
+      "persona_sam/jd05"
+    ],
+    "questions": 5,
+    "runs": 1,
+    "requirements": "gold",
+    "fit_analysis": "gold levels (gaps first, `none` marked [gap])",
+    "embedding_model": "voyage-3.5",
+    "fake_llm": false
+  },
+  "results": {
+    "moonshot.kimi-k2-thinking": {
+      "n_calls": 5,
+      "ok_rate": 0.0,
+      "errors": {
+        "truncated": 5
+      },
+      "schema_valid_rate": 0.0,
+      "n_degraded": 0,
+      "n_questions": 0,
+      "coverage": null,
+      "kinds": {},
+      "grounded_rate": null,
+      "mean_hints": null,
+      "multi_question_rate": null,
+      "generic_opener_rate": null,
+      "n_gap_questions": 0,
+      "gap_presupposes_rate": null,
+      "raw_citation_validity": null,
+      "flags": {},
+      "latency_ms_p50": 25607,
+      "latency_ms_p95": 52745,
+      "mean_cost_usd": 0.00774,
+      "total_cost_usd": 0.038701
+    },
+    "moonshotai.kimi-k2.5": {
+      "n_calls": 5,
+      "ok_rate": 1.0,
+      "errors": {},
+      "schema_valid_rate": 1.0,
+      "n_degraded": 0,
+      "n_questions": 25,
+      "coverage": 1.0,
+      "kinds": {
+        "technical": 21,
+        "behavioral": 4
+      },
+      "grounded_rate": 1.0,
+      "mean_hints": 3.4,
+      "multi_question_rate": 0.0,
+      "generic_opener_rate": 0.0,
+      "n_gap_questions": 9,
+      "gap_presupposes_rate": 0.1111,
+      "raw_citation_validity": 1.0,
+      "flags": {},
+      "latency_ms_p50": 7041,
+      "latency_ms_p95": 7289,
+      "mean_cost_usd": 0.003161,
+      "total_cost_usd": 0.015804
+    }
+  },
+  "per_call": [
+    {
+      "model": "moonshot.kimi-k2-thinking",
+      "status": "truncated",
+      "error": "generate_interview_questions: output hit the 2048-token limit",
+      "questions": [],
+      "attempt_statuses": [
+        "schema_error",
+        "truncated"
+      ],
+      "latency_ms": 52745,
+      "cost_usd": 0.01308,
+      "input_tokens": 4734,
+      "output_tokens": 4096,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "moonshot.kimi-k2-thinking",
+      "status": "truncated",
+      "error": "generate_interview_questions: output hit the 2048-token limit",
+      "questions": [],
+      "attempt_statuses": [
+        "truncated"
+      ],
+      "latency_ms": 19706,
+      "cost_usd": 0.006566,
+      "input_tokens": 2410,
+      "output_tokens": 2048,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "moonshot.kimi-k2-thinking",
+      "status": "truncated",
+      "error": "generate_interview_questions: output hit the 2048-token limit",
+      "questions": [],
+      "attempt_statuses": [
+        "truncated"
+      ],
+      "latency_ms": 25571,
+      "cost_usd": 0.006491,
+      "input_tokens": 2285,
+      "output_tokens": 2048,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "moonshot.kimi-k2-thinking",
+      "status": "truncated",
+      "error": "generate_interview_questions: output hit the 2048-token limit",
+      "questions": [],
+      "attempt_statuses": [
+        "truncated"
+      ],
+      "latency_ms": 25607,
+      "cost_usd": 0.006383,
+      "input_tokens": 2105,
+      "output_tokens": 2048,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "moonshot.kimi-k2-thinking",
+      "status": "truncated",
+      "error": "generate_interview_questions: output hit the 2048-token limit",
+      "questions": [],
+      "attempt_statuses": [
+        "truncated"
+      ],
+      "latency_ms": 25731,
+      "cost_usd": 0.006181,
+      "input_tokens": 1769,
+      "output_tokens": 2048,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 9,
+      "questions": [
+        {
+          "requirement": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "In your churn prediction model at Brightbasket, you moved 40 recurring reports from spreadsheets to dbt models on BigQuery. Walk me through how you decided when to use SQL transformations in dbt versus Python in pandas or scikit-learn for data preparation.",
+          "rubric_hints": [
+            "names a specific report that stayed in SQL versus one that needed Python",
+            "mentions performance or complexity trade-offs between BigQuery and local processing",
+            "explains how they kept the dbt models testable and documented"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "For the Brightbasket churn model, you compared logistic regression against gradient boosting and chose the latter based on ROC AUC. What made you decide that calibration mattered enough to apply isotonic calibration, and how did you verify the predicted probabilities were reliable for the retention team's risk bands?",
+          "rubric_hints": [
+            "explains why probability accuracy matters for business decisions beyond ranking",
+            "describes the calibration check or plot they used",
+            "connects calibration quality to the 45% reduction in discounts sent"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "In your experimentation practice at Brightbasket, you added a sample ratio mismatch check that caught a broken assignment on the mobile app twice. How does that check work, and why did you prioritize adding it before other statistical improvements?",
+          "rubric_hints": [
+            "describes the statistical test used for sample ratio mismatch (e.g., chi-squared)",
+            "explains the consequence of imbalanced assignment on experiment validity",
+            "gives a concrete example of what caused the mobile app breakage"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "Your churn model at Brightbasket runs on an Airflow DAG that refreshes dbt feature models and scores weekly. If the dbt models finished but the scoring step failed, how would the DAG handle that failure, and what would you check first when paged?",
+          "rubric_hints": [
+            "mentions Airflow mechanisms like retries, sensors, or SLAs",
+            "names the specific data quality check or drift report they added",
+            "describes how the CRM tool would be affected by missing scores"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "level": "strong",
+          "kind": "behavioral",
+          "question": "Tell me about a time you presented monthly retention insights to the Brightbasket leadership team and turned them into two roadmap items. How did you structure the presentation to get buy-in, and what did you do when priorities shifted?",
+          "rubric_hints": [
+            "names the two roadmap items and why leadership cared about them",
+            "describes a specific visualization or framing that resonated with non-technical stakeholders",
+            "explains how they handled pushback or deprioritization of one item"
+          ],
+          "n_cited": 1,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 7061,
+      "cost_usd": 0.003224,
+      "input_tokens": 2308,
+      "output_tokens": 613,
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 9,
+      "questions": [
+        {
+          "requirement": "Strong SQL and Python (pandas) for analysis",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "In your churn prediction model at Brightbasket, you wrote feature queries as dbt models to ensure the same logic fed both training and production. Walk me through a specific data quality issue you caught when reconciling your SQL feature logic between environments, and how you fixed it.",
+          "rubric_hints": [
+            "names the specific leakage issue with support contacts in the snapshot week",
+            "explains how they enforced the timestamp cutoff in dbt",
+            "describes the test added to prevent future leakage",
+            "mentions the mismatch between notebook and production features they were avoiding"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "At Brightbasket you introduced CUPED to reduce variance in A/B tests. Why did you choose CUPED over other variance reduction techniques, and how did you validate that it was actually shortening your experiment duration?",
+          "rubric_hints": [
+            "states CUPED was chosen based on pre-period spend data availability",
+            "compares the typical test duration before and after (four weeks to under three)",
+            "explains the trade-off of adding complexity versus faster decisions",
+            "mentions the guardrail metrics checked to ensure CUPED didn't introduce bias"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "level": "strong",
+          "kind": "behavioral",
+          "question": "Tell me about a time when you built a dashboard at Fernway that product or finance teams used heavily. How did you decide what to include versus leave out, and what feedback did you incorporate after launch?",
+          "rubric_hints": [
+            "names the specific dashboards (revenue, cohort retention, refunds)",
+            "states the 60-person user base across finance and support",
+            "describes the prioritization framework for metrics (e.g., actionability, frequency of use)",
+            "mentions specific feedback received and changes made post-launch"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "level": "strong",
+          "kind": "behavioral",
+          "question": "Walk me through how you turned your monthly retention insights presentation to the Brightbasket leadership team into two actual roadmap items. What made one insight land while others didn't?",
+          "rubric_hints": [
+            "describes the specific retention insights presented",
+            "names the two roadmap items that resulted",
+            "explains the framing or evidence that convinced leadership",
+            "reflects on why other insights didn't get prioritized"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "Your Economics degree and machine learning coursework gave you a foundation in statistics. In your experimentation practice at Brightbasket, describe a situation where your statistical training helped you push back on a product decision or experiment interpretation.",
+          "rubric_hints": [
+            "references the pre-existing practice of stopping tests when results looked good",
+            "explains the statistical flaw (peeking, optional stopping)",
+            "describes how they wrote the guide/calculator to change the behavior",
+            "connects this to coursework in statistics or ML specialization"
+          ],
+          "n_cited": 3,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 7030,
+      "cost_usd": 0.003281,
+      "input_tokens": 2368,
+      "output_tokens": 620,
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 9,
+      "questions": [
+        {
+          "requirement": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "level": "partial",
+          "kind": "technical",
+          "question": "In your Product Review Classifier project, you served the model behind a FastAPI endpoint in Docker. Walk me through how you structured the Python code to handle model loading, request validation, and logging, and what you would change if you needed to support 1000 requests per second.",
+          "rubric_hints": [
+            "describes how FastAPI handled request validation and async handling",
+            "explains the model loading pattern (load at startup vs per-request)",
+            "mentions logging predictions to SQLite for review",
+            "discusses bottlenecks like CPU inference speed and single-container limits"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "level": "partial",
+          "kind": "technical",
+          "question": "You packaged your review classifier in Docker and ran it on a cloud VM. How did you handle container configuration, and what would you need to add or change to deploy it on a Kubernetes cluster with rolling updates and health checks?",
+          "rubric_hints": [
+            "mentions Dockerfile structure and base image choice",
+            "describes what Kubernetes resources would be needed (Deployment, Service, probes)",
+            "explains rolling update strategy for zero-downtime deployment",
+            "discusses resource limits and CPU inference constraints"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "You mentioned wanting to move your churn model out of a pickle file into a proper model registry. If you were to set up MLflow or a similar registry using Terraform for infrastructure as code, how would you structure the resources and what state management considerations would you have?",
+          "rubric_hints": [
+            "describes Terraform resources needed for MLflow (storage, database, networking)",
+            "mentions state backend configuration for team collaboration",
+            "discusses secrets management for model registry credentials",
+            "explains how infrastructure would integrate with existing Airflow and BigQuery setup"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "Your churn model at Brightbasket is retrained manually every quarter and stored as a pickle file. If you were designing a model registry and experiment tracking system to replace this, how would you structure experiment logging, model versioning, and the promotion path from staging to production?",
+          "rubric_hints": [
+            "describes experiment tracking for model comparison (gradient boosting vs logistic regression)",
+            "explains model versioning strategy and artifact storage",
+            "discusses staging vs production promotion criteria",
+            "mentions integration with Airflow for automated retraining triggers"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "level": "partial",
+          "kind": "technical",
+          "question": "For your churn model at Brightbasket, you added a simple drift report comparing feature distributions to the training period. How did you implement this check, what thresholds triggered alerts, and what would you add for a production monitoring system with automated retraining triggers?",
+          "rubric_hints": [
+            "describes the drift detection methodology (statistical test or distance metric used)",
+            "explains threshold setting and alert routing",
+            "discusses automated retraining trigger conditions",
+            "mentions monitoring prediction quality metrics beyond feature drift"
+          ],
+          "n_cited": 2,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 7289,
+      "cost_usd": 0.003275,
+      "input_tokens": 2243,
+      "output_tokens": 643,
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 10,
+      "questions": [
+        {
+          "requirement": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "How would you design a retrieval-augmented generation feature to help a support team answer questions about product complaints, given that you have a collection of past support tickets and product reviews available?",
+          "rubric_hints": [
+            "describes how to chunk and embed the ticket/review corpus for retrieval",
+            "explains how to structure the prompt to ground the LLM answer in retrieved context",
+            "mentions a metric to evaluate retrieval quality or answer faithfulness"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Solid Python engineering and experience building APIs",
+          "priority": "must",
+          "level": "partial",
+          "kind": "technical",
+          "question": "In your churn prediction pipeline at Brightbasket, you used an Airflow DAG to refresh features and produce scores. Walk me through how the Python scoring step loads the model and writes results back to BigQuery, and how you would turn that into a REST API endpoint that the CRM tool could call instead.",
+          "rubric_hints": [
+            "describes how the pickled model is loaded and used for inference",
+            "explains how the output is written to BigQuery",
+            "mentions API framework choice and how to handle concurrent requests or model loading"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "In your product review classifier project, you fine-tuned DistilBERT with Hugging Face Transformers. Why did you choose DistilBERT over the full BERT or another architecture, and how did you decide on three epochs and class weights for the rare classes?",
+          "rubric_hints": [
+            "states the trade-off between model size, training cost, and performance",
+            "explains how class imbalance in the six complaint types motivated class weights",
+            "mentions any hyperparameter search or validation strategy used"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "priority": "must",
+          "level": "strong",
+          "kind": "technical",
+          "question": "For your product review classifier, you reported 0.87 macro-F1 on a hand-labeled test set. How did you ensure the quality of those 3,000 hand-labeled reviews, and why did you choose macro-F1 over accuracy or weighted F1 for a dataset with six complaint types plus an \"other\" class?",
+          "rubric_hints": [
+            "describes the labeling process or consistency checks for the 3,000 reviews",
+            "explains why macro-F1 treats rare classes equally and matters for complaint detection",
+            "mentions the separate 600-review test set and how it was protected from tuning"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with multi-label classification",
+          "priority": "nice",
+          "level": "none",
+          "kind": "technical",
+          "question": "You noted that most remaining errors in your review classifier were reviews mentioning two problems at once, suggesting the task should be multi-label. How would you adapt your DistilBERT setup to handle multi-label classification, and what evaluation metric would you use instead of macro-F1?",
+          "rubric_hints": [
+            "describes changing the output layer and loss function for multi-label",
+            "mentions threshold tuning for converting probabilities to label sets",
+            "proposes a metric like micro-F1 or label-wise F1 that handles multi-label evaluation"
+          ],
+          "n_cited": 2,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 7041,
+      "cost_usd": 0.003167,
+      "input_tokens": 2063,
+      "output_tokens": 643,
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "degraded": false,
+      "n_picked": 5,
+      "n_raw_questions": 5,
+      "n_raw_citations": 7,
+      "questions": [
+        {
+          "requirement": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "You have four years of data analysis experience and are moving into machine learning. If you were to start building iOS apps in Swift today, how would you structure your learning to reach senior-level proficiency while leveraging your existing Python and SQL background?",
+          "rubric_hints": [
+            "identifies transferable skills from Python/SQL to Swift development",
+            "describes a concrete learning plan with milestones or projects",
+            "mentions specific Swift concepts that differ from Python (type safety, memory management, etc.)"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "Your background is in data analysis and Python. If you needed to build a mobile dashboard in SwiftUI that displays real-time experiment results similar to your A/B tests at Brightbasket, how would you approach handling state management and UI updates when the underlying data changes?",
+          "rubric_hints": [
+            "mentions SwiftUI state management concepts (State, ObservableObject, @Published, etc.)",
+            "describes how to handle data binding between model and view",
+            "compares the reactive approach to how they handled data updates in Python dashboards"
+          ],
+          "n_cited": 2,
+          "flags": []
+        },
+        {
+          "requirement": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "You built a churn prediction model at Brightbasket that the retention team uses weekly. If you wanted to port a simplified version of this model to run on-device using Apple's Core ML, what steps would you take to convert and optimize the scikit-learn gradient boosting model for mobile inference?",
+          "rubric_hints": [
+            "mentions converting scikit-learn to Core ML format (coremltools or similar)",
+            "discusses model size optimization techniques (quantization, pruning)",
+            "considers prediction latency and battery impact on mobile devices"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "level": "none",
+          "kind": "technical",
+          "question": "You have experience scheduling Airflow DAGs with alerting for your churn model's daily feature refresh. If you were responsible for shipping an iOS app update to the App Store, how would you set up your CI/CD pipeline and release process to ensure reliable deployments with rollback capability?",
+          "rubric_hints": [
+            "describes CI/CD tools suitable for iOS (Xcode Cloud, Fastlane, GitHub Actions)",
+            "mentions App Store Connect automation and TestFlight distribution",
+            "includes a rollback or phased rollout strategy"
+          ],
+          "n_cited": 1,
+          "flags": []
+        },
+        {
+          "requirement": "Experience mentoring engineers",
+          "priority": "must",
+          "level": "none",
+          "kind": "behavioral",
+          "question": "Tell me about a time when you helped someone on your team improve their skills or approach to a problem, similar to how you became the go-to person for experiments at Brightbasket.",
+          "rubric_hints": [
+            "describes a specific person they mentored and their starting skill level",
+            "explains the concrete actions they took to help them improve",
+            "shares the outcome and how they measured the mentee's growth"
+          ],
+          "n_cited": 2,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 6358,
+      "cost_usd": 0.002857,
+      "input_tokens": 1727,
+      "output_tokens": 607,
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    }
+  ]
+}

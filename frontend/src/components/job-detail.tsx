@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { ApplicationSection } from "@/components/application/application-section";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { FitAnalysisSection } from "@/components/fit/fit-analysis";
+import { InterviewSection } from "@/components/interview/interview-section";
 import { StatusSelect } from "@/components/jobs/status-select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -79,6 +80,8 @@ export function JobDetail() {
       <FitAnalysisSection key={job.id} job={job} />
 
       <ApplicationSection key={`application-${job.id}`} job={job} />
+
+      <InterviewSection key={`interview-${job.id}`} job={job} />
 
       <details className="rounded-lg border p-4">
         <summary className="cursor-pointer text-sm font-medium">Job description</summary>

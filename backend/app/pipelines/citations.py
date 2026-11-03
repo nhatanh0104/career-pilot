@@ -1,9 +1,12 @@
-"""Citation checks shared by every pipeline whose LLM output cites `[C<id>]` chunk labels."""
+"""Evidence and citation helpers shared by every pipeline whose LLM output cites `[C<id>]`
+chunk labels."""
 
 import re
 from collections.abc import Iterable, Set
 
+from app.llm.prompts.common import Evidence
 from app.schemas.fit import MAX_CITATIONS
+from app.schemas.search import SearchHit
 
 # "C12"; surrounding brackets are tolerated because prompts show labels as "[C12]".
 _CHUNK_LABEL = re.compile(r"^\[?C(\d+)\]?$")
@@ -32,3 +35,15 @@ def validate_citations(
         cited = cited[:max_citations]
         flags.append("too_many_citations")
     return cited, flags
+
+
+def collect_evidence(hits_per_query: Iterable[Iterable[SearchHit]]) -> dict[int, Evidence]:
+    """Every retrieved chunk once, keyed by id, in first-seen order: the excerpts the prompt
+    shows (and so the only chunks a citation may name)."""
+    evidence: dict[int, Evidence] = {}
+    for hits in hits_per_query:
+        for hit in hits:
+            evidence.setdefault(
+                hit.chunk_id, Evidence(hit.chunk_id, hit.filename, hit.section, hit.text)
+            )
+    return evidence

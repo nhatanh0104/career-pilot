@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed seed-demo smoke eval-chunks eval-retrieval eval-extraction eval-fit eval-generation eval dev web api-types web-check lint format test check
+.PHONY: install db db-down migrate revision embed seed-demo smoke eval-chunks eval-retrieval eval-extraction eval-fit eval-generation eval-interview eval dev web api-types web-check lint format test check
 
 install:
 	cd backend && uv sync
@@ -56,7 +56,12 @@ eval-fit:
 eval-generation:
 	cd backend && PYTHONPATH=.. uv run python -m evals.generation $(if $(m),--models $(m)) $(a)
 
-eval: eval-retrieval eval-extraction eval-fit eval-generation
+# Needs AWS credentials (Bedrock) + VOYAGE_API_KEY; writes evals/results/interview_questions_v1.json.
+# Usage: make eval-interview m="us.amazon.nova-lite-v1:0" a="--jds jd01 --questions 6"
+eval-interview:
+	cd backend && PYTHONPATH=.. uv run python -m evals.interview $(if $(m),--models $(m)) $(a)
+
+eval: eval-retrieval eval-extraction eval-fit eval-generation eval-interview
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000

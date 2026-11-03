@@ -1,3 +1,4 @@
+import dataclasses
 from typing import Any
 
 import pytest
@@ -280,3 +281,8 @@ def test_cache_point_only_with_a_cacheable_prefix() -> None:
         {"cachePoint": {"type": "default"}},
         {"text": "sys"},
     ]
+
+
+def test_no_cache_point_for_a_model_without_prompt_caching() -> None:
+    request = dataclasses.replace(_request("PROFILE"), model="moonshotai.kimi-k2.5")
+    assert build_converse_request(request)["system"] == [{"text": "PROFILE"}, {"text": "sys"}]

@@ -24,7 +24,7 @@ from botocore.exceptions import ConnectionError as BotoConnectionError
 
 from app.llm.backend import RawResult, StopReason, StructuredRequest
 from app.llm.errors import LLMAccessError, LLMRequestError, LLMUnavailable
-from app.llm.pricing import Usage
+from app.llm.pricing import Usage, supports_caching
 
 logger = logging.getLogger(__name__)
 
@@ -103,7 +103,9 @@ class ConverseBackend:
 def build_converse_request(request: StructuredRequest) -> dict[str, Any]:
     system: list[dict[str, Any]] = []
     if request.cacheable_prefix:
-        system += [{"text": request.cacheable_prefix}, {"cachePoint": {"type": "default"}}]
+        system.append({"text": request.cacheable_prefix})
+        if supports_caching(request.model):
+            system.append({"cachePoint": {"type": "default"}})
     system.append({"text": request.system})
     return {
         "modelId": request.model,

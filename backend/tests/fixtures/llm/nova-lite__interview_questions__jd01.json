@@ -1,0 +1,93 @@
+{
+  "output": {
+    "message": {
+      "role": "assistant",
+      "content": [
+        {
+          "toolUse": {
+            "toolUseId": "tooluse_JrXdQYhVmiCXRLFoAw2KgE",
+            "name": "submit_result",
+            "input": {
+              "questions": [
+                {
+                  "requirement": "R1",
+                  "kind": "behavioral",
+                  "question": "Can you describe a project where you used Python and SQL together?",
+                  "rubric_hints": [
+                    "mentions a specific project",
+                    "explains the role of Python and SQL",
+                    "describes the outcome or impact"
+                  ],
+                  "evidence_chunk_ids": [
+                    "[C9]"
+                  ]
+                },
+                {
+                  "requirement": "R2",
+                  "kind": "behavioral",
+                  "question": "Tell me about a time you trained a supervised model using scikit-learn.",
+                  "rubric_hints": [
+                    "identifies the model used",
+                    "explains the training process",
+                    "discusses the model's performance"
+                  ],
+                  "evidence_chunk_ids": [
+                    "[C3]"
+                  ]
+                },
+                {
+                  "requirement": "R3",
+                  "kind": "behavioral",
+                  "question": "How have you designed or analyzed A/B tests in your previous roles?",
+                  "rubric_hints": [
+                    "describes the process of designing or analyzing A/B tests",
+                    "mentions specific tests or outcomes",
+                    "explains the impact on decision-making"
+                  ],
+                  "evidence_chunk_ids": [
+                    "[C19]"
+                  ]
+                },
+                {
+                  "requirement": "R4",
+                  "kind": "behavioral",
+                  "question": "What experience do you have with workflow orchestrators like Airflow?",
+                  "rubric_hints": [
+                    "identifies the orchestrator used",
+                    "explains its role in a project",
+                    "describes the benefits or challenges"
+                  ],
+                  "evidence_chunk_ids": [
+                    "[C6]"
+                  ]
+                },
+                {
+                  "requirement": "R5",
+                  "kind": "behavioral",
+                  "question": "Can you give an example of how you've communicated complex technical information to non-technical stakeholders?",
+                  "rubric_hints": [
+                    "identifies the stakeholders",
+                    "explains the technical information",
+                    "describes the communication method and outcome"
+                  ],
+                  "evidence_chunk_ids": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stopReason": "tool_use",
+  "usage": {
+    "inputTokens": 1020,
+    "outputTokens": 408,
+    "totalTokens": 3035,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 1607
+  },
+  "metrics": {
+    "latencyMs": 2917
+  }
+}
