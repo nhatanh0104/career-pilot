@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     # Interview questions (empty → MODEL_MAIN). Chosen from evals/interview.py: Nova Lite
     # wrote generic questions and asked about gaps as if they were experience.
     model_interview: str = ""
+    # Answer evaluation (the coach's tool loop; empty → MODEL_INTERVIEW → MODEL_MAIN).
+    model_coach: str = ""
     daily_cost_cap_usd: float = Field(default=5.0, ge=0)
     llm_timeout_s: float = Field(default=60.0, gt=0)
     llm_max_retries: int = Field(default=3, ge=0)

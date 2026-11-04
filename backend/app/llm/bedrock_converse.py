@@ -3,6 +3,13 @@
 Structured output is one forced tool call: the tool's input schema is the output schema, and
 `toolChoice` names that tool. All shortlisted models (Nova 1/2, Claude Haiku 4.5) accept a
 named `toolChoice` (checked 2026-10-27).
+
+Tool conversations (`complete_turn`) send the transcript as Converse messages. A forced turn
+lists only the forced tool: mid-conversation, Kimi K2.5 ignored a forced `toolChoice` while
+other tools were still listed (3/3 in the 2026-11-04 probe), and complied when the forced tool
+was the only one. Bedrock accepts earlier `toolUse` blocks for tools no longer listed. No
+`strict` on tool specs: the Nova models reject the field (only Kimi accepts it), so tool
+inputs are validated in code instead.
 """
 
 import logging
@@ -22,7 +29,18 @@ from botocore.exceptions import (
 )
 from botocore.exceptions import ConnectionError as BotoConnectionError
 
-from app.llm.backend import RawResult, StopReason, StructuredRequest
+from app.llm.backend import (
+    AssistantTurn,
+    ConversationRequest,
+    Message,
+    RawResult,
+    StopReason,
+    StructuredRequest,
+    ToolResults,
+    ToolUse,
+    TurnResult,
+    UserText,
+)
 from app.llm.errors import LLMAccessError, LLMRequestError, LLMUnavailable
 from app.llm.pricing import Usage, supports_caching
 
@@ -78,8 +96,17 @@ class ConverseBackend:
         self._client = client
 
     def complete_structured(self, request: StructuredRequest) -> RawResult:
+        return parse_converse_response(
+            self._converse(build_converse_request(request)), request.tool_name
+        )
+
+    def complete_turn(self, request: ConversationRequest) -> TurnResult:
+        return parse_turn_response(self._converse(build_conversation_request(request)))
+
+    def _converse(self, kwargs: dict[str, Any]) -> dict[str, Any]:
+        """One Converse call, its failures mapped onto the typed LLM errors."""
         try:
-            response = self._client.converse(**build_converse_request(request))
+            return self._client.converse(**kwargs)
         except ClientError as exc:
             code = exc.response.get("Error", {}).get("Code", "ClientError")
             status = exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
@@ -97,19 +124,22 @@ class ConverseBackend:
             raise LLMAccessError(type(exc).__name__) from exc
         except BotoCoreError as exc:
             raise LLMRequestError(type(exc).__name__) from exc
-        return parse_converse_response(response, request.tool_name)
+
+
+def _system_blocks(model: str, system: str, cacheable_prefix: str | None) -> list[dict[str, Any]]:
+    blocks: list[dict[str, Any]] = []
+    if cacheable_prefix:
+        blocks.append({"text": cacheable_prefix})
+        if supports_caching(model):
+            blocks.append({"cachePoint": {"type": "default"}})
+    blocks.append({"text": system})
+    return blocks
 
 
 def build_converse_request(request: StructuredRequest) -> dict[str, Any]:
-    system: list[dict[str, Any]] = []
-    if request.cacheable_prefix:
-        system.append({"text": request.cacheable_prefix})
-        if supports_caching(request.model):
-            system.append({"cachePoint": {"type": "default"}})
-    system.append({"text": request.system})
     return {
         "modelId": request.model,
-        "system": system,
+        "system": _system_blocks(request.model, request.system, request.cacheable_prefix),
         "messages": [{"role": "user", "content": [{"text": request.user}]}],
         "toolConfig": {
             "tools": [
@@ -168,17 +198,95 @@ def parse_converse_response(response: dict[str, Any], tool_name: str) -> RawResu
             if "toolUse" in block and block["toolUse"].get("name") == tool_name
         ]
     )
-    usage = response.get("usage", {})
     return RawResult(
         tool_input=tool_input if isinstance(tool_input, dict) else None,
         stop_reason=STOP_REASONS.get(raw_stop, "other"),
         raw_stop_reason=raw_stop,
-        usage=Usage(
-            input_tokens=usage.get("inputTokens", 0),
-            output_tokens=usage.get("outputTokens", 0),
-            cache_read_tokens=usage.get("cacheReadInputTokens", 0),
-            cache_write_tokens=usage.get("cacheWriteInputTokens", 0),
-        ),
+        usage=_usage(response),
+    )
+
+
+def _converse_message(message: Message) -> dict[str, Any]:
+    match message:
+        case UserText(text):
+            return {"role": "user", "content": [{"text": text}]}
+        case AssistantTurn(raw):
+            return raw
+        case ToolResults(results):
+            return {
+                "role": "user",
+                "content": [
+                    {
+                        "toolResult": {
+                            "toolUseId": r.tool_use_id,
+                            "content": [{"text": r.text}],
+                            "status": "error" if r.is_error else "success",
+                        }
+                    }
+                    for r in results
+                ],
+            }
+    raise TypeError(f"unknown message {message!r}")
+
+
+def build_conversation_request(request: ConversationRequest) -> dict[str, Any]:
+    forced = request.tool_choice
+    # A forced turn lists only the forced tool (see the module docstring).
+    tools = [t for t in request.tools if forced is None or t.name == forced]
+    if forced is not None and not tools:
+        raise ValueError(f"forced tool {forced!r} is not among the request's tools")
+    return {
+        "modelId": request.model,
+        "system": _system_blocks(request.model, request.system, request.cacheable_prefix),
+        "messages": [_converse_message(m) for m in request.messages],
+        "toolConfig": {
+            "tools": [
+                {
+                    "toolSpec": {
+                        "name": t.name,
+                        "description": t.description,
+                        "inputSchema": {"json": t.json_schema},
+                    }
+                }
+                for t in tools
+            ],
+            "toolChoice": {"auto": {}} if forced is None else {"tool": {"name": forced}},
+        },
+        "inferenceConfig": {
+            "maxTokens": request.max_tokens,
+            "temperature": request.temperature,
+        },
+    }
+
+
+def parse_turn_response(response: dict[str, Any]) -> TurnResult:
+    raw_stop = response.get("stopReason", "")
+    message = response.get("output", {}).get("message") or {"role": "assistant", "content": []}
+    tool_uses = tuple(
+        ToolUse(
+            id=block["toolUse"].get("toolUseId", ""),
+            name=block["toolUse"].get("name", ""),
+            input=block["toolUse"].get("input"),
+        )
+        for block in message.get("content", [])
+        if "toolUse" in block
+    )
+    return TurnResult(
+        message=AssistantTurn(message),
+        tool_uses=tool_uses,
+        stop_reason=STOP_REASONS.get(raw_stop, "other"),
+        raw_stop_reason=raw_stop,
+        usage=_usage(response),
+    )
+
+
+def _usage(response: dict[str, Any]) -> Usage:
+    usage = response.get("usage", {})
+    return Usage(
+        input_tokens=usage.get("inputTokens", 0),
+        output_tokens=usage.get("outputTokens", 0),
+        cache_read_tokens=usage.get("cacheReadInputTokens", 0),
+        cache_write_tokens=usage.get("cacheWriteInputTokens", 0),
     )
 
 

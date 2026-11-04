@@ -139,6 +139,11 @@ function SessionRow({ session, jobId }: { session: InterviewSummary; jobId: numb
       <Badge variant={done ? "secondary" : "outline"}>
         {session.answered_count}/{session.question_count} answered
       </Badge>
+      {session.average_score !== null && (
+        <span className="text-muted-foreground">
+          avg {session.average_score.toFixed(1)}/5 ({session.evaluated_count} scored)
+        </span>
+      )}
       <div className="ml-auto flex items-center gap-1">
         <Link
           href={`/interviews/${session.id}`}

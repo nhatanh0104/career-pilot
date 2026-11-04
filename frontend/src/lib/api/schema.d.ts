@@ -320,9 +320,35 @@ export interface paths {
         head?: never;
         /**
          * Answer Turn
-         * @description Save (or replace) the answer to one question.
+         * @description Save (or replace) the answer to one question. A changed answer loses its
+         *     evaluation: a score never sits next to an answer it didn't grade.
          */
         patch: operations["answer_turn_interviews__session_id__turns__turn_id__patch"];
+        trace?: never;
+    };
+    "/interviews/{session_id}/turns/{turn_id}/evaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Evaluate Answer
+         * @description Score the saved answer (1-5 on structure, relevance, specificity and evidence), tag
+         *     its weaknesses from the fixed taxonomy and suggest a better outline. The coach checks the
+         *     answer against the user's documents with read-only tools, in at most 6 model turns.
+         *
+         *     Synchronous; the turn is updated only when the evaluation succeeds. Evaluating again
+         *     replaces the previous evaluation.
+         */
+        post: operations["evaluate_answer_interviews__session_id__turns__turn_id__evaluate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
 }
@@ -333,6 +359,20 @@ export interface components {
         AnswerRequest: {
             /** Answer */
             answer: string;
+        };
+        /**
+         * AnswerScores
+         * @description 1-5 per dimension; the overall score is their mean, computed in code.
+         */
+        AnswerScores: {
+            /** Structure */
+            structure: number;
+            /** Relevance */
+            relevance: number;
+            /** Specificity */
+            specificity: number;
+            /** Evidence */
+            evidence: number;
         };
         /** Body_upload_document_documents_post */
         Body_upload_document_documents_post: {
@@ -365,6 +405,18 @@ export interface components {
             evidence: components["schemas"]["EvidenceOut"][];
             /** Flags */
             flags: string[];
+        };
+        /**
+         * CoachStepOut
+         * @description One tool call the coach made, for the "how the coach checked" view.
+         */
+        CoachStepOut: {
+            /** Tool */
+            tool: string;
+            /** Detail */
+            detail: string;
+            /** Ok */
+            ok: boolean;
         };
         /** DocumentOut */
         DocumentOut: {
@@ -545,6 +597,10 @@ export interface components {
             question_count: number;
             /** Answered Count */
             answered_count: number;
+            /** Evaluated Count */
+            evaluated_count: number;
+            /** Average Score */
+            average_score: number | null;
             /**
              * Created At
              * Format: date-time
@@ -573,6 +629,10 @@ export interface components {
             question_count: number;
             /** Answered Count */
             answered_count: number;
+            /** Evaluated Count */
+            evaluated_count: number;
+            /** Average Score */
+            average_score: number | null;
             /**
              * Created At
              * Format: date-time
@@ -772,6 +832,33 @@ export interface components {
              */
             question_count: number;
         };
+        /** TurnEvaluationOut */
+        TurnEvaluationOut: {
+            scores: components["schemas"]["AnswerScores"];
+            /** Overall */
+            overall: number;
+            /** Weakness Tags */
+            weakness_tags: ("no_metrics" | "vague_role" | "no_star_result" | "missing_context" | "too_generic" | "off_topic" | "missing_tradeoffs" | "shallow_technical" | "unsupported_claim" | "rambling")[];
+            /** Feedback */
+            feedback: string;
+            /** Improved Answer Outline */
+            improved_answer_outline: string[];
+            /** Evidence */
+            evidence: components["schemas"]["EvidenceOut"][];
+            /** Flags */
+            flags: string[];
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /**
+             * Evaluated At
+             * Format: date-time
+             */
+            evaluated_at: string;
+            /** Steps */
+            steps: components["schemas"]["CoachStepOut"][];
+        };
         /** TurnOut */
         TurnOut: {
             /** Id */
@@ -796,14 +883,7 @@ export interface components {
             answer: string | null;
             /** Answered At */
             answered_at: string | null;
-            /** Scores */
-            scores: {
-                [key: string]: unknown;
-            } | null;
-            /** Weakness Tags */
-            weakness_tags: string[] | null;
-            /** Feedback */
-            feedback: string | null;
+            evaluation: components["schemas"]["TurnEvaluationOut"] | null;
         };
         /** TurnRequirement */
         TurnRequirement: {
@@ -1558,6 +1638,38 @@ export interface operations {
                 "application/json": components["schemas"]["AnswerRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TurnOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    evaluate_answer_interviews__session_id__turns__turn_id__evaluate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                turn_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

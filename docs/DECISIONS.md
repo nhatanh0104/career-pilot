@@ -2,6 +2,64 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-04 · Answer evaluation: a bounded tool loop, the coach on Kimi K2.5 (`MODEL_COACH`)
+
+**Decision.** `POST /interviews/{id}/turns/{turn_id}/evaluate` runs the project's only
+tool-calling component: `app.coach.evaluate.evaluate_turn` → `LLM.run_tools` (≤ 6 model
+turns, `toolChoice: auto`) with three read-only tools (`search_experience`,
+`get_requirement`, `get_weakness_history`) and a reserved `submit_result` tool whose schema
+is `AnswerEvaluation` (four 1–5 scores, 0–4 tags from a fixed 10-tag taxonomy, feedback, an
+improved-answer outline, `evidence_chunk_ids`). Code validates the result and computes the
+overall score (mean of the four, one decimal). The route model is `MODEL_COACH` (empty →
+`MODEL_INTERVIEW` → `MODEL_MAIN`), `moonshotai.kimi-k2.5` on Render.
+
+**Loop design.**
+- The generic loop lives in `app/llm` and knows nothing about the coach: tools are
+  `(name, description, Pydantic args)`, and the pipeline passes an executor. Every attempt is
+  one `llm_calls` row, and the cost cap is checked before each one.
+- Tool failures go back to the model as `toolResult` `status: "error"`: an unknown tool,
+  invalid arguments (the validation summary, never the values), a `ToolError` (e.g. "Unknown
+  requirement 'R99': this job has R1-R8.") or an internal error. They never crash the
+  request. Each tool runs in a SAVEPOINT under `SET LOCAL statement_timeout = '5s'`.
+- An invalid `submit_result` gets an error result and costs an iteration (this replaces
+  `parse`'s one schema retry). A text-only turn gets a reminder. On the **last turn only
+  `submit_result` is listed, and it is forced**: the probe showed Kimi ignores a forced tool
+  choice while other tools are still listed. No valid result after 6 turns →
+  `LLMLoopExhausted` → 502, nothing stored.
+- No toolSpec `strict`: the Nova models reject the field, and Haiku rejects it with integer
+  bounds. Arguments are `extra="forbid"` models validated in code.
+- Citations may only name chunks the coach saw: the question's own excerpts plus every tool
+  result (the shared `validate_citations`). Tags are deduplicated and kept in taxonomy order,
+  and a CHECK constraint on `interview_turns.weakness_tags` allows only the taxonomy.
+- Saving a changed answer clears the evaluation, so a stale score never sits next to a new
+  answer. Steps are stored (`coach_steps`: tool, args, ok, returned chunk ids, no excerpt
+  text) and shown as "How the coach checked".
+
+**Model choice** (`evals/README.md`, coach_v1: 10 labeled answers × 3 runs, 4 models, tools
+vs a no-tools baseline). Rule set before the run: best score direction and tag recall within
+noise → the cheapest, with p95 ≤ ~20 s.
+- Kimi K2.5 and Haiku 4.5 both rank every strong answer above every weak one. Haiku has
+  higher tag recall (0.86 vs 0.67), but both models' misses are systematic. Kimi never tags
+  `vague_role`/`rambling` on the two answers built for them. Haiku leaves the weakest answer
+  with no tags in 3/3 runs.
+- Kimi costs $0.0047 per evaluation with p95 6.7 s. Haiku costs $0.0134 with p95 15 s and was
+  throttled (22 retries in 30 evaluations).
+- Nova 2 Lite never submits on its own (29/30 forced at turn 6). Nova Lite is forced half the
+  time and tags strong answers 40% of the time.
+- → Kimi. The recall misses are a prompt problem (v2: sharper `vague_role`/`rambling`
+  definitions); Haiku is the fallback.
+
+**Baseline, reported honestly.** Kimi with no tools (fit evidence in the prompt) has the same
+score direction and recall at 40% of the cost. It also caught the made-up Kubernetes claim,
+because the question cited the Docker-only excerpts. What the tools buy is **precision on
+`unsupported_claim`**: the baseline raised it falsely 4 times (true Fernway claims it hadn't
+been shown), and the loop 0 times, because it searched. Telling a candidate they invented
+something is the costliest mistake this feature can make, so the loop stays.
+
+**Revisit if** v2 doesn't close the tag misses (→ Haiku), p95 on Render passes 20 s, or
+weakness-history use turns out to matter (the eval always starts with an empty history, so
+it's untested beyond unit tests).
+
 ## 2026-11-03 · Interview questions run on Kimi K2.5 (`MODEL_INTERVIEW`)
 
 **Decision.** The interview-question route uses its own model setting, `MODEL_INTERVIEW`

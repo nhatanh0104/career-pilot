@@ -111,7 +111,7 @@ def test_questions_are_written_validated_and_persisted(
     # Code assigns the kinds: `practice` (R3) and `soft` (R5) get the two behavioral slots.
     kinds = [t["kind"] for t in turns]
     assert kinds == ["technical", "technical", "behavioral", "technical", "behavioral"]
-    assert all(t["answer"] is None and t["scores"] is None for t in turns)
+    assert all(t["answer"] is None and t["evaluation"] is None for t in turns)
     assert turns[0]["rubric_hints"] == ["names a concrete project", "states the measured result"]
     assert len(turns[0]["evidence"]) == 1 and turns[2]["evidence"] == []
     assert all(t["flags"] == [] for t in turns)

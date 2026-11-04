@@ -6,6 +6,7 @@ from app.llm.errors import (
     CostCapExceeded,
     LLMAccessError,
     LLMError,
+    LLMLoopExhausted,
     LLMNotConfigured,
     LLMRefusal,
     LLMRequestError,
@@ -13,12 +14,14 @@ from app.llm.errors import (
     LLMTruncated,
     LLMUnavailable,
 )
+from app.llm.tools import Tool, ToolError, ToolExecutor, ToolOutput, ToolRun, ToolStep
 
 __all__ = [
     "LLM",
     "CostCapExceeded",
     "LLMAccessError",
     "LLMError",
+    "LLMLoopExhausted",
     "LLMNotConfigured",
     "LLMRefusal",
     "LLMRequestError",
@@ -27,6 +30,12 @@ __all__ = [
     "LLMUnavailable",
     "Parsed",
     "Prompt",
+    "Tool",
+    "ToolError",
+    "ToolExecutor",
+    "ToolOutput",
+    "ToolRun",
+    "ToolStep",
     "build_llm",
     "get_llm",
 ]

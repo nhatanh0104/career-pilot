@@ -2,6 +2,7 @@ import pytest
 
 from evals.metrics import (
     QueryScore,
+    TagCase,
     accuracy,
     aggregate,
     confusion,
@@ -14,7 +15,9 @@ from evals.metrics import (
     precision_recall_f1,
     recall_at_k,
     reciprocal_rank,
+    score_direction,
     score_query,
+    tag_scores,
 )
 
 
@@ -151,3 +154,30 @@ def test_confusion_counts():
     assert matrix["strong"]["partial"] == 2
     assert matrix["none"]["none"] == 1
     assert matrix["partial"] == {"strong": 0, "partial": 0, "none": 0}
+
+
+def test_score_direction_counts_pairs_and_ties():
+    d = score_direction([4.0, 3.0], [3.0, 2.0])
+    assert d.mean_gap == pytest.approx(1.0)
+    # (4>3, 4>2, 3=3 → ½, 3>2) / 4
+    assert d.pairwise_accuracy == pytest.approx(3.5 / 4)
+
+
+def test_score_direction_is_undefined_without_both_kinds():
+    assert score_direction([4.0], []) == score_direction([], [2.0])
+    assert score_direction([], [2.0]).pairwise_accuracy is None
+
+
+def test_tag_scores_allow_acceptable_tags_in_precision_only():
+    cases = [
+        TagCase(frozenset({"vague_role", "rambling"}), frozenset({"vague_role", "no_metrics"})),
+        TagCase(frozenset({"too_generic"}), frozenset(), frozenset({"too_generic"})),
+    ]
+    prf = tag_scores(cases)
+    assert prf.recall == pytest.approx(1 / 2)
+    assert prf.precision == pytest.approx(2 / 3)
+
+
+def test_tag_scores_are_undefined_without_predictions_or_gold():
+    prf = tag_scores([TagCase(frozenset(), frozenset())])
+    assert (prf.precision, prf.recall, prf.f1) == (None, None, None)

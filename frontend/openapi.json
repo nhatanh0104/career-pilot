@@ -1072,7 +1072,7 @@
           "interviews"
         ],
         "summary": "Answer Turn",
-        "description": "Save (or replace) the answer to one question.",
+        "description": "Save (or replace) the answer to one question. A changed answer loses its\nevaluation: a score never sits next to an answer it didn't grade.",
         "operationId": "answer_turn_interviews__session_id__turns__turn_id__patch",
         "security": [
           {
@@ -1132,6 +1132,63 @@
           }
         }
       }
+    },
+    "/interviews/{session_id}/turns/{turn_id}/evaluate": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Evaluate Answer",
+        "description": "Score the saved answer (1-5 on structure, relevance, specificity and evidence), tag\nits weaknesses from the fixed taxonomy and suggest a better outline. The coach checks the\nanswer against the user's documents with read-only tools, in at most 6 model turns.\n\nSynchronous; the turn is updated only when the evaluation succeeds. Evaluating again\nreplaces the previous evaluation.",
+        "operationId": "evaluate_answer_interviews__session_id__turns__turn_id__evaluate_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Turn Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TurnOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1151,6 +1208,43 @@
           "answer"
         ],
         "title": "AnswerRequest"
+      },
+      "AnswerScores": {
+        "properties": {
+          "structure": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Structure"
+          },
+          "relevance": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Relevance"
+          },
+          "specificity": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Specificity"
+          },
+          "evidence": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "structure",
+          "relevance",
+          "specificity",
+          "evidence"
+        ],
+        "title": "AnswerScores",
+        "description": "1-5 per dimension; the overall score is their mean, computed in code."
       },
       "Body_upload_document_documents_post": {
         "properties": {
@@ -1248,6 +1342,30 @@
           "flags"
         ],
         "title": "ClaimOut"
+      },
+      "CoachStepOut": {
+        "properties": {
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tool",
+          "detail",
+          "ok"
+        ],
+        "title": "CoachStepOut",
+        "description": "One tool call the coach made, for the \"how the coach checked\" view."
       },
       "DocumentOut": {
         "properties": {
@@ -1654,6 +1772,21 @@
             "type": "integer",
             "title": "Answered Count"
           },
+          "evaluated_count": {
+            "type": "integer",
+            "title": "Evaluated Count"
+          },
+          "average_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Score"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -1684,6 +1817,8 @@
           "degraded",
           "question_count",
           "answered_count",
+          "evaluated_count",
+          "average_score",
           "created_at",
           "job_title",
           "job_company",
@@ -1721,6 +1856,21 @@
             "type": "integer",
             "title": "Answered Count"
           },
+          "evaluated_count": {
+            "type": "integer",
+            "title": "Evaluated Count"
+          },
+          "average_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Score"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -1736,6 +1886,8 @@
           "degraded",
           "question_count",
           "answered_count",
+          "evaluated_count",
+          "average_score",
           "created_at"
         ],
         "title": "InterviewSummary"
@@ -2230,6 +2382,96 @@
         "type": "object",
         "title": "StartInterviewRequest"
       },
+      "TurnEvaluationOut": {
+        "properties": {
+          "scores": {
+            "$ref": "#/components/schemas/AnswerScores"
+          },
+          "overall": {
+            "type": "number",
+            "title": "Overall"
+          },
+          "weakness_tags": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_metrics",
+                "vague_role",
+                "no_star_result",
+                "missing_context",
+                "too_generic",
+                "off_topic",
+                "missing_tradeoffs",
+                "shallow_technical",
+                "unsupported_claim",
+                "rambling"
+              ]
+            },
+            "type": "array",
+            "title": "Weakness Tags"
+          },
+          "feedback": {
+            "type": "string",
+            "title": "Feedback"
+          },
+          "improved_answer_outline": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Improved Answer Outline"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceOut"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "evaluated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluated At"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/CoachStepOut"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scores",
+          "overall",
+          "weakness_tags",
+          "feedback",
+          "improved_answer_outline",
+          "evidence",
+          "flags",
+          "model",
+          "prompt_version",
+          "evaluated_at",
+          "steps"
+        ],
+        "title": "TurnEvaluationOut"
+      },
       "TurnOut": {
         "properties": {
           "id": {
@@ -2299,42 +2541,15 @@
             ],
             "title": "Answered At"
           },
-          "scores": {
+          "evaluation": {
             "anyOf": [
               {
-                "additionalProperties": true,
-                "type": "object"
+                "$ref": "#/components/schemas/TurnEvaluationOut"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Scores"
-          },
-          "weakness_tags": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Weakness Tags"
-          },
-          "feedback": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Feedback"
+            ]
           }
         },
         "type": "object",
@@ -2349,9 +2564,7 @@
           "flags",
           "answer",
           "answered_at",
-          "scores",
-          "weakness_tags",
-          "feedback"
+          "evaluation"
         ],
         "title": "TurnOut"
       },

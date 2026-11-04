@@ -33,6 +33,9 @@ services:
       # Interview questions only (evals/README.md, interview_questions_v3/v4).
       - key: MODEL_INTERVIEW
         value: moonshotai.kimi-k2.5
+      # Answer evaluation, the coach's tool loop (evals/README.md, coach_v1).
+      - key: MODEL_COACH
+        value: moonshotai.kimi-k2.5
       - key: DAILY_COST_CAP_USD
         value: "1"
       # Secrets and per-deploy values: set in the dashboard, never committed.

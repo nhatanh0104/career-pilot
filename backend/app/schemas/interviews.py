@@ -1,8 +1,9 @@
 from datetime import datetime
-from typing import Annotated, Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from app.coach.taxonomy import WeaknessTag
 from app.schemas.fit import MAX_CITATIONS_ACCEPTED, EvidenceOut
 from app.schemas.jobs import Priority
 
@@ -41,6 +42,58 @@ class InterviewQuestionSet(BaseModel):
     questions: list[QuestionLLM] = Field(min_length=1, max_length=2 * MAX_QUESTIONS)
 
 
+# ---------------------------------------------------------------------- answer evaluation
+
+Score = Annotated[int, Field(ge=1, le=5)]
+OutlineItem = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+
+
+class AnswerScores(BaseModel):
+    """1-5 per dimension; the overall score is their mean, computed in code."""
+
+    structure: Score
+    relevance: Score
+    specificity: Score
+    evidence: Score
+
+
+class AnswerEvaluation(BaseModel):
+    """LLM output schema for `evaluate_answer` (the coach loop's final result). Bounds are
+    looser than the prompt asks for, so a slightly long answer isn't a retry."""
+
+    feedback: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1500)
+    ]
+    # Repeats are dropped in code; the prompt asks for at most 4.
+    weakness_tags: list[WeaknessTag] = Field(default_factory=list, max_length=8)
+    scores: AnswerScores
+    improved_answer_outline: list[OutlineItem] = Field(min_length=1, max_length=8)
+    # "C12" labels of excerpts the candidate could have used; validated in code.
+    evidence_chunk_ids: list[str] = Field(default_factory=list, max_length=MAX_CITATIONS_ACCEPTED)
+
+
+class SearchExperienceArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    query: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)
+    ] = Field(description="What to look for, e.g. a skill, project or claim from the answer.")
+
+
+class GetRequirementArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    requirement: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10)
+    ] = Field(description='The requirement label, e.g. "R2".')
+
+
+class GetWeaknessHistoryArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    limit: int = Field(default=5, ge=1, le=10, description="How many earlier answers to read.")
+
+
 # ---------------------------------------------------------------------- API
 
 
@@ -64,6 +117,32 @@ class TurnRequirement(BaseModel):
     priority: Priority
 
 
+class CoachStepOut(BaseModel):
+    """One tool call the coach made, for the "how the coach checked" view."""
+
+    tool: str
+    # E.g. the search query or the requirement label.
+    detail: str
+    ok: bool
+
+
+class TurnEvaluationOut(BaseModel):
+    scores: AnswerScores
+    # Mean of the four scores, one decimal.
+    overall: float
+    weakness_tags: list[WeaknessTag]
+    feedback: str
+    improved_answer_outline: list[str]
+    # Excerpts the candidate could have used.
+    evidence: list[EvidenceOut]
+    # What the citation validator changed; also "source_removed" when a cited chunk is gone.
+    flags: list[str]
+    model: str
+    prompt_version: str
+    evaluated_at: datetime
+    steps: list[CoachStepOut]
+
+
 class TurnOut(BaseModel):
     id: int
     ordinal: int
@@ -76,10 +155,8 @@ class TurnOut(BaseModel):
     flags: list[str]
     answer: str | None
     answered_at: datetime | None
-    # Answer evaluation; null until the answer has been evaluated.
-    scores: dict[str, Any] | None
-    weakness_tags: list[str] | None
-    feedback: str | None
+    # Null until the answer is evaluated; cleared when the answer changes.
+    evaluation: TurnEvaluationOut | None
 
 
 class InterviewSummary(BaseModel):
@@ -90,6 +167,9 @@ class InterviewSummary(BaseModel):
     degraded: bool
     question_count: int
     answered_count: int
+    evaluated_count: int
+    # Mean overall score of the evaluated answers; null before the first evaluation.
+    average_score: float | None
     created_at: datetime
 
 

@@ -1,4 +1,4 @@
-.PHONY: install db db-down migrate revision embed seed-demo smoke eval-chunks eval-retrieval eval-extraction eval-fit eval-generation eval-interview eval dev web api-types web-check lint format test check
+.PHONY: install db db-down migrate revision embed seed-demo smoke eval-chunks eval-retrieval eval-extraction eval-fit eval-generation eval-interview eval-coach eval dev web api-types web-check lint format test check
 
 install:
 	cd backend && uv sync
@@ -61,7 +61,12 @@ eval-generation:
 eval-interview:
 	cd backend && PYTHONPATH=.. uv run python -m evals.interview $(if $(m),--models $(m)) $(a)
 
-eval: eval-retrieval eval-extraction eval-fit eval-generation eval-interview
+# Needs AWS credentials (Bedrock) + VOYAGE_API_KEY; writes evals/results/coach_v1.json.
+# Usage: make eval-coach m="moonshotai.kimi-k2.5 us.amazon.nova-lite-v1:0" a="--runs 3"
+eval-coach:
+	cd backend && PYTHONPATH=.. uv run python -m evals.coach $(if $(m),--models $(m)) $(a)
+
+eval: eval-retrieval eval-extraction eval-fit eval-generation eval-interview eval-coach
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
