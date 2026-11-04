@@ -25,6 +25,9 @@ export type InterviewSummary = Schemas["InterviewSummary"];
 export type InterviewTurn = Schemas["TurnOut"];
 export type TurnEvaluation = Schemas["TurnEvaluationOut"];
 export type WeaknessTag = TurnEvaluation["weakness_tags"][number];
+export type WeaknessDashboard = Schemas["WeaknessDashboard"];
+export type WeaknessTagStat = Schemas["WeaknessTagStat"];
+export type SessionTrend = Schemas["SessionTrend"];
 
 const keys = {
   documents: ["documents"] as const,
@@ -40,6 +43,9 @@ const keys = {
     ["jobs", jobId, "generated", "doc", docId] as const,
   interviews: (jobId: number) => ["jobs", jobId, "interviews"] as const,
   interview: (id: number) => ["interviews", id] as const,
+  // Every N shares the prefix, so one invalidation covers them all.
+  weaknesses: ["weaknesses"] as const,
+  weaknessesFor: (sessions: number) => ["weaknesses", sessions] as const,
 };
 
 export const analyzeMutationKey = (jobId: number) => ["analyze", jobId] as const;
@@ -133,6 +139,8 @@ export function useDeleteJob() {
       call(() => api.DELETE("/jobs/{job_id}", { params: { path: { job_id: id } } })),
     onSuccess: (_, id) => {
       queryClient.removeQueries({ queryKey: keys.job(id) });
+      // Its interview sessions go with it.
+      queryClient.invalidateQueries({ queryKey: keys.weaknesses });
       return queryClient.invalidateQueries({ queryKey: keys.jobs, exact: true });
     },
   });
@@ -384,6 +392,7 @@ export function useAnswerTurn(interviewId: number, jobId: number) {
     onSuccess: (turn) => {
       // A changed answer comes back without its old evaluation.
       putTurn(queryClient, interviewId, turn);
+      queryClient.invalidateQueries({ queryKey: keys.weaknesses });
       // The job page lists each session's progress.
       return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
     },
@@ -409,6 +418,7 @@ export function useEvaluateTurn(interviewId: number, jobId: number) {
     // In the hook (not mutate()'s options) so the result lands even if the user left.
     onSuccess: (turn) => {
       putTurn(queryClient, interviewId, turn);
+      queryClient.invalidateQueries({ queryKey: keys.weaknesses });
       return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
     },
   });
@@ -433,7 +443,18 @@ export function useDeleteInterview(jobId: number) {
       ),
     onSuccess: (_, id) => {
       queryClient.removeQueries({ queryKey: keys.interview(id) });
+      queryClient.invalidateQueries({ queryKey: keys.weaknesses });
       return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
     },
+  });
+}
+
+/** Weakness tags and scores across every evaluated answer, with a trend over the last
+ * `sessions` interview sessions. */
+export function useWeaknesses(sessions: number) {
+  return useQuery({
+    queryKey: keys.weaknessesFor(sessions),
+    queryFn: async () =>
+      (await call(() => api.GET("/weaknesses", { params: { query: { sessions } } }))).data,
   });
 }

@@ -123,7 +123,7 @@ export function AnswerFeedback({
   );
 }
 
-function ScoreBar({ label, value }: { label: string; value: number }) {
+export function ScoreBar({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex justify-between text-sm">

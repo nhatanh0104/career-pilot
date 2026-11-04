@@ -12,6 +12,7 @@ import { getSupabase } from "@/lib/supabase/client";
 const LINKS = [
   { href: "/documents", label: "Documents" },
   { href: "/jobs", label: "Jobs" },
+  { href: "/weaknesses", label: "Progress" },
 ] as const;
 
 export function AppNav() {

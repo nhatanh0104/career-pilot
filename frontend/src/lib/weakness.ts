@@ -51,3 +51,13 @@ export const SCORE_DIMENSIONS = [
   { key: "specificity", label: "Specificity" },
   { key: "evidence", label: "Backed by your documents" },
 ] as const;
+
+/** The dashboard's trend window (`?sessions=`). The API accepts 1–20. */
+export const RECENT_SESSION_OPTIONS = [3, 5, 10] as const;
+export const DEFAULT_RECENT_SESSIONS = 5;
+
+/** `?sessions=10` → 10; anything not offered in the picker → the default. */
+export function parseRecentSessions(param: string | null): number {
+  const n = Number(param);
+  return (RECENT_SESSION_OPTIONS as readonly number[]).includes(n) ? n : DEFAULT_RECENT_SESSIONS;
+}

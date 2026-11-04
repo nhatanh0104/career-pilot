@@ -5,8 +5,11 @@
     SMOKE_EMAIL=demo@... SMOKE_PASSWORD=... make smoke
 
 Signs in as the (seeded) demo user, uploads a fixture, creates a job from a synthetic JD,
-analyzes it, then deletes what it created. Makes real Voyage + Bedrock calls (< $0.001), so
-it never runs in CI. Exits 1 on the first failed check.
+analyzes it, writes a cover letter, starts a mock interview, answers and evaluates one
+question, reads the weakness dashboard, then deletes what it created (deleting the job takes
+its analysis, letter and interview with it). Makes real Voyage + Bedrock calls (~$0.01: Nova
+Lite, plus Kimi K2.5 for the interview and the coach), so it never runs in CI. Exits 1 on the
+first failed check. Step times are printed; the slow ones are synchronous LLM requests.
 """
 
 import os
@@ -20,6 +23,11 @@ import httpx2
 ROOT = Path(__file__).resolve().parents[2]
 UPLOAD = ROOT / "backend" / "tests" / "fixtures" / "notes.md"
 JD = ROOT / "evals" / "data" / "jds" / "jd03.md"
+# Deliberately thin, so the coach has something to tag.
+ANSWER = (
+    "At my last job I worked on a data pipeline with Airflow and we improved it a lot. "
+    "I usually test things and make sure they work before releasing."
+)
 COLD_START_S = 120  # Render's free plan sleeps when idle; waking takes up to about a minute
 
 
@@ -137,6 +145,49 @@ def main() -> None:
         check(cited > 0, "no match cites any evidence")
         return f"score {analysis['overall_score']}, {cited}/{len(analysis['matches'])} cited"
 
+    def cover_letter() -> str:
+        response = api.post(f"/jobs/{created['job']}/generated", json={"kind": "cover_letter"})
+        check(response.status_code == 201, f"generate: {response.status_code} {response.text}")
+        doc = response.json()
+        check(len(doc["claims"]) > 0, "the cover letter has no claims")
+        check(all(c["verdict"] for c in doc["claims"]), "a claim has no verdict")
+        return ", ".join(f"{k} {v}" for k, v in doc["counts"].items() if v)
+
+    def start_interview() -> str:
+        response = api.post(f"/jobs/{created['job']}/interviews", json={"question_count": 3})
+        check(response.status_code == 201, f"interview: {response.status_code} {response.text}")
+        interview = response.json()
+        check(len(interview["turns"]) > 0, "no questions")
+        created["interview"] = interview["id"]
+        created["turn"] = interview["turns"][0]["id"]
+        return f"{len(interview['turns'])} questions ({interview['model']})"
+
+    def answer() -> None:
+        url = f"/interviews/{created['interview']}/turns/{created['turn']}"
+        response = api.patch(url, json={"answer": ANSWER})
+        check(response.status_code == 200, f"answer: {response.status_code} {response.text}")
+
+    def evaluate() -> str:
+        url = f"/interviews/{created['interview']}/turns/{created['turn']}/evaluate"
+        response = api.post(url)
+        check(response.status_code == 200, f"evaluate: {response.status_code} {response.text}")
+        evaluation = response.json()["evaluation"]
+        check(evaluation is not None, "no evaluation on the turn")
+        check(1 <= evaluation["overall"] <= 5, f"overall {evaluation['overall']}")
+        tags = ", ".join(evaluation["weakness_tags"]) or "no tags"
+        return f"{evaluation['overall']}/5, {tags}, {len(evaluation['steps'])} lookups"
+
+    def weaknesses() -> str:
+        response = api.get("/weaknesses")
+        check(response.status_code == 200, f"GET /weaknesses: {response.status_code}")
+        body = response.json()
+        check(body["evaluated_answers"] >= 1, "the evaluated answer isn't counted")
+        check(
+            any(t["session_id"] == created["interview"] for t in body["trend"]),
+            "the new session isn't in the trend",
+        )
+        return f"{body['evaluated_answers']} answers in {body['session_count']} sessions"
+
     failed = False
     try:
         step("health (waits for a cold start)", health)
@@ -147,6 +198,11 @@ def main() -> None:
         step("upload a document", upload)
         step("create a job (extraction)", create_job)
         step("analyze the job", analyze)
+        step("write a cover letter (writer + verifier)", cover_letter)
+        step("start a mock interview", start_interview)
+        step("answer the first question", answer)
+        step("evaluate the answer (coach loop)", evaluate)
+        step("weakness dashboard", weaknesses)
     except SmokeFailure as exc:
         print(f"FAIL  {exc}")
         failed = True

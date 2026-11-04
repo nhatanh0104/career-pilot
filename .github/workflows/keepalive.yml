@@ -1,0 +1,27 @@
+# Keeps the free Supabase project from pausing (it pauses after about a week without
+# database activity, and the app goes down while Render's /health stays green). Once a day,
+# /health/db runs one query through the deployed API. Not a Render keep-alive: waking the free
+# instance once a day costs almost nothing, pinging every few minutes would burn its hours.
+# GitHub disables scheduled workflows after 60 days without repository activity; re-enable it
+# from the Actions tab (or push) if that happens.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database through the API
+        env:
+          API_URL: https://careerpilot-api-ob3n.onrender.com
+        # Retries cover a cold start (up to about a minute) and a transient pooler error.
+        run: >-
+          curl -fsS --retry 5 --retry-delay 20 --retry-all-errors --max-time 90
+          "$API_URL/health/db"
