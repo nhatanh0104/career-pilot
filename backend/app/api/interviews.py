@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.api.evidence import load_evidence, require_job
 from app.api.llm_errors import llm_http_error, no_llm
 from app.coach.evaluate import NotAnsweredError, evaluate_turn
+from app.coach.stats import round_score
 from app.db import get_db
 from app.deps import get_current_user_id
 from app.embeddings.voyage import Embedder, get_embedder
@@ -212,7 +213,7 @@ def _summary(
         question_count=total,
         answered_count=answered,
         evaluated_count=evaluated,
-        average_score=None if average is None else round(float(average), 1),
+        average_score=round_score(average),
         created_at=interview.created_at,
     )
 

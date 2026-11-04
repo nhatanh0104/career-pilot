@@ -11,7 +11,30 @@
           "health"
         ],
         "summary": "Health",
+        "description": "Liveness: the process is up. Doesn't touch the database (Render polls it).",
         "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/db": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Db",
+        "description": "Runs one query. A daily GitHub Actions job calls it (`.github/workflows/keepalive.yml`)\nso the free Supabase project never sees a week without database activity and pauses.\n503 when the database can't be reached.",
+        "operationId": "health_db_health_db_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1189,6 +1212,57 @@
           }
         }
       }
+    },
+    "/weaknesses": {
+      "get": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Get Weaknesses",
+        "description": "Weakness-tag counts and average rubric scores over every evaluated answer, plus a\nper-session trend over the last `sessions` interview sessions with an evaluated answer.\nA user with no evaluated answers gets zeros and an empty trend.",
+        "operationId": "get_weaknesses_weaknesses_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sessions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
+              "default": 5,
+              "title": "Sessions"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaknessDashboard"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1366,6 +1440,75 @@
         ],
         "title": "CoachStepOut",
         "description": "One tool call the coach made, for the \"how the coach checked\" view."
+      },
+      "DimensionAverages": {
+        "properties": {
+          "structure": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Structure"
+          },
+          "relevance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevance"
+          },
+          "specificity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specificity"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "overall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall"
+          }
+        },
+        "type": "object",
+        "required": [
+          "structure",
+          "relevance",
+          "specificity",
+          "evidence",
+          "overall"
+        ],
+        "title": "DimensionAverages",
+        "description": "Mean 1-5 rubric scores over all evaluated answers; null before the first one."
       },
       "DocumentOut": {
         "properties": {
@@ -2368,6 +2511,74 @@
         ],
         "title": "SearchResponse"
       },
+      "SessionTrend": {
+        "properties": {
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "job_id": {
+            "type": "integer",
+            "title": "Job Id"
+          },
+          "job_title": {
+            "type": "string",
+            "title": "Job Title"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "evaluated_count": {
+            "type": "integer",
+            "title": "Evaluated Count"
+          },
+          "average_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Score"
+          },
+          "tag_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "no_metrics",
+                "vague_role",
+                "no_star_result",
+                "missing_context",
+                "too_generic",
+                "off_topic",
+                "missing_tradeoffs",
+                "shallow_technical",
+                "unsupported_claim",
+                "rambling"
+              ]
+            },
+            "type": "object",
+            "title": "Tag Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "job_id",
+          "job_title",
+          "created_at",
+          "evaluated_count",
+          "average_score",
+          "tag_counts"
+        ],
+        "title": "SessionTrend"
+      },
       "StartInterviewRequest": {
         "properties": {
           "question_count": {
@@ -2693,6 +2904,95 @@
         },
         "type": "object",
         "title": "VerdictCounts"
+      },
+      "WeaknessDashboard": {
+        "properties": {
+          "evaluated_answers": {
+            "type": "integer",
+            "title": "Evaluated Answers"
+          },
+          "session_count": {
+            "type": "integer",
+            "title": "Session Count"
+          },
+          "recent_sessions": {
+            "type": "integer",
+            "title": "Recent Sessions"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/WeaknessTagStat"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "dimensions": {
+            "$ref": "#/components/schemas/DimensionAverages"
+          },
+          "trend": {
+            "items": {
+              "$ref": "#/components/schemas/SessionTrend"
+            },
+            "type": "array",
+            "title": "Trend"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluated_answers",
+          "session_count",
+          "recent_sessions",
+          "tags",
+          "dimensions",
+          "trend"
+        ],
+        "title": "WeaknessDashboard",
+        "description": "`GET /weaknesses`: weakness tags and scores across the user's interview sessions.\nOnly evaluated answers count; a session without one isn't in the trend."
+      },
+      "WeaknessTagStat": {
+        "properties": {
+          "tag": {
+            "type": "string",
+            "enum": [
+              "no_metrics",
+              "vague_role",
+              "no_star_result",
+              "missing_context",
+              "too_generic",
+              "off_topic",
+              "missing_tradeoffs",
+              "shallow_technical",
+              "unsupported_claim",
+              "rambling"
+            ],
+            "title": "Tag"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "sessions_with_tag": {
+            "type": "integer",
+            "title": "Sessions With Tag"
+          },
+          "recent_count": {
+            "type": "integer",
+            "title": "Recent Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tag",
+          "label",
+          "count",
+          "sessions_with_tag",
+          "recent_count"
+        ],
+        "title": "WeaknessTagStat"
       }
     },
     "securitySchemes": {

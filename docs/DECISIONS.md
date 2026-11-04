@@ -2,6 +2,38 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-04 · Weakness dashboard: live SQL aggregates, CSS bars, a daily DB keep-alive
+
+**Decision.** `GET /weaknesses?sessions=N` (N 1–20, default 5) computes everything on read
+from `interview_turns` (`app.coach.stats.weakness_dashboard`): counts per tag (all time and
+within the last N sessions), sessions with each tag, mean rubric scores, and a trend over the
+last N sessions **with at least one evaluated answer**, oldest first. Nothing is stored or
+cached. The `/weaknesses` page ("Progress") draws the tag counts as plain CSS bars, without a
+chart library. `GET /health/db` runs `SELECT 1`, and a daily GitHub Actions job
+(`keepalive.yml`) calls it.
+
+**Why.**
+- Aggregating on read keeps the numbers right without extra work: re-answering a question
+  clears its evaluation, and deleting a job or session cascades. A materialized table would
+  need updating at each of those points. One user has tens of turns, so the queries are
+  trivial (`user_id` is indexed).
+- Sessions without an evaluated answer are left out of the trend. Otherwise a session that was
+  started and abandoned would push real ones out of the window.
+- The chart is one ranked bar per tag, split into "recent" and "earlier". Divs can draw that, and
+  a library (Recharts etc.) would add bundle size and SSR quirks for one chart. The two blue
+  steps were checked for contrast and CVD in both themes with the dataviz palette validator.
+  The per-session table doubles as the chart's table view.
+- Keep-alive: the free Supabase project pauses after about a week without database activity,
+  and `/health` (which Render polls) never touches the database. Once a day is enough, and it
+  barely uses the free Render instance's hours. GitHub disables scheduled workflows after
+  60 days without repository activity.
+
+**Demo data.** `seed_demo` now adds two jd01 sessions built from the coach eval's labeled
+answers (weak, two days ago; then strong), each evaluated by the real coach. The fixed
+questions aren't generated, so the canned answers fit them. Requirements are linked by word
+overlap with the gold text. The first local run: weak session 2.5/5 with 8 tags, strong 4.9/5
+with 1.
+
 ## 2026-11-04 · Answer evaluation: a bounded tool loop, the coach on Kimi K2.5 (`MODEL_COACH`)
 
 **Decision.** `POST /interviews/{id}/turns/{turn_id}/evaluate` runs the project's only

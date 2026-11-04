@@ -11,8 +11,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Health */
+        /**
+         * Health
+         * @description Liveness: the process is up. Doesn't touch the database (Render polls it).
+         */
         get: operations["health_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/db": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Health Db
+         * @description Runs one query. A daily GitHub Actions job calls it (`.github/workflows/keepalive.yml`)
+         *     so the free Supabase project never sees a week without database activity and pauses.
+         *     503 when the database can't be reached.
+         */
+        get: operations["health_db_health_db_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -351,6 +376,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/weaknesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Weaknesses
+         * @description Weakness-tag counts and average rubric scores over every evaluated answer, plus a
+         *     per-session trend over the last `sessions` interview sessions with an evaluated answer.
+         *     A user with no evaluated answers gets zeros and an empty trend.
+         */
+        get: operations["get_weaknesses_weaknesses_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -417,6 +464,22 @@ export interface components {
             detail: string;
             /** Ok */
             ok: boolean;
+        };
+        /**
+         * DimensionAverages
+         * @description Mean 1-5 rubric scores over all evaluated answers; null before the first one.
+         */
+        DimensionAverages: {
+            /** Structure */
+            structure: number | null;
+            /** Relevance */
+            relevance: number | null;
+            /** Specificity */
+            specificity: number | null;
+            /** Evidence */
+            evidence: number | null;
+            /** Overall */
+            overall: number | null;
         };
         /** DocumentOut */
         DocumentOut: {
@@ -824,6 +887,28 @@ export interface components {
             /** Hits */
             hits: components["schemas"]["SearchHit"][];
         };
+        /** SessionTrend */
+        SessionTrend: {
+            /** Session Id */
+            session_id: number;
+            /** Job Id */
+            job_id: number;
+            /** Job Title */
+            job_title: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Evaluated Count */
+            evaluated_count: number;
+            /** Average Score */
+            average_score: number | null;
+            /** Tag Counts */
+            tag_counts: {
+                [key: string]: number;
+            };
+        };
         /** StartInterviewRequest */
         StartInterviewRequest: {
             /**
@@ -943,6 +1028,40 @@ export interface components {
              */
             no_claim: number;
         };
+        /**
+         * WeaknessDashboard
+         * @description `GET /weaknesses`: weakness tags and scores across the user's interview sessions.
+         *     Only evaluated answers count; a session without one isn't in the trend.
+         */
+        WeaknessDashboard: {
+            /** Evaluated Answers */
+            evaluated_answers: number;
+            /** Session Count */
+            session_count: number;
+            /** Recent Sessions */
+            recent_sessions: number;
+            /** Tags */
+            tags: components["schemas"]["WeaknessTagStat"][];
+            dimensions: components["schemas"]["DimensionAverages"];
+            /** Trend */
+            trend: components["schemas"]["SessionTrend"][];
+        };
+        /** WeaknessTagStat */
+        WeaknessTagStat: {
+            /**
+             * Tag
+             * @enum {string}
+             */
+            tag: "no_metrics" | "vague_role" | "no_star_result" | "missing_context" | "too_generic" | "off_topic" | "missing_tradeoffs" | "shallow_technical" | "unsupported_claim" | "rambling";
+            /** Label */
+            label: string;
+            /** Count */
+            count: number;
+            /** Sessions With Tag */
+            sessions_with_tag: number;
+            /** Recent Count */
+            recent_count: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -953,6 +1072,26 @@ export interface components {
 export type $defs = Record<string, never>;
 export interface operations {
     health_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    health_db_health_db_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -1678,6 +1817,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TurnOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weaknesses_weaknesses_get: {
+        parameters: {
+            query?: {
+                sessions?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeaknessDashboard"];
                 };
             };
             /** @description Validation Error */
