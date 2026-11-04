@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowLeftIcon, SkipForwardIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  RefreshCwIcon,
+  SkipForwardIcon,
+  SparklesIcon,
+} from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -13,14 +19,18 @@ import { cn } from "@/lib/utils";
 // Backend MAX_ANSWER_CHARS.
 export const MAX_ANSWER_CHARS = 6000;
 
+export type SubmitMode = "feedback" | "save";
+
 /** The answer box for one turn. The draft lives in the parent so switching questions (or
- * leaving the page) keeps it. Saving an unchanged, already saved answer just moves on. */
+ * leaving the page) keeps it. The main action saves the answer (if it changed) and asks the
+ * coach for feedback; "Save without feedback" saves and moves on. Once the saved answer has
+ * feedback, the main action moves on. */
 export function AnswerForm({
   turn,
   draft,
   onDraftChange,
-  onSave,
-  onSkip,
+  onSubmit,
+  onNext,
   onPrevious,
   isLast,
   pending,
@@ -29,16 +39,19 @@ export function AnswerForm({
   turn: InterviewTurn;
   draft: string;
   onDraftChange: (value: string) => void;
-  onSave: () => void;
-  onSkip: () => void;
+  onSubmit: (mode: SubmitMode) => void;
+  onNext: () => void;
   onPrevious?: () => void;
   isLast: boolean;
-  pending: boolean;
+  pending: "saving" | "evaluating" | null;
   error: Error | null;
 }) {
   const trimmed = draft.trim();
   const tooLong = draft.length > MAX_ANSWER_CHARS;
-  const unchanged = turn.answer !== null && trimmed === turn.answer;
+  const changed = trimmed !== (turn.answer ?? "");
+  const done = turn.evaluation !== null && !changed;
+  const busy = pending !== null;
+  const canSave = !busy && trimmed !== "" && !tooLong;
   const id = `answer-${turn.id}`;
 
   return (
@@ -46,7 +59,8 @@ export function AnswerForm({
       className="flex flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        if (trimmed && !tooLong) onSave();
+        if (done) onNext();
+        else if (canSave) onSubmit("feedback");
       }}
     >
       <div className="flex items-baseline justify-between gap-3">
@@ -63,7 +77,7 @@ export function AnswerForm({
         value={draft}
         onChange={(e) => onDraftChange(e.target.value)}
         onKeyDown={(e) => {
-          // Ctrl/Cmd+Enter saves, like most chat and review tools.
+          // Ctrl/Cmd+Enter submits, like most chat and review tools.
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
             e.currentTarget.form?.requestSubmit();
@@ -72,7 +86,7 @@ export function AnswerForm({
         rows={10}
         placeholder="Answer as you would out loud: the situation, what you did, and the result."
         aria-invalid={tooLong || undefined}
-        disabled={pending}
+        disabled={busy}
       />
       {error && (
         <Alert variant="destructive">
@@ -83,30 +97,64 @@ export function AnswerForm({
       )}
       <div className="flex flex-wrap items-center gap-2">
         {onPrevious && (
-          <Button type="button" variant="ghost" size="sm" onClick={onPrevious} disabled={pending}>
+          <Button type="button" variant="ghost" size="sm" onClick={onPrevious} disabled={busy}>
             <ArrowLeftIcon />
             Previous
           </Button>
         )}
         <span className="ml-auto hidden text-xs text-muted-foreground sm:inline">
-          Ctrl+Enter to save
+          Ctrl+Enter to {done ? "continue" : "submit"}
         </span>
-        <Button type="button" variant="outline" size="sm" onClick={onSkip} disabled={pending}>
-          <SkipForwardIcon />
-          {turn.answer === null ? "Skip" : "Next"}
-        </Button>
-        <Button type="submit" size="sm" disabled={pending || !trimmed || tooLong}>
-          {pending
-            ? "Saving…"
-            : unchanged
-              ? isLast
-                ? "Finish"
-                : "Next"
-              : isLast
-                ? "Save & finish"
-                : "Save & next"}
-        </Button>
+        {!done && (
+          <Button type="button" variant="outline" size="sm" onClick={onNext} disabled={busy}>
+            <SkipForwardIcon />
+            {turn.answer === null ? "Skip" : "Next"}
+          </Button>
+        )}
+        {changed && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onSubmit("save")}
+            disabled={!canSave}
+          >
+            {pending === "saving" ? "Saving…" : "Save without feedback"}
+          </Button>
+        )}
+        {done && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => onSubmit("feedback")}
+            disabled={busy}
+          >
+            <RefreshCwIcon />
+            Get new feedback
+          </Button>
+        )}
+        {done ? (
+          <Button type="submit" size="sm">
+            {isLast ? "Finish" : "Next question"}
+            <ArrowRightIcon />
+          </Button>
+        ) : (
+          <Button type="submit" size="sm" disabled={!canSave}>
+            <SparklesIcon />
+            {pending === "evaluating"
+              ? "Getting feedback…"
+              : changed
+                ? "Save & get feedback"
+                : "Get feedback"}
+          </Button>
+        )}
       </div>
+      {changed && turn.evaluation !== null && (
+        <p className="text-xs text-muted-foreground">
+          Saving a changed answer clears its current feedback.
+        </p>
+      )}
     </form>
   );
 }

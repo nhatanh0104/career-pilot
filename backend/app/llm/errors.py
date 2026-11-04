@@ -58,3 +58,10 @@ class LLMSchemaError(LLMError):
     """Output didn't validate against the schema, even after one retry."""
 
     kind = "schema_error"
+
+
+class LLMLoopExhausted(LLMSchemaError):
+    """A tool loop (`LLM.run_tools`) used every iteration without a valid final result,
+    the forced last turn included."""
+
+    kind = "loop_exhausted"

@@ -1,6 +1,12 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  type QueryClient,
+  useMutation,
+  useMutationState,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
 import type { JobStatus } from "@/lib/jobs";
 
@@ -17,6 +23,8 @@ export type ClaimVerdict = Claim["verdict"];
 export type Interview = Schemas["InterviewOut"];
 export type InterviewSummary = Schemas["InterviewSummary"];
 export type InterviewTurn = Schemas["TurnOut"];
+export type TurnEvaluation = Schemas["TurnEvaluationOut"];
+export type WeaknessTag = TurnEvaluation["weakness_tags"][number];
 
 const keys = {
   documents: ["documents"] as const,
@@ -343,6 +351,24 @@ export function useStartInterview(jobId: number) {
   });
 }
 
+/** Put a turn returned by the API into its cached session and recount the progress. */
+function putTurn(queryClient: QueryClient, interviewId: number, turn: InterviewTurn) {
+  queryClient.setQueryData<Interview>(keys.interview(interviewId), (interview) => {
+    if (!interview) return interview;
+    const turns = interview.turns.map((t) => (t.id === turn.id ? turn : t));
+    const scores = turns.flatMap((t) => (t.evaluation ? [t.evaluation.overall] : []));
+    return {
+      ...interview,
+      turns,
+      answered_count: turns.filter((t) => t.answer !== null).length,
+      evaluated_count: scores.length,
+      average_score: scores.length
+        ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10
+        : null,
+    };
+  });
+}
+
 export function useAnswerTurn(interviewId: number, jobId: number) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -356,19 +382,46 @@ export function useAnswerTurn(interviewId: number, jobId: number) {
         )
       ).data,
     onSuccess: (turn) => {
-      queryClient.setQueryData<Interview>(keys.interview(interviewId), (interview) => {
-        if (!interview) return interview;
-        const turns = interview.turns.map((t) => (t.id === turn.id ? turn : t));
-        return {
-          ...interview,
-          turns,
-          answered_count: turns.filter((t) => t.answer !== null).length,
-        };
-      });
+      // A changed answer comes back without its old evaluation.
+      putTurn(queryClient, interviewId, turn);
       // The job page lists each session's progress.
       return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
     },
   });
+}
+
+export const evaluateMutationKey = (interviewId: number) =>
+  ["interviews", interviewId, "evaluate"] as const;
+
+/** Ask the coach to score a saved answer (synchronous, several seconds). */
+export function useEvaluateTurn(interviewId: number, jobId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: evaluateMutationKey(interviewId),
+    mutationFn: async (turnId: number) =>
+      (
+        await call(() =>
+          api.POST("/interviews/{session_id}/turns/{turn_id}/evaluate", {
+            params: { path: { session_id: interviewId, turn_id: turnId } },
+          }),
+        )
+      ).data,
+    // In the hook (not mutate()'s options) so the result lands even if the user left.
+    onSuccess: (turn) => {
+      putTurn(queryClient, interviewId, turn);
+      return queryClient.invalidateQueries({ queryKey: keys.interviews(jobId), exact: true });
+    },
+  });
+}
+
+/** Turn id → when its evaluation started, for every evaluation of this session in flight
+ * (also ones started before the page was left and reopened). */
+export function usePendingEvaluations(interviewId: number): Map<number, number> {
+  const pending = useMutationState({
+    filters: { mutationKey: evaluateMutationKey(interviewId), status: "pending" },
+    select: (m) => [m.state.variables as number, m.state.submittedAt] as const,
+  });
+  return new Map(pending);
 }
 
 export function useDeleteInterview(jobId: number) {

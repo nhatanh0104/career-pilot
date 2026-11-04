@@ -141,6 +141,99 @@ def interview_questions(
     return answer
 
 
+def tool_turn(
+    *calls: tuple[str, Any], text: str | None = None, stop_reason: str = "tool_use"
+) -> dict[str, Any]:
+    """A Converse response for one turn of a tool conversation: optional text, then one
+    `toolUse` block per (name, input), ids `tooluse_<n>` in order."""
+    content: list[dict[str, Any]] = [{"text": text}] if text else []
+    content += [
+        {"toolUse": {"toolUseId": f"tooluse_{i}", "name": name, "input": tool_input}}
+        for i, (name, tool_input) in enumerate(calls)
+    ]
+    return {
+        "output": {"message": {"role": "assistant", "content": content}},
+        "stopReason": stop_reason if calls else "end_turn",
+        "usage": {"inputTokens": 1000, "outputTokens": 100},
+    }
+
+
+def tool_results(request: dict[str, Any]) -> list[dict[str, Any]]:
+    """The `toolResult` blocks of a request's last message."""
+    return [b["toolResult"] for b in request["messages"][-1]["content"] if "toolResult" in b]
+
+
+def tool_result_texts(request: dict[str, Any]) -> list[str]:
+    """The text of every `toolResult` sent so far in a conversation request, in order."""
+    return [
+        part.get("text", "")
+        for message in request["messages"]
+        for block in message["content"]
+        if "toolResult" in block
+        for part in block["toolResult"]["content"]
+    ]
+
+
+def tool_result_chunk_ids(request: dict[str, Any]) -> list[int]:
+    """The `[C<id>]` labels the tools have returned so far, first seen first."""
+    found = re.findall(r"\[C(\d+)\]", " ".join(tool_result_texts(request)))
+    return [int(c) for c in dict.fromkeys(found)]
+
+
+COACH_RESULT: dict[str, Any] = {
+    "feedback": "You described the pipeline but not your own part in it or how it ended.",
+    # Out of taxonomy order and repeated: the validator sorts and dedupes.
+    "weakness_tags": ["vague_role", "no_metrics", "vague_role"],
+    "scores": {"structure": 3, "relevance": 4, "specificity": 2, "evidence": 4},
+    "improved_answer_outline": ["Name the pipeline", "Say what you built", "Give the result"],
+    "evidence_chunk_ids": [],
+}
+
+
+def coach_result(
+    edit: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """A queued item that submits `COACH_RESULT`, citing the first chunk a tool returned
+    (if any); `edit` can rewrite the result."""
+
+    def answer(request: dict[str, Any]) -> dict[str, Any]:
+        result = copy.deepcopy(COACH_RESULT)
+        seen = tool_result_chunk_ids(request)
+        result["evidence_chunk_ids"] = [f"C{seen[0]}"] if seen else []
+        if edit:
+            result = edit(result)
+        return tool_turn(("submit_result", result))
+
+    return answer
+
+
+def coach_conversation(name: str) -> list[Callable[[dict[str, Any]], dict[str, Any]]]:
+    """A recorded coach conversation (a list of Converse responses, as `evals/coach.py
+    --record` saves them) as queued items. Recorded chunk labels in a submitted result are
+    mapped onto chunks the tools returned in this run (else those the question cited), first
+    recorded → first returned, so the citation validator accepts them."""
+
+    def item(response: dict[str, Any]) -> Callable[[dict[str, Any]], dict[str, Any]]:
+        def answer(request: dict[str, Any]) -> dict[str, Any]:
+            response_ = copy.deepcopy(response)
+            first = request["messages"][0]["content"][0]["text"]
+            question_ids = [int(c) for c in dict.fromkeys(re.findall(r"\[C(\d+)\]", first))]
+            seen = tool_result_chunk_ids(request) or question_ids
+            for block in response_["output"]["message"]["content"]:
+                use = block.get("toolUse")
+                if not use or use["name"] != "submit_result" or not seen:
+                    continue
+                ids = list(dict.fromkeys(use["input"].get("evidence_chunk_ids", [])))
+                mapping = {c: f"C{seen[i % len(seen)]}" for i, c in enumerate(ids)}
+                use["input"]["evidence_chunk_ids"] = list(dict.fromkeys(mapping.values()))
+            return response_
+
+        return answer
+
+    responses = json.loads((LLM_FIXTURES / f"{name}.json").read_text())
+    return [item(r) for r in responses]
+
+
 def invalid_extraction() -> dict[str, Any]:
     """Schema-invalid: a priority outside the enum."""
     response = extraction_response()

@@ -1,28 +1,46 @@
-"""`LLM.parse`: the one function pipelines call to get validated structured output.
+"""`LLM.parse`: the one function pipelines call to get validated structured output, and
+`LLM.run_tools`: the bounded tool-calling loop (only the interview coach uses it).
 
 Flow per call: model set? → cost cap → backend call (retrying throttling/5xx/timeouts with
 backoff) → refusal / truncation checks → Pydantic validation (one retry with the errors fed
 back) → `Parsed`. Every API attempt is recorded in `llm_calls`, failed ones included.
+
+`run_tools` makes one such call per model turn (cost cap, retries, refusal/truncation checks
+and `llm_calls` rows included); see its docstring for the loop rules.
 """
 
 import logging
 import random
 import time
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Annotated
+from functools import partial
+from typing import Annotated, Any, Protocol
 
 from fastapi import Depends
 from pydantic import BaseModel, ValidationError
 
 from app.config import Settings, get_settings
 from app.db import get_sessionmaker
-from app.llm.backend import LLMBackend, RawResult, StructuredRequest
-from app.llm.bedrock_converse import ConverseBackend, converse_client
+from app.llm.backend import (
+    ConversationRequest,
+    LLMBackend,
+    Message,
+    StopReason,
+    StructuredRequest,
+    ToolResult,
+    ToolResults,
+    ToolSpec,
+    ToolUse,
+    TurnResult,
+    UserText,
+)
+from app.llm.bedrock_converse import ConverseBackend, converse_client, merge_tool_inputs
 from app.llm.errors import (
     LLMError,
+    LLMLoopExhausted,
     LLMNotConfigured,
     LLMRefusal,
     LLMSchemaError,
@@ -31,6 +49,7 @@ from app.llm.errors import (
 )
 from app.llm.pricing import Usage, cost_usd, is_priced
 from app.llm.schema import tool_schema
+from app.llm.tools import Tool, ToolError, ToolExecutor, ToolRun, ToolStep
 from app.llm.usage import SessionFactory, check_cost_cap, record_call
 
 logger = logging.getLogger(__name__)
@@ -40,6 +59,19 @@ BACKOFF_MAX_S = 16.0
 TOOL_NAME = "submit_result"
 # Validation messages only, never the offending values: those can quote the JD or résumé.
 MAX_ERRORS_FED_BACK = 10
+DEFAULT_MAX_ITERATIONS = 6
+NO_TOOL_CALL_REMINDER = f"Call {TOOL_NAME} with your result now."
+
+
+class _Completion(Protocol):
+    """What `_call` needs from a backend result (`RawResult` or `TurnResult`)."""
+
+    @property
+    def stop_reason(self) -> StopReason: ...
+    @property
+    def raw_stop_reason(self) -> str: ...
+    @property
+    def usage(self) -> Usage: ...
 
 
 @dataclass(frozen=True)
@@ -85,6 +117,11 @@ class LLM:
         """MODEL_INTERVIEW for the interview routes; None means MODEL_MAIN."""
         return self._settings.model_interview or None
 
+    @property
+    def coach_model(self) -> str | None:
+        """MODEL_COACH for answer evaluation, else MODEL_INTERVIEW; None means MODEL_MAIN."""
+        return self._settings.model_coach or self.interview_model
+
     def parse[T: BaseModel](
         self,
         schema: type[T],
@@ -114,13 +151,14 @@ class LLM:
         )
         log = _CallLog(self._session_factory, route, model, prompt.version, user_id)
         try:
-            result = self._call(request, log)
+            result = self._call(lambda: self._backend.complete_structured(request), log)
             try:
                 value = schema.model_validate(result.tool_input)
             except ValidationError as first:
                 logger.warning("%s: schema validation failed, retrying once", route)
                 log.mark_last("schema_error", _summarize(first))
-                result = self._call(_with_feedback(request, first), log)
+                retry = _with_feedback(request, first)
+                result = self._call(lambda: self._backend.complete_structured(retry), log)
                 try:
                     value = schema.model_validate(result.tool_input)
                 except ValidationError as second:
@@ -139,7 +177,147 @@ class LLM:
             attempts=log.attempts,
         )
 
-    def _call(self, request: StructuredRequest, log: "_CallLog") -> RawResult:
+    def run_tools[T: BaseModel](
+        self,
+        schema: type[T],
+        *,
+        tools: Sequence[Tool],
+        execute: ToolExecutor,
+        route: str,
+        prompt: Prompt,
+        user_id: uuid.UUID | None,
+        model: str | None = None,
+        max_iterations: int = DEFAULT_MAX_ITERATIONS,
+        max_tokens: int | None = None,
+    ) -> ToolRun[T]:
+        """A bounded tool-calling loop that ends with a result validated as `schema`.
+
+        The model sees `tools` plus `submit_result` (input schema = `schema`) with
+        `toolChoice` auto, for at most `max_iterations` turns:
+        - A valid `submit_result` call ends the loop. Other calls in that same turn are
+          ignored (logged).
+        - Each other tool call is validated against its argument model and run by `execute`.
+          An unknown tool, invalid arguments or a failing tool becomes an error result
+          (`is_error`) and the loop goes on. All of a turn's results go back in one message.
+        - An invalid `submit_result` gets an error result with the validation messages (never
+          the values), like `parse`'s schema retry.
+        - A turn without any tool call gets a reminder to submit.
+        - The last turn forces `submit_result`, so the loop always asks for a result. Still
+          none → `LLMLoopExhausted`.
+
+        Raises an `LLMError` subclass; see `app.llm.errors`.
+        """
+        model = model or self._settings.model_main
+        if not model:
+            raise LLMNotConfigured("MODEL_MAIN is not set.")
+        if max_iterations < 1:
+            raise ValueError("max_iterations must be at least 1")
+        by_name = {t.name: t for t in tools}
+        if TOOL_NAME in by_name:
+            raise ValueError(f"{TOOL_NAME} is reserved for the final result")
+        submit = ToolSpec(
+            TOOL_NAME,
+            f"Submit your final result as a {schema.__name__} object. Call it exactly once, "
+            "when you are done.",
+            tool_schema(schema),
+        )
+        specs = (*(ToolSpec(t.name, t.description, tool_schema(t.args)) for t in tools), submit)
+        messages: list[Message] = [UserText(prompt.user)]
+        steps: list[ToolStep] = []
+        log = _CallLog(self._session_factory, route, model, prompt.version, user_id)
+        try:
+            for iteration in range(1, max_iterations + 1):
+                forced = iteration == max_iterations
+                request = ConversationRequest(
+                    model=model,
+                    system=prompt.system,
+                    messages=tuple(messages),
+                    tools=specs,
+                    tool_choice=TOOL_NAME if forced else None,
+                    max_tokens=max_tokens or self._settings.llm_max_output_tokens,
+                    cacheable_prefix=prompt.cacheable_prefix,
+                )
+                turn = self._call(partial(self._backend.complete_turn, request), log)
+                messages.append(turn.message)
+                if not turn.tool_uses:
+                    logger.info("%s: turn %d had no tool call", route, iteration)
+                    messages.append(UserText(NO_TOOL_CALL_REMINDER))
+                    continue
+
+                value, results = self._handle_turn(
+                    schema, turn, by_name, execute, iteration, steps, log
+                )
+                if value is not None:
+                    return ToolRun(
+                        value=value,
+                        model=model,
+                        steps=steps,
+                        iterations=iteration,
+                        forced=forced,
+                        usage=log.total_usage,
+                        cost_usd=log.total_cost,
+                        latency_ms=log.total_latency_ms,
+                        attempts=log.attempts,
+                    )
+                messages.append(ToolResults(tuple(results)))
+            log.mark_last("loop_exhausted", f"no valid {TOOL_NAME} in {max_iterations} turns")
+            raise LLMLoopExhausted(
+                f"{route}: no valid result after {max_iterations} turns ({len(steps)} tool calls)"
+            )
+        finally:
+            log.flush()
+
+    def _handle_turn[T: BaseModel](
+        self,
+        schema: type[T],
+        turn: TurnResult,
+        by_name: dict[str, Tool],
+        execute: ToolExecutor,
+        iteration: int,
+        steps: list[ToolStep],
+        log: "_CallLog",
+    ) -> tuple[T | None, list[ToolResult]]:
+        """The validated result if this turn submitted one, else the results to send back."""
+        submits = [u for u in turn.tool_uses if u.name == TOOL_NAME]
+        submit_error: str | None = None
+        if submits:
+            # Nova Lite can split one result over several calls (see `merge_tool_inputs`).
+            raw = merge_tool_inputs([u.input for u in submits])
+            try:
+                value = schema.model_validate(raw)
+            except ValidationError as exc:
+                submit_error = _summarize(exc)
+                log.mark_last("schema_error", submit_error)
+                steps.append(
+                    ToolStep(iteration, TOOL_NAME, _args(raw), ok=False, error=submit_error)
+                )
+            else:
+                steps.append(ToolStep(iteration, TOOL_NAME, None, ok=True))
+                ignored = len(turn.tool_uses) - len(submits)
+                if ignored:
+                    logger.info(
+                        "%s: ignored %d tool calls sent with the result", log.route, ignored
+                    )
+                return value, []
+
+        results: list[ToolResult] = []
+        for use in turn.tool_uses:
+            if use.name == TOOL_NAME:
+                results.append(
+                    ToolResult(
+                        use.id,
+                        "Your result did not match the required schema. Errors: "
+                        f"{submit_error}. Call {TOOL_NAME} again with a corrected result.",
+                        is_error=True,
+                    )
+                )
+                continue
+            result, step = _run_tool(use, by_name, execute, iteration, log.route)
+            results.append(result)
+            steps.append(step)
+        return None, results
+
+    def _call[R: _Completion](self, send: Callable[[], R], log: "_CallLog") -> R:
         """One logical call: retries transient failures, rejects refusals/truncation."""
         for attempt in range(self._settings.llm_max_retries + 1):
             # Before every attempt, so a retry storm can't run past the cap; earlier attempts
@@ -148,7 +326,7 @@ class LLM:
             check_cost_cap(self._session_factory, self._settings.daily_cost_cap_usd)
             started = time.monotonic()
             try:
-                result = self._backend.complete_structured(request)
+                result = send()
             except LLMUnavailable as exc:
                 log.add(Usage(), started, exc.kind, str(exc))
                 if attempt == self._settings.llm_max_retries:
@@ -169,7 +347,7 @@ class LLM:
                 raise LLMRefusal(f"{log.route}: model stopped with {result.raw_stop_reason}")
             if result.stop_reason == "max_tokens":
                 log.mark_last("truncated", result.raw_stop_reason)
-                raise LLMTruncated(f"{log.route}: output hit the {request.max_tokens}-token limit")
+                raise LLMTruncated(f"{log.route}: output hit the max-token limit")
             return result
         raise AssertionError("unreachable")
 
@@ -237,6 +415,44 @@ class _CallLog:
         self._pending.clear()
 
 
+def _args(raw: Any) -> dict[str, Any] | None:
+    return raw if isinstance(raw, dict) else None
+
+
+def _run_tool(
+    use: ToolUse, by_name: dict[str, Tool], execute: ToolExecutor, iteration: int, route: str
+) -> tuple[ToolResult, ToolStep]:
+    """Run one tool call; every failure becomes an error result the model can react to."""
+    tool = by_name.get(use.name)
+    error: str
+    if tool is None:
+        error = f"Unknown tool {use.name[:40]!r}. Available: {', '.join(by_name)}, {TOOL_NAME}."
+    else:
+        try:
+            args = tool.args.model_validate(use.input)
+        except ValidationError as exc:
+            error = f"Invalid arguments: {_summarize(exc)}"
+        else:
+            try:
+                output = execute(tool.name, args)
+            except ToolError as exc:
+                error = str(exc)
+            except Exception:
+                # Details stay in the server log; the model only learns that the tool failed.
+                logger.exception("%s: tool %s failed", route, tool.name)
+                error = f"{tool.name} failed with an internal error. Continue without it."
+            else:
+                return (
+                    ToolResult(use.id, output.text),
+                    ToolStep(iteration, use.name, _args(use.input), ok=True, data=output.data),
+                )
+    logger.info("%s: tool call %s → error: %s", route, use.name[:40], error)
+    return (
+        ToolResult(use.id, f"Error: {error}", is_error=True),
+        ToolStep(iteration, use.name[:40], _args(use.input), ok=False, error=error),
+    )
+
+
 def _backoff(attempt: int) -> float:
     return min(BACKOFF_MAX_S, BACKOFF_BASE_S * 2**attempt) * random.uniform(0.5, 1.0)
 
@@ -266,7 +482,13 @@ def build_llm(settings: Settings, session_factory: SessionFactory | None = None)
         raise LLMNotConfigured("MODEL_MAIN is not set.")
     # An unpriced model would log cost 0 and the daily cap would never trip.
     for model in filter(
-        None, (settings.model_main, settings.model_judge, settings.model_interview)
+        None,
+        (
+            settings.model_main,
+            settings.model_judge,
+            settings.model_interview,
+            settings.model_coach,
+        ),
     ):
         if not is_priced(model) and settings.env != "local":
             raise LLMNotConfigured(f"No price entry for {model} in app/llm/pricing.py.")

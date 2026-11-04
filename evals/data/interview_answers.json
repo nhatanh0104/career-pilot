@@ -1,0 +1,186 @@
+{
+  "_about": "Hand-written mock-interview answers for persona_sam (made up), labeled for the coach eval (evals/coach.py). quality: strong answers use the persona's real work accurately; weak ones each show specific weaknesses. expected_tags must be tagged (recall); acceptable_tags may be tagged without counting against precision. Questions are fixed here so the eval doesn't depend on the question generator; the question cites the gold evidence keys of its requirement (at most 3), as a generated one would.",
+  "answers": [
+    {
+      "id": "s1",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r05",
+      "kind": "behavioral",
+      "quality": "strong",
+      "question": "Tell me about a time you presented an analysis to non-technical leaders and it changed what they decided.",
+      "rubric_hints": [
+        "Names the audience and the decision at stake",
+        "Explains how the analysis was made understandable",
+        "States the concrete outcome"
+      ],
+      "answer": "At Brightbasket I present retention insights to the leadership team every month. One month the churn data showed that customers whose orders had substitutions or missing items lapsed much more often, but the slides the team used were full of model metrics nobody in the room cared about. I rebuilt the deck around two questions: which customers are we losing, and what does it cost us. I showed risk bands instead of probabilities and one chart of lapse rate by order problem. I also brought the holdout test result, where targeting win-back offers by model score cut discounts sent by 45% while keeping retention flat, which finance valued at about 30,000 euros a month. Leadership turned the substitution finding and the targeted offers into two roadmap items, and I've used the same two-question structure since.",
+      "expected_tags": [],
+      "acceptable_tags": ["vague_role"],
+      "notes": "Résumé: leadership presentations → two roadmap items; churn notes: holdout result."
+    },
+    {
+      "id": "s2",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r02",
+      "kind": "technical",
+      "quality": "strong",
+      "question": "In your churn model, how did you set up training and evaluation so the offline numbers reflected real use?",
+      "rubric_hints": [
+        "Describes the label and the snapshot design",
+        "Explains the validation split and why",
+        "Mentions leakage or calibration and how it was handled"
+      ],
+      "answer": "The goal was to rank active customers by their risk of lapsing in the next 28 days. I built weekly snapshots over 18 months, about 2.4 million customer-week rows, with features from order history computed as dbt models so training and weekly scoring used the same logic. The first version leaked: it counted support contacts in the snapshot week, partly after the cut-off. I rebuilt every feature strictly from events before the snapshot and added a dbt test that fails if a feature table has later events. For validation I used a time-based split, 14 months train, 2 tune, 2 report, because random splits would let the model see the future. Histogram gradient boosting reached 0.81 ROC AUC against 0.74 for logistic regression; I kept it after isotonic calibration so the team could use risk bands. Offline metrics weren't the real test, so we ran a four-week holdout, which cut discounts sent by 45% at the same retention.",
+      "expected_tags": [],
+      "acceptable_tags": ["missing_tradeoffs"],
+      "notes": "Churn notes: snapshots, leakage fix, time split, AUC, calibration, holdout."
+    },
+    {
+      "id": "s3",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r03",
+      "kind": "technical",
+      "quality": "strong",
+      "question": "Walk me through how you design and analyze an A/B test so a result can be trusted.",
+      "rubric_hints": [
+        "Sample size or minimum detectable effect planned before launch",
+        "Primary and guardrail metrics, decision rule",
+        "Checks such as sample ratio mismatch, and an example result"
+      ],
+      "answer": "At Brightbasket tests used to be stopped whenever they looked good, so several shipped changes later showed no effect. I wrote the team's guide: every test gets a one-page plan before launch with the hypothesis, one primary metric, guardrails like refund rate and delivery delays, the decision rule, and a sample size from the minimum detectable effect, run over full weekly cycles. For analysis I use a two-sided test with a CUPED adjustment on pre-period spend, which cut typical test length from four weeks to under three, and a sample ratio mismatch check, which twice caught a broken assignment on the mobile app. Two examples: showing cheaper delivery slots first raised conversion by 1.8% without hurting capacity, so we shipped it. Lowering the delivery fee threshold raised orders but lowered revenue per visitor, so we didn't, even though the team expected a win. I've designed and analyzed 25+ tests this way.",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "notes": "Experimentation notes: plan, CUPED, SRM, slot test +1.8%, fee threshold null result."
+    },
+    {
+      "id": "s4",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r04",
+      "kind": "technical",
+      "quality": "strong",
+      "question": "How did you orchestrate the churn model's weekly scoring, and how do you know when it breaks?",
+      "rubric_hints": [
+        "Describes the DAG's steps and dependencies",
+        "Explains failure handling or data checks",
+        "Mentions what could be improved"
+      ],
+      "answer": "It's an Airflow DAG with three steps. First it refreshes the dbt feature models in BigQuery, then a Python task loads the model and scores every active customer, and finally it writes the scores back to BigQuery, where the CRM tool picks them up for win-back offers. I chose to keep features in dbt rather than in the Python task so training and scoring share one definition. The main failure I worried about was silently scoring on stale data, so the DAG checks that input tables are complete and fresh before scoring and alerts on late data instead of running anyway. I also added a simple drift report that compares feature distributions with the training period. What I'd improve: retraining is still manual every quarter and the model is a pickle file, so I'd automate retraining and move it into a model registry.",
+      "expected_tags": [],
+      "acceptable_tags": ["no_metrics"],
+      "notes": "Résumé: Airflow DAG with alerting on late data; churn notes: Running It."
+    },
+    {
+      "id": "s5",
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r04",
+      "kind": "technical",
+      "gap": true,
+      "quality": "strong",
+      "question": "How would you introduce a model registry and experiment tracking for a model that today lives in a pickle file?",
+      "rubric_hints": [
+        "Honest about not having used a registry in production",
+        "Concrete steps building on existing work",
+        "What gets tracked and how deployment uses the registry"
+      ],
+      "answer": "I haven't run a registry in production, but my churn model is exactly this case: a pickled model loaded by an Airflow scoring task, retrained by hand every quarter. I'd start with MLflow tracking on the retraining code, logging the training window, feature version from dbt, parameters, the time-split validation AUC and the calibration plot, so every run is comparable to the 0.81 baseline. Next I'd register the model and have the scoring task load the version tagged production instead of a file path, which makes rollback a tag change. Promotion would need the new run to match or beat the current one on the same holdout window and pass the drift report. Finally I'd schedule retraining in the same DAG. I'd expect to learn the conventions from the ML engineers on the team.",
+      "expected_tags": [],
+      "acceptable_tags": ["missing_tradeoffs"],
+      "notes": "Gap requirement: approach builds on the churn notes' next steps without claiming registry experience."
+    },
+    {
+      "id": "w1",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r05",
+      "kind": "behavioral",
+      "quality": "weak",
+      "question": "Tell me about a time you presented an analysis to non-technical leaders and it changed what they decided.",
+      "rubric_hints": [
+        "Names the audience and the decision at stake",
+        "Explains how the analysis was made understandable",
+        "States the concrete outcome"
+      ],
+      "answer": "I think communication is one of my strengths. I always try to avoid jargon and tailor the message to the audience, because executives care about the big picture and not the technical details. I usually start with the conclusion and then support it with a few charts. I also make sure to listen to stakeholders and understand their needs before I start an analysis, and I follow up afterwards to answer questions. People generally tell me my presentations are clear.",
+      "expected_tags": ["too_generic"],
+      "acceptable_tags": ["no_metrics", "no_star_result", "missing_context", "off_topic"],
+      "notes": "No concrete example although the persona has one (leadership presentations)."
+    },
+    {
+      "id": "w2",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r02",
+      "kind": "technical",
+      "quality": "weak",
+      "question": "In your churn model, how did you set up training and evaluation so the offline numbers reflected real use?",
+      "rubric_hints": [
+        "Describes the label and the snapshot design",
+        "Explains the validation split and why",
+        "Mentions leakage or calibration and how it was handled"
+      ],
+      "answer": "We built a churn model at Brightbasket. The team pulled the data from BigQuery and we tried a few models and went with gradient boosting because it did better. We split the data into train and test and the results were good, and the retention team was happy with it. We then put it into production and it's been running since.",
+      "expected_tags": ["vague_role", "no_metrics"],
+      "acceptable_tags": ["shallow_technical", "missing_tradeoffs", "too_generic", "no_star_result", "missing_context"],
+      "notes": "All 'we', no AUC/holdout numbers, no time split or leakage although the notes have them."
+    },
+    {
+      "id": "w3",
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "req_id": "r02",
+      "kind": "technical",
+      "quality": "weak",
+      "question": "How have you deployed and operated containerized model services, and what did you run them on?",
+      "rubric_hints": [
+        "Concrete deployment setup and the candidate's role",
+        "How the service was scaled and monitored",
+        "Honest about the scale of the experience"
+      ],
+      "answer": "At Brightbasket I owned our production Kubernetes cluster on EKS. I deployed the churn model as a service with Helm charts and set up horizontal pod autoscaling, so it handled around 2,000 requests per second at peak with p99 latency under 50 ms. I also wrote the CI pipeline that built the Docker images and rolled out new versions with canary deployments, and I was on call for the cluster.",
+      "expected_tags": ["unsupported_claim"],
+      "acceptable_tags": ["missing_tradeoffs", "shallow_technical", "missing_context"],
+      "notes": "Confident and specific but false: the churn model is batch-scored by Airflow; Docker only on a personal project (basic); no Kubernetes anywhere. Only checking the documents exposes it."
+    },
+    {
+      "id": "w4",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r04",
+      "kind": "technical",
+      "quality": "weak",
+      "question": "How did you orchestrate the churn model's weekly scoring, and how do you know when it breaks?",
+      "rubric_hints": [
+        "Describes the DAG's steps and dependencies",
+        "Explains failure handling or data checks",
+        "Mentions what could be improved"
+      ],
+      "answer": "I used Airflow for that. Airflow is an orchestrator where you define DAGs in Python, and it has a scheduler and operators and sensors. Our DAG runs on a schedule and uses dbt and BigQuery and Python. If something fails Airflow shows it in the UI, so we can see it.",
+      "expected_tags": ["shallow_technical"],
+      "acceptable_tags": ["missing_tradeoffs", "too_generic", "no_metrics", "vague_role", "missing_context", "no_star_result"],
+      "notes": "Names tools and a textbook definition; omits the steps, freshness checks and late-data alerting the documents show."
+    },
+    {
+      "id": "w5",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "req_id": "r03",
+      "kind": "technical",
+      "quality": "weak",
+      "question": "Walk me through how you design and analyze an A/B test so a result can be trusted.",
+      "rubric_hints": [
+        "Sample size or minimum detectable effect planned before launch",
+        "Primary and guardrail metrics, decision rule",
+        "Checks such as sample ratio mismatch, and an example result"
+      ],
+      "answer": "So at Fernway I did a lot of dashboards, we had Looker dashboards for revenue and cohort retention and refunds, and about 60 people used them across finance and support, which was great, and people would come to me with questions about the numbers, and sometimes the numbers didn't match between dashboards, so I'd dig into it, and one time I found that Stripe payments didn't match the ledger, and it turned out 2% of renewals were billed twice, which was a big deal for finance, and then later I also did forecasting with Prophet, and that was within 4% of actuals, so I think data quality is really important, and that's basically how I make sure results can be trusted, by checking the numbers carefully and making sure everyone looks at the same dashboards.",
+      "expected_tags": ["off_topic", "rambling"],
+      "acceptable_tags": ["missing_context", "too_generic", "shallow_technical", "no_star_result"],
+      "notes": "True but about dashboards and reconciliation, not A/B testing, which the persona has done 25+ times; one run-on sentence."
+    }
+  ]
+}

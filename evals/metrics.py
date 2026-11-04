@@ -1,5 +1,5 @@
-"""Eval metrics: retrieval (ranked chunk keys), extraction (requirement matching) and fit
-(level classification).
+"""Eval metrics: retrieval (ranked chunk keys), extraction (requirement matching), fit
+(level classification) and the interview coach (score direction, weakness tags).
 Pure functions, no database or network."""
 
 import math
@@ -156,3 +156,50 @@ def macro_f1(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> float |
 def confusion(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> dict[str, dict[str, int]]:
     """gold label → predicted label → count."""
     return {g: {p: sum(pair == (g, p) for pair in pairs) for p in labels} for g in labels}
+
+
+# ---------------------------------------------------------------------------- coach
+
+
+@dataclass(frozen=True)
+class Direction:
+    # Mean overall score of strong answers minus that of weak ones.
+    mean_gap: float | None
+    # Share of (strong, weak) pairs where the strong answer scored higher; ties count half.
+    pairwise_accuracy: float | None
+
+
+def score_direction(strong: Sequence[float], weak: Sequence[float]) -> Direction:
+    """How well scores separate strong from weak answers. None without both kinds."""
+    if not strong or not weak:
+        return Direction(None, None)
+    gap = sum(strong) / len(strong) - sum(weak) / len(weak)
+    wins = sum(1.0 if s > w else 0.5 if s == w else 0.0 for s in strong for w in weak)
+    return Direction(gap, wins / (len(strong) * len(weak)))
+
+
+@dataclass(frozen=True)
+class TagCase:
+    predicted: frozenset[str]
+    # Must be tagged.
+    expected: frozenset[str]
+    # May be tagged without counting as a false positive.
+    acceptable: frozenset[str] = frozenset()
+
+
+def tag_scores(cases: Sequence[TagCase]) -> PRF:
+    """Micro-averaged over cases. Recall: expected tags that were predicted. Precision:
+    predicted tags that were expected or acceptable."""
+    n_pred = sum(len(c.predicted) for c in cases)
+    n_gold = sum(len(c.expected) for c in cases)
+    hits = sum(len(c.predicted & c.expected) for c in cases)
+    allowed = sum(len(c.predicted & (c.expected | c.acceptable)) for c in cases)
+    precision = allowed / n_pred if n_pred else None
+    recall = hits / n_gold if n_gold else None
+    if precision is None or recall is None:
+        f1 = None
+    elif precision + recall == 0:
+        f1 = 0.0
+    else:
+        f1 = 2 * precision * recall / (precision + recall)
+    return PRF(precision, recall, f1)

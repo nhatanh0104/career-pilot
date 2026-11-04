@@ -167,8 +167,8 @@ gold` (the default since v2) each job also gets a stand-in fit analysis holding 
 levels from `gold/retrieval.csv`, so requirements are picked gaps first and `none` ones are
 marked `[gap]` in the prompt, as after a real analysis; `--levels none` leaves the jobs
 unanalyzed (must-haves in JD order, no marks), which is how v1 ran. There are no labels for
-question quality: read `per_call[].questions` by hand. Answer scoring (5 strong and 5 weak
-answers, PLAN §4) comes with the coach.
+question quality: read `per_call[].questions` by hand. Answer scoring is the coach eval
+below.
 
 - **schema valid rate**: API attempts whose output validated.
 - **coverage**: picked requirements that got a usable question.
@@ -183,7 +183,83 @@ answers, PLAN §4) comes with the coach.
   `PRESUPPOSES`). Both regexes are rough; read the questions too.
 - p50/p95 latency, cost per session.
 
+## Coach eval (answer evaluation)
+
+`make eval-coach m="<model ids>"` (`evals/coach.py`) → `results/coach_<prompt version>.json`.
+`data/interview_answers.json` holds 10 hand-written answers for persona_sam (made up): 5
+strong ones that use the persona's real work accurately, and 5 weak ones, each with
+`expected_tags` (must be tagged) and `acceptable_tags` (may be tagged without counting as a
+false positive). Questions are fixed in the file, so the eval doesn't depend on the question
+generator. w3 is confident and specific but false (a production Kubernetes cluster), which
+only the documents expose; w5 is true but off topic and rambling.
+
+Each answer becomes an answered turn of its own session on a job with the gold requirements,
+a stand-in fit analysis with the gold levels and evidence, and the requirement's gold
+evidence (at most 3) cited by the question. It then runs through `evaluate_turn` (the code
+behind `POST …/evaluate`), rolled back afterwards, so the weakness history is always empty.
+The **no-tools baseline** sends the same prompt and schema through `LLM.parse`, with the
+`get_requirement` text (fit level + its cited excerpts) in the prompt instead of tools.
+
+- **score gap**: mean overall score of strong minus weak answers, per run, averaged.
+- **pairwise accuracy**: share of (strong, weak) pairs where the strong one scored higher
+  (ties ½).
+- **tag recall / precision**: micro-averaged; precision counts expected + acceptable tags as
+  correct. **strong false tags**: strong answers tagged outside their acceptable tags.
+- **unsupported caught**: `unsupported_claim` on w3; **unsupported false alarms**: on any
+  answer where it isn't expected or acceptable.
+- Loop stats: iterations histogram, tool calls per evaluation and per tool, tool error rate,
+  rejected submits, forced (result only on the forced last turn), exhausted (→ 502).
+- **valid**: API attempts whose output validated, throttled (`unavailable`) retries excluded
+  (counted separately).
+- p50/p95 latency (LLM time only; the Voyage throttle isn't counted), cost per evaluation.
+
+Model decision rule (set 2026-11-04, before the run): best score direction and tag recall
+within noise → the cheapest, with p95 ≤ ~20 s.
+
 ## Results log
+
+### coach_v1 (model comparison)
+
+2026-11-04 · prompt `evaluate_answer.v1` · 10 answers (5 strong, 5 weak) × 3 runs · tools
+loop vs the no-tools baseline · `results/coach_v1.json`.
+
+| Model [mode] | strong | weak | gap | pairwise | tag R | tag P | strong false tags | unsupported caught / false alarms | tool calls | p50 ms | p95 ms | $/eval |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Kimi K2.5 [tools] | 4.95 | 2.33 | 2.61 | 1.00 | 0.67 | 0.90 | 0.00 | 3/3 · 0 | 2.9 | 4728 | 6667 | 0.0047 |
+| Kimi K2.5 [baseline] | 4.90 | 2.24 | 2.66 | 1.00 | 0.71 | 0.80 | 0.00 | 3/3 · 4 | – | 3490 | 5249 | 0.0019 |
+| Haiku 4.5 [tools] | 5.00 | 1.68 | 3.32 | 1.00 | 0.86 | 0.86 | 0.00 | 3/3 · 0 | 3.0 | 8281 | 14985 | 0.0134 |
+| Haiku 4.5 [baseline] | 4.96 | 1.96 | 3.00 | 1.00 | 0.86 | 0.88 | 0.20 | 3/3 · 0 | – | 3369 | 4893 | 0.0047 |
+| Nova Lite [tools] | 4.47 | 2.72 | 1.74 | 0.95 | 0.30 | 0.74 | 0.40 | 0/3 · 0 | 1.3 | 6401 | 12599 | 0.0011 |
+| Nova Lite [baseline] | 4.57 | 2.43 | 2.14 | 0.99 | 0.14 | 0.61 | 0.60 | 0/3 · 5 | – | 1506 | 1802 | 0.0002 |
+| Nova 2 Lite [tools] | 4.90 | 3.20 | 1.69 | 1.00 | 0.42 | 0.94 | 0.13 | 3/3 · 0 | 4.9 | 6498 | 14243 | 0.0078 |
+| Nova 2 Lite [baseline] | 4.63 | 2.91 | 1.73 | 1.00 | 0.48 | 0.73 | 0.73 | 3/3 · 0 | – | 2086 | 2870 | 0.0014 |
+
+- **Kimi and Haiku both separate strong from weak answers perfectly** (pairwise 1.00, every
+  run). Haiku scores weak answers lower (gap 3.3 vs 2.6; it gives every weak answer evidence
+  1/5, so that dimension stops meaning "claims backed").
+- **The misses are systematic, not noise.** Kimi never tags `vague_role` on w2 (all "we")
+  or `rambling` on w5 (one run-on sentence), 3/3 runs each, which is the whole recall gap to
+  Haiku (14/21 vs 18/21 expected tags). Haiku leaves the weakest answer (w1, generic) with
+  **no tags at all** in 3/3 runs, although it scores it 1.3.
+- **Loop behaviour.** Kimi finishes in 2–3 turns (one turn of parallel lookups, then the
+  result), using every tool, with no tool errors, rejected submits or forced turns. Haiku is
+  similar but was throttled (22 `unavailable` retries in 30 evaluations; billed via AWS
+  Marketplace). Nova 2 Lite **never submits on its own**: 29/30 ran to the forced 6th turn
+  after ~5 searches, 1 exhausted the loop. Nova Lite was forced 14/30 times, exhausted once,
+  had 3 rejected submits, and tagged strong answers 40% of the time.
+- **Baseline: the tools mostly add precision.** Kimi without tools has the same direction
+  and recall (0.71 vs 0.67) at 40% of the cost and lower latency, and it also catches w3,
+  because the question cites the Docker-only excerpts. But it raised `unsupported_claim`
+  falsely 4 times: on w5 (3/3), whose Fernway claims are true but weren't among the excerpts
+  it was shown, and on w2. With tools Kimi searched and found them (0 false alarms). For a
+  feature that tells a candidate they are making things up, a false alarm is the expensive
+  error, so the loop stays. A harder test is still missing: a false claim next to a question
+  that cites nothing related.
+
+→ **Kimi K2.5 for `MODEL_COACH`**: the same perfect direction as Haiku at a third of the cost
+and p95 6.7 s vs 15 s, no false `unsupported_claim`. Its two systematic tag misses
+(`vague_role`, `rambling`) are the target for a v2 prompt (sharper definitions). Haiku 4.5
+is the fallback if v2 doesn't fix them.
 
 ### interview_questions_v5
 

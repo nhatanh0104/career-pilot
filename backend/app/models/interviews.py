@@ -19,10 +19,16 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.coach.taxonomy import WEAKNESS_TAGS
 from app.db import Base
 from app.models.jobs import Job, Requirement, _in
 
 INTERVIEW_KINDS = ("behavioral", "technical")
+
+
+def _tags_check() -> str:
+    tags = ", ".join(repr(t) for t in WEAKNESS_TAGS)
+    return f"weakness_tags <@ ARRAY[{tags}]::text[]"
 
 
 class InterviewSession(Base):
@@ -55,11 +61,15 @@ class InterviewSession(Base):
 
 class InterviewTurn(Base):
     """One question of a session and the candidate's answer. The evaluation columns
-    (`scores`, `weakness_tags`, `feedback`) stay empty until the answer is evaluated."""
+    (`scores` … `evaluated_at`) stay null until the answer is evaluated by the coach, and are
+    cleared when the answer changes."""
 
     __tablename__ = "interview_turns"
     __table_args__ = (
         CheckConstraint(_in("kind", INTERVIEW_KINDS), name="kind"),
+        # The taxonomy is fixed on purpose (`app.coach.taxonomy`): counts across sessions
+        # only mean something if the tags don't drift.
+        CheckConstraint(_tags_check(), name="weakness_tags"),
         UniqueConstraint("session_id", "ordinal"),
     )
 
@@ -85,11 +95,47 @@ class InterviewTurn(Base):
     flags: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
     answer: Mapped[str | None] = mapped_column(Text)
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    # Filled by answer evaluation (the coach); null until then.
+    # Answer evaluation (the coach, `app.coach.evaluate`); null until then.
+    # {structure, relevance, specificity, evidence}: 1-5 each.
     scores: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    # Their mean, computed in code; stored so aggregates don't re-derive it.
+    overall_score: Mapped[Decimal | None] = mapped_column(Numeric(3, 1))
     weakness_tags: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
     feedback: Mapped[str | None] = mapped_column(Text)
+    improved_answer_outline: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    # Excerpts the candidate could have used (validated: all were shown to the coach). No FK:
+    # readers flag `source_removed`.
+    evaluation_chunk_ids: Mapped[list[int] | None] = mapped_column(ARRAY(BigInteger))
+    evaluation_flags: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    # The coach's tool calls: [{iteration, tool, args, ok, error, chunk_ids}], no excerpt text.
+    coach_steps: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
+    evaluation_model: Mapped[str | None] = mapped_column(String(128))
+    evaluation_prompt_version: Mapped[str | None] = mapped_column(String(32))
+    evaluation_cost_usd: Mapped[Decimal | None] = mapped_column(Numeric(10, 6))
+    evaluated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     session: Mapped[InterviewSession] = relationship(back_populates="turns")
     requirement: Mapped[Requirement] = relationship()
+
+    def clear_evaluation(self) -> None:
+        """Called when the answer changes: a score never sits next to an answer it didn't
+        grade."""
+        for column in EVALUATION_COLUMNS:
+            setattr(self, column, None)
+
+
+EVALUATION_COLUMNS = (
+    "scores",
+    "overall_score",
+    "weakness_tags",
+    "feedback",
+    "improved_answer_outline",
+    "evaluation_chunk_ids",
+    "evaluation_flags",
+    "coach_steps",
+    "evaluation_model",
+    "evaluation_prompt_version",
+    "evaluation_cost_usd",
+    "evaluated_at",
+)
