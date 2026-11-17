@@ -37,7 +37,7 @@ from app.pipelines.interview import ROUTE, NoQuestionsError, latest_levels, star
 from app.schemas.interviews import DEFAULT_QUESTIONS, MAX_QUESTIONS, MIN_QUESTIONS
 from evals.common import (
     DATA,
-    RESULTS,
+    DATA_VERSION,
     CachingEmbedder,
     EvalDataError,
     RecordingClient,
@@ -49,6 +49,7 @@ from evals.common import (
     load_gold,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.fit import _make_embedder
 from evals.metrics import percentile
@@ -127,7 +128,7 @@ def main() -> None:
     if args.out is None:
         version = generate_interview_questions.VERSION.rsplit(".", 1)[-1]
         suffix = "_nolevels" if args.levels == "none" else ""
-        args.out = RESULTS / f"interview_questions_{version}{suffix}.json"
+        args.out = results_path(f"interview_questions_{version}{suffix}.json")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {args.out}")
@@ -240,6 +241,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "prompt_version": generate_interview_questions.VERSION,
         "config": {
             "models": models,

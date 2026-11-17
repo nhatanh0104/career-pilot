@@ -5,6 +5,7 @@ from evals.metrics import (
     TagCase,
     accuracy,
     aggregate,
+    cohen_kappa,
     confusion,
     cosine,
     greedy_match,
@@ -181,3 +182,26 @@ def test_tag_scores_allow_acceptable_tags_in_precision_only():
 def test_tag_scores_are_undefined_without_predictions_or_gold():
     prf = tag_scores([TagCase(frozenset(), frozenset())])
     assert (prf.precision, prf.recall, prf.f1) == (None, None, None)
+
+
+def test_kappa_is_one_for_perfect_agreement():
+    pairs = [("a", "a"), ("b", "b"), ("a", "a")]
+    assert cohen_kappa(pairs, ["a", "b"]) == pytest.approx(1.0)
+
+
+def test_kappa_is_zero_at_chance_agreement():
+    # Rater A always says "a"; B splits evenly: agreement 0.5 = chance.
+    pairs = [("a", "a"), ("a", "b"), ("a", "a"), ("a", "b")]
+    assert cohen_kappa(pairs, ["a", "b"]) == pytest.approx(0.0)
+
+
+def test_kappa_worked_example():
+    # 50 items: both yes 20, A yes/B no 5, A no/B yes 10, both no 15.
+    # p_o = 0.7; p_e = 0.5*0.6 + 0.5*0.4 = 0.5; kappa = 0.4.
+    pairs = [("yes", "yes")] * 20 + [("yes", "no")] * 5 + [("no", "yes")] * 10 + [("no", "no")] * 15
+    assert cohen_kappa(pairs, ["yes", "no"]) == pytest.approx(0.4)
+
+
+def test_kappa_undefined_without_pairs_or_variation():
+    assert cohen_kappa([], ["a", "b"]) is None
+    assert cohen_kappa([("a", "a"), ("a", "a")], ["a", "b"]) is None

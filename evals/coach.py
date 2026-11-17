@@ -48,7 +48,7 @@ from app.pipelines.fit_analysis import requirement_label
 from app.schemas.interviews import AnswerEvaluation, GetRequirementArgs
 from evals.common import (
     DATA,
-    RESULTS,
+    DATA_VERSION,
     CachingEmbedder,
     EvalDataError,
     IngestedProfile,
@@ -61,6 +61,7 @@ from evals.common import (
     load_gold,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.fit import _make_embedder
 from evals.metrics import TagCase, percentile, score_direction, tag_scores
@@ -173,7 +174,7 @@ def main() -> None:
         print("\n--fake-llm: dry run, nothing written.")
         return
     if args.out is None:
-        args.out = RESULTS / f"coach_{evaluate_answer.VERSION.rsplit('.', 1)[-1]}.json"
+        args.out = results_path(f"coach_{evaluate_answer.VERSION.rsplit('.', 1)[-1]}.json")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {args.out}")
@@ -292,6 +293,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "answers_hash": hashlib.sha256(ANSWERS_FILE.read_bytes()).hexdigest()[:16],
         "prompt_version": evaluate_answer.VERSION,
         "config": {

@@ -203,3 +203,23 @@ def tag_scores(cases: Sequence[TagCase]) -> PRF:
     else:
         f1 = 2 * precision * recall / (precision + recall)
     return PRF(precision, recall, f1)
+
+
+# ---------------------------------------------------------------------------- judge
+
+
+def cohen_kappa(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> float | None:
+    """Cohen's κ between two raters over (a, b) pairs: (p_o - p_e) / (1 - p_e). None when it
+    is undefined: no pairs, or chance agreement is already 1 (both raters always use the same
+    single label)."""
+    n = len(pairs)
+    if n == 0:
+        return None
+    observed = sum(a == b for a, b in pairs) / n
+    expected = sum(
+        (sum(a == label for a, _ in pairs) / n) * (sum(b == label for _, b in pairs) / n)
+        for label in labels
+    )
+    if expected >= 1.0:
+        return None
+    return (observed - expected) / (1 - expected)
