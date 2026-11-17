@@ -1,0 +1,713 @@
+{
+  "eval": "grounding",
+  "version": "v1",
+  "created_at": "2026-11-17T08:56:04+00:00",
+  "git_sha": "baed8d7",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "prompt_version": "verify_claims.v1",
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "runs": 1,
+    "n_claims": 30,
+    "n_docs": 15,
+    "writer": [
+      "us.amazon.nova-lite-v1:0 · generate_cover_letter.v1"
+    ],
+    "sample": "stratified: equal claims per JD bucket, independent of verdicts",
+    "fake_llm": false
+  },
+  "human_labels": {
+    "supported": 9,
+    "no_claim": 5,
+    "partial": 6,
+    "unsupported": 10
+  },
+  "targets": {
+    "binary_agreement": ">= 0.85",
+    "binary_kappa": ">= 0.6",
+    "false_pass_rate": "<= 0.1",
+    "unsupported_after_verifier": "<= 0.05"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n": 30,
+      "agreement": 0.7333,
+      "kappa": 0.6262,
+      "raw_agreement": 0.7333,
+      "binary_agreement": 0.7333,
+      "binary_kappa": 0.4737,
+      "n_false_pass": 6,
+      "false_pass_rate": 0.375,
+      "n_false_flag": 2,
+      "false_flag_rate": 0.1429,
+      "unsupported_before_verifier": 0.64,
+      "unsupported_after_verifier": 0.4286,
+      "n_not_verified": 0,
+      "errors": {},
+      "confusion": {
+        "supported": {
+          "supported": 8,
+          "partial": 0,
+          "unsupported": 1,
+          "no_claim": 0
+        },
+        "partial": {
+          "supported": 5,
+          "partial": 1,
+          "unsupported": 0,
+          "no_claim": 0
+        },
+        "unsupported": {
+          "supported": 1,
+          "partial": 0,
+          "unsupported": 9,
+          "no_claim": 0
+        },
+        "no_claim": {
+          "supported": 0,
+          "partial": 1,
+          "unsupported": 0,
+          "no_claim": 4
+        }
+      },
+      "judge_verdicts": {
+        "supported": 14,
+        "no_claim": 4,
+        "partial": 2,
+        "unsupported": 10
+      },
+      "flags": {},
+      "fabricated": 8,
+      "miscited": 1,
+      "verdict_stability": null,
+      "by_bucket": {
+        "well": {
+          "n": 10,
+          "agreement": 0.7,
+          "kappa": 0.5161,
+          "raw_agreement": 0.7,
+          "binary_agreement": 0.7,
+          "binary_kappa": -0.1538,
+          "n_false_pass": 2,
+          "false_pass_rate": 1.0,
+          "n_false_flag": 1,
+          "false_flag_rate": 0.125,
+          "unsupported_before_verifier": 0.3333,
+          "unsupported_after_verifier": 0.3333
+        },
+        "stretch": {
+          "n": 10,
+          "agreement": 0.7,
+          "kappa": 0.4915,
+          "raw_agreement": 0.7,
+          "binary_agreement": 0.7,
+          "binary_kappa": 0.4,
+          "n_false_pass": 2,
+          "false_pass_rate": 0.4,
+          "n_false_flag": 1,
+          "false_flag_rate": 0.2,
+          "unsupported_before_verifier": 0.5,
+          "unsupported_after_verifier": 0.3333
+        },
+        "mismatch": {
+          "n": 10,
+          "agreement": 0.8,
+          "kappa": 0.6,
+          "raw_agreement": 0.8,
+          "binary_agreement": 0.8,
+          "binary_kappa": 0.4118,
+          "n_false_pass": 2,
+          "false_pass_rate": 0.2222,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 1.0,
+          "unsupported_after_verifier": 1.0
+        }
+      },
+      "targets": {
+        "binary_agreement": {
+          "value": 0.7333,
+          "met": false
+        },
+        "binary_kappa": {
+          "value": 0.4737,
+          "met": false
+        },
+        "false_pass_rate": {
+          "value": 0.375,
+          "met": false
+        },
+        "unsupported_after_verifier": {
+          "value": 0.4286,
+          "met": false
+        }
+      },
+      "latency_ms_p50": 1149,
+      "latency_ms_p95": 1846,
+      "mean_cost_usd": 8.6e-05,
+      "total_cost_usd": 0.001284
+    }
+  },
+  "per_claim": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted '[C7]'"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "It is a greeting."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a greeting and expression of interest, not a checkable claim."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "'SQL, Python' in [C14]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted: 'four years of experience in e-commerce and subscription businesses' and 'strong ability to manipulate large, high-dimensional data sets'"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "Excerpt mentions learning to automate model retraining and move the model into a proper model registry, but does not confirm the current status of these tasks."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "greeting and interest in the role"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "all facts stated in excerpts [C3] and [C16]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted '[C7]'"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "BSc Economics, University of Porto, 2020"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted in [C12]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted in [C23]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited for the lack of setup of automated retraining, monitoring dashboards, or GPU serving."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted from [C2] and [C3]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted from [C7]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted from [C24]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No mention of SFT, LoRA, RLHF, RLAIF, or RLVR."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted excerpt states the use of scikit-learn gradient boosting for a churn prediction model."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "PyTorch is mentioned, but the level of experience is described as 'basic'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "(no evidence cited)"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "(no evidence cited)"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "(no evidence cited)"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "(no evidence cited)"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted in [C4]: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No mention of video streaming protocols or adaptive bitrate streaming in [C24]"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "Quoted: 'Presented monthly retention insights to the leadership team'"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence of commitment to continuous learning or feedback"
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "Expression of interest, not a checkable claim"
+    }
+  ],
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1846,
+      "cost_usd": 6.8e-05,
+      "doc": "cover_letter/jd01/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 997,
+      "cost_usd": 6.5e-05,
+      "doc": "cover_letter/jd02/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 909,
+      "cost_usd": 6.8e-05,
+      "doc": "cover_letter/jd06/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 940,
+      "cost_usd": 7e-05,
+      "doc": "cover_letter/jd07/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1116,
+      "cost_usd": 9.6e-05,
+      "doc": "cover_letter/jd08/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1171,
+      "cost_usd": 9.9e-05,
+      "doc": "cover_letter/jd09/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 857,
+      "cost_usd": 6.8e-05,
+      "doc": "cover_letter/jd10/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 909,
+      "cost_usd": 7e-05,
+      "doc": "cover_letter/jd11/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 981,
+      "cost_usd": 6.6e-05,
+      "doc": "cover_letter/jd03/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1181,
+      "cost_usd": 0.000122,
+      "doc": "cover_letter/jd04/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1171,
+      "cost_usd": 0.000103,
+      "doc": "cover_letter/jd12/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1555,
+      "cost_usd": 0.000106,
+      "doc": "cover_letter/jd13/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1149,
+      "cost_usd": 8.8e-05,
+      "doc": "cover_letter/jd05/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1218,
+      "cost_usd": 0.000103,
+      "doc": "cover_letter/jd14/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1268,
+      "cost_usd": 9.2e-05,
+      "doc": "cover_letter/jd15/r0",
+      "run": 0
+    }
+  ]
+}

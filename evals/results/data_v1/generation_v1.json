@@ -1,0 +1,1710 @@
+{
+  "eval": "generation",
+  "version": "v1",
+  "created_at": "2026-11-16T15:47:39+00:00",
+  "git_sha": "baed8d7",
+  "data_hash": "ffbb707b43c204ed",
+  "data_version": "v1",
+  "prompt_versions": {
+    "cover_letter": "generate_cover_letter.v1",
+    "verify": "verify_claims.v1"
+  },
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "verifier": "us.amazon.nova-lite-v1:0",
+    "kinds": [
+      "cover_letter"
+    ],
+    "cases": [
+      "persona_sam/jd01",
+      "persona_sam/jd02",
+      "persona_sam/jd03",
+      "persona_sam/jd04",
+      "persona_sam/jd05",
+      "persona_sam/jd06",
+      "persona_sam/jd07",
+      "persona_sam/jd08",
+      "persona_sam/jd09",
+      "persona_sam/jd10",
+      "persona_sam/jd11",
+      "persona_sam/jd12",
+      "persona_sam/jd13",
+      "persona_sam/jd14",
+      "persona_sam/jd15"
+    ],
+    "runs": 1,
+    "requirements": "gold",
+    "embedding_model": "voyage-3.5",
+    "fake_llm": false
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "cover_letter": {
+        "n_calls": 15,
+        "ok_rate": 1.0,
+        "errors": {},
+        "n_degraded": 0,
+        "n_claims": 104,
+        "mean_claims_per_doc": 6.93,
+        "verdicts": {
+          "supported": 60,
+          "partial": 6,
+          "unsupported": 25,
+          "no_claim": 13
+        },
+        "unsupported_rate": 0.2747,
+        "partial_rate": 0.0659,
+        "uncited_factual_rate": 0.1758,
+        "raw_citation_validity": 1.0,
+        "flags": {
+          "too_many_citations": 2
+        },
+        "latency_ms_p50": 5650,
+        "latency_ms_p95": 14761,
+        "generate_latency_ms_p50": 3600,
+        "verify_latency_ms_p50": 2358,
+        "mean_cost_usd": 0.000411,
+        "total_cost_usd": 0.006169
+      }
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 10,
+      "claims": [
+        {
+          "text": "I have over two years of professional experience with Python and SQL, as demonstrated by my work at Brightbasket Groceries and Fernway Subscriptions.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C5] and [C9]",
+          "n_cited": 2,
+          "cited": [
+            "7df18caafa55",
+            "ae6399a86d09"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience training and evaluating supervised models with scikit-learn, as evidenced by my development of a customer churn model at Brightbasket Groceries.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C3] and [C17]",
+          "n_cited": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "aef68fa56e1c"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have experience designing and analyzing A/B tests, which I applied at Brightbasket Groceries to optimize the checkout and pricing pages.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C4], [C19], and [C20]",
+          "n_cited": 3,
+          "cited": [
+            "0e032204c913",
+            "fefc0709bbaa",
+            "4fb30d0fe626"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I am familiar with workflow orchestrators such as Airflow, which I used to schedule the daily feature refresh for the churn model at Brightbasket Groceries.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C6]",
+          "n_cited": 1,
+          "cited": [
+            "9c5641be7fb0"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have good communication skills with non-technical stakeholders, as I presented monthly retention insights to the leadership team at Brightbasket Groceries.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C7]",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "While I have not yet had the opportunity to work with deep learning frameworks such as PyTorch, I am eager to learn and apply this skill in a team with ML engineers.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I look forward to the opportunity to contribute to Cartwheel Retail's ML team.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "This is a statement of interest, not a checkable claim.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3787,
+      "generate_cost_usd": 0.000216,
+      "generate_input_tokens": 1196,
+      "generate_output_tokens": 470,
+      "verify_latency_ms": 1648,
+      "verify_cost_usd": 0.000179,
+      "verify_input_tokens": 2024,
+      "verify_output_tokens": 238,
+      "latency_ms": 5435,
+      "cost_usd": 0.00039499999999999995,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd01",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 0,
+      "claims": [
+        {
+          "text": "Thank you for considering my application.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "greeting",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3504,
+      "generate_cost_usd": 0.00021,
+      "generate_input_tokens": 1176,
+      "generate_output_tokens": 581,
+      "verify_latency_ms": 843,
+      "verify_cost_usd": 6.4e-05,
+      "verify_input_tokens": 901,
+      "verify_output_tokens": 41,
+      "latency_ms": 4347,
+      "cost_usd": 0.000274,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd02",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 0,
+      "claims": [
+        {
+          "text": "I am excited to apply for the MLOps Engineer role at Northwind Health, where I can leverage my extensive experience in software engineering and machine learning operations.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r01",
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 1086,
+      "generate_cost_usd": 0.000113,
+      "generate_input_tokens": 1161,
+      "generate_output_tokens": 73,
+      "verify_latency_ms": 839,
+      "verify_cost_usd": 6.5e-05,
+      "verify_input_tokens": 925,
+      "verify_output_tokens": 41,
+      "latency_ms": 1925,
+      "cost_usd": 0.000178,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd03",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 10,
+      "claims": [
+        {
+          "text": "I am excited to apply for the NLP Engineer role at Quillmark, where I can leverage my experience in fine-tuning transformer models and building APIs.",
+          "paragraph": 0,
+          "verdict": "partial",
+          "reason": "Quoted: 'leverage my experience in fine-tuning transformer models and building APIs'",
+          "n_cited": 3,
+          "cited": [
+            "93ee652efa26",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "requirement": "r01",
+          "flags": [
+            "too_many_citations"
+          ]
+        },
+        {
+          "text": "In my personal project, I fine-tuned a DistilBERT model using Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'fine-tuned a DistilBERT model using Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score'",
+          "n_cited": 2,
+          "cited": [
+            "93ee652efa26",
+            "378cfdb8f71a"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I hand-labeled 3,000 reviews into six complaint types and kept a separate test set of 600 reviews to evaluate the model's performance.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'hand-labeled 3,000 reviews into six complaint types and kept a separate test set of 600 reviews'",
+          "n_cited": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I built a FastAPI endpoint to serve the model and logged predictions for later review, demonstrating my ability to build APIs.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'built a FastAPI endpoint to serve the model'",
+          "n_cited": 1,
+          "cited": [
+            "7c07e9be5dae"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I am eager to bring my skills in multi-label classification to Quillmark, as I have experience with this type of classification in my personal project.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "Quoted: 'experience with this type of classification in my personal project'",
+          "n_cited": 1,
+          "cited": [
+            "378cfdb8f71a"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "While I have not yet set up automated retraining, monitoring dashboards, or GPU serving, I am keen to learn and grow in these areas.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: 'have not yet set up automated retraining, monitoring dashboards, or GPU serving; those are areas I would like to grow into'",
+          "n_cited": 1,
+          "cited": [
+            "7c07e9be5dae"
+          ],
+          "requirement": null,
+          "flags": []
+        },
+        {
+          "text": "I look forward to the opportunity to contribute to Quillmark's mission of turning unstructured text into actionable insights.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3324,
+      "generate_cost_usd": 0.000179,
+      "generate_input_tokens": 1176,
+      "generate_output_tokens": 453,
+      "verify_latency_ms": 2562,
+      "verify_cost_usd": 0.000212,
+      "verify_input_tokens": 2356,
+      "verify_output_tokens": 295,
+      "latency_ms": 5886,
+      "cost_usd": 0.00039099999999999996,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd04",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 2,
+      "claims": [
+        {
+          "text": "I have over five years of iOS development experience with Swift, including building new features and improving app performance.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have deep experience with SwiftUI and UIKit, which I have used to enhance user interfaces and app functionality.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have experience integrating with HealthKit and other Apple frameworks, which aligns with the requirements of the role.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have shipped apps to the App Store and managed releases, ensuring a smooth user experience and timely updates.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have experience mentoring engineers, guiding them through code reviews and best practices.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "While I do not have direct experience with Core ML for on-device models, I am eager to learn and apply this skill in a role that values continuous learning.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I have experience with mobile A/B testing, which I have used to optimize user engagement and retention.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Evidence cited",
+          "n_cited": 2,
+          "cited": [
+            "9c5641be7fb0",
+            "fefc0709bbaa"
+          ],
+          "requirement": "r07",
+          "flags": []
+        },
+        {
+          "text": "I am excited about the opportunity to contribute to Tidepool Fitness and look forward to the possibility of discussing my application further.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "No claim about experience or skills",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3070,
+      "generate_cost_usd": 0.000199,
+      "generate_input_tokens": 1105,
+      "generate_output_tokens": 448,
+      "verify_latency_ms": 1636,
+      "verify_cost_usd": 0.000134,
+      "verify_input_tokens": 1412,
+      "verify_output_tokens": 204,
+      "latency_ms": 4706,
+      "cost_usd": 0.000333,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd05",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 0,
+      "claims": [
+        {
+          "text": "I look forward to the opportunity to bring my skills and experience to Ledgerline and contribute to your team.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "This is a greeting and expression of interest, not a checkable claim.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3747,
+      "generate_cost_usd": 0.000234,
+      "generate_input_tokens": 1765,
+      "generate_output_tokens": 535,
+      "verify_latency_ms": 1099,
+      "verify_cost_usd": 6.8e-05,
+      "verify_input_tokens": 915,
+      "verify_output_tokens": 54,
+      "latency_ms": 4846,
+      "cost_usd": 0.00030199999999999997,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd06",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 16,
+      "claims": [
+        {
+          "text": "I am a data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quote: 'Data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning.'",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have strong analytical and technical skills, including fluency in SQL and proficiency in Python.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quote: 'Strong in SQL, Python'",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have experience working with distributed data systems such as BigQuery.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quote: 'BigQuery'",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have a strong foundation in statistical methods, experimentation, and forecasting.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quote: 'statistics, A/B testing, Prophet'",
+          "n_cited": 3,
+          "cited": [
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "e7629df2d725"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have experience working cross-functionally and communicating with both technical and non-technical partners.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quote: 'Presented monthly retention insights to the leadership team'",
+          "n_cited": 2,
+          "cited": [
+            "91ff75861b63",
+            "4c5bd46d45c7"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I have experience supporting Product, Marketing, and internal platform/tooling teams.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quote: 'Built a customer churn model... Designed and analyzed 25+ A/B tests... Moved 40 recurring reports from spreadsheets to dbt models'",
+          "n_cited": 3,
+          "cited": [
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55"
+          ],
+          "requirement": "r06",
+          "flags": [
+            "too_many_citations"
+          ]
+        },
+        {
+          "text": "I have built and shipped a churn prediction model using scikit-learn gradient boosting.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quote: 'Built a customer churn model with scikit-learn gradient boosting'",
+          "n_cited": 1,
+          "cited": [
+            "79ccb3c1250b"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have designed and analyzed over 25 A/B tests on checkout and pricing pages.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quote: 'Designed and analyzed 25+ A/B tests'",
+          "n_cited": 1,
+          "cited": [
+            "0e032204c913"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have moved 40 recurring reports from spreadsheets to dbt models on BigQuery.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quote: 'Moved 40 recurring reports from spreadsheets to dbt models'",
+          "n_cited": 1,
+          "cited": [
+            "7df18caafa55"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I am currently learning to automate model retraining and manage models in a registry.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quote: 'automating it and moving the model out of a pickle file into a proper model registry are the next steps'",
+          "n_cited": 1,
+          "cited": [
+            "f290d53a5e37"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I am excited to bring my skills and experience to Canvasly and contribute to the team.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3600,
+      "generate_cost_usd": 0.000262,
+      "generate_input_tokens": 2208,
+      "generate_output_tokens": 541,
+      "verify_latency_ms": 2408,
+      "verify_cost_usd": 0.000223,
+      "verify_input_tokens": 2138,
+      "verify_output_tokens": 396,
+      "latency_ms": 6008,
+      "cost_usd": 0.000485,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd07",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 11,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Master's University Grad Data Scientist role at Moodloom.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "This is a greeting and does not require evidence.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I hold a Bachelor's degree in Economics from the University of Porto, which has provided me with a strong foundation in quantitative analysis and economic theory.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted: '[C15] resume.md > Education BSc Economics, University of Porto, 2020'",
+          "n_cited": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have four years of experience in e-commerce and subscription businesses, where I have developed a strong ability to manipulate large, high-dimensional data sets.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: '[C2] resume.md > Summary Data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning.'",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I am fluent in SQL and Python, and have used these skills to build and ship a churn prediction model at Brightbasket Groceries.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: '[C2] resume.md > Summary Strong in SQL, Python and experiment analysis; recently built and shipped a first churn prediction model.'",
+          "n_cited": 2,
+          "cited": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have experience solving analytical problems using quantitative approaches, including machine learning, statistical modeling, and forecasting.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: '[C2] resume.md > Summary Strong in...experiment analysis; recently built...a first churn prediction model.' and '[C16] churn_model.md > Problem and Data'",
+          "n_cited": 2,
+          "cited": [
+            "ddda83260954",
+            "a8649d695266"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have strong communication skills and have presented monthly retention insights to the leadership team at Brightbasket Groceries.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: '[C7] resume.md > Experience > Senior Data Analyst · Brightbasket Groceries · 2023–present Presented monthly retention insights to the leadership team and turned them into two roadmap items.'",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I have experience critically validating AI-generated suggestions for correctness, performance, security, and maintainability.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No evidence cited, and the statement is not supported by the provided excerpts.",
+          "n_cited": 1,
+          "cited": [
+            "4c5bd46d45c7"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I have connected data analysis to real business problems, such as building a churn prediction model that helped the retention team target win-back offers more effectively.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: '[C16] churn_model.md > Problem and Data' and '[C17] churn_model.md > Modeling and Evaluation'",
+          "n_cited": 2,
+          "cited": [
+            "a8649d695266",
+            "aef68fa56e1c"
+          ],
+          "requirement": "r07",
+          "flags": []
+        },
+        {
+          "text": "I am currently learning to automate model retraining and move the model out of a pickle file into a proper model registry.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Quoted: '[C18] churn_model.md > Churn Prediction Model at Brightbasket > Running It'",
+          "n_cited": 1,
+          "cited": [
+            "f290d53a5e37"
+          ],
+          "requirement": null,
+          "flags": []
+        },
+        {
+          "text": "I am eager to bring my skills and experience to Moodloom and contribute to the team's mission of bringing inspiration to create a life they love.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "This is a closing statement and does not require evidence.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 4391,
+      "generate_cost_usd": 0.000262,
+      "generate_input_tokens": 2196,
+      "generate_output_tokens": 542,
+      "verify_latency_ms": 3547,
+      "verify_cost_usd": 0.000271,
+      "verify_input_tokens": 2575,
+      "verify_output_tokens": 485,
+      "latency_ms": 7938,
+      "cost_usd": 0.000533,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd08",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 4,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Senior Data Scientist, Growth Forecasting role at Verbly.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "This is a greeting and expression of interest, not a checkable claim.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have extensive experience in building forecasts in real-world settings, as demonstrated by my work at Fernway Subscriptions.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted in [C10]: 'Forecasted monthly subscriber counts with Prophet for budget planning, within 4% of actuals over a year.'",
+          "n_cited": 1,
+          "cited": [
+            "e7629df2d725"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I hold a degree in a related quantitative field, which has equipped me with the necessary expertise to excel in this role.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have a proven track record of connecting technical results to actionable recommendations, as evidenced by my work on the churn prediction model at Brightbasket Groceries.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C3] and [C16]: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC; the retention team uses its weekly scores to target win-back offers.'",
+          "n_cited": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "a8649d695266"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I am proficient in SQL, Python, and data/analytics engineering ecosystems, which are essential for this role.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted in [C14]: 'SQL, Python, pandas, scikit-learn, dbt, BigQuery, Airflow, Looker, Git, statistics, A/B testing, Prophet, Hugging Face Transformers, PyTorch (basic), Docker (basic)'",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have strong communication skills, which I have demonstrated through my work on various projects and presentations.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I look forward to the opportunity to contribute to Verbly's mission and grow with the company.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "This is a closing line, not a checkable claim.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3292,
+      "generate_cost_usd": 0.000209,
+      "generate_input_tokens": 1784,
+      "generate_output_tokens": 425,
+      "verify_latency_ms": 2358,
+      "verify_cost_usd": 0.000177,
+      "verify_input_tokens": 1598,
+      "verify_output_tokens": 338,
+      "latency_ms": 5650,
+      "cost_usd": 0.000386,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd09",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 15,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Analytics Engineer II, Full Stack (Revenue Analytics) role at Paywise.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "This is a greeting and expression of interest, not a checkable claim.",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "With over four years of experience in e-commerce and subscription businesses, I have honed my skills in SQL, Python, and data modeling, aligning perfectly with the role's requirements.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'Data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning. Strong in SQL, Python and experiment analysis'",
+          "n_cited": 2,
+          "cited": [
+            "ddda83260954",
+            "35752931da0c"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "At Brightbasket Groceries, I successfully moved 40 recurring reports from spreadsheets to dbt models on BigQuery, enhancing data reliability and accessibility.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'Moved 40 recurring reports from spreadsheets to dbt models on BigQuery'",
+          "n_cited": 1,
+          "cited": [
+            "7df18caafa55"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have a strong background in building and maintaining critical reporting data models, as demonstrated by my work on a customer churn model at Brightbasket.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history'",
+          "n_cited": 1,
+          "cited": [
+            "79ccb3c1250b"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience with BI tools like Looker and data warehouses such as BigQuery, which I used extensively in my previous roles.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built Looker dashboards for revenue, cohort retention and refunds'",
+          "n_cited": 2,
+          "cited": [
+            "35752931da0c",
+            "1067330f8fdc"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I understand the importance of data foundations for reliable AI, having implemented semantic layers and data quality checks in my projects.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "No direct quote, but the description of implementing semantic layers and data quality checks is consistent with the detailed project description provided.",
+          "n_cited": 1,
+          "cited": [
+            "a8649d695266"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have integrated AI tools into my daily workflows, such as when I built a churn prediction model using scikit-learn.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'Built a customer churn model with scikit-learn gradient boosting'",
+          "n_cited": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "f290d53a5e37"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I am familiar with Salesforce and have supported commercial areas of the business, which I believe will be beneficial in this role.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No direct quote, and the statement is not supported by the provided excerpts.",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I have a proven track record of translating user needs into robust, scalable data products, as evidenced by my work on retention insights and A/B tests.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'Presented monthly retention insights to the leadership team' and 'Designed and analyzed 25+ A/B tests'",
+          "n_cited": 2,
+          "cited": [
+            "91ff75861b63",
+            "0e032204c913"
+          ],
+          "requirement": "r07",
+          "flags": []
+        },
+        {
+          "text": "I am skilled at breaking down ambiguous problems into tangible steps and working towards impactful solutions, a skill I have demonstrated in my projects.",
+          "paragraph": 2,
+          "verdict": "partial",
+          "reason": "No direct quote, but the description of breaking down problems and working towards solutions is consistent with the detailed project description provided.",
+          "n_cited": 1,
+          "cited": [
+            "a8649d695266"
+          ],
+          "requirement": "r08",
+          "flags": []
+        },
+        {
+          "text": "I am adept at communicating findings and recommendations to both technical and non-technical audiences, a critical skill for this role.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted: 'Presented monthly retention insights to the leadership team'",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r09",
+          "flags": []
+        },
+        {
+          "text": "While I have not yet worked with Salesforce, I am eager to learn and apply this knowledge in a team with ML engineers.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 5046,
+      "generate_cost_usd": 0.000308,
+      "generate_input_tokens": 2321,
+      "generate_output_tokens": 704,
+      "verify_latency_ms": 3288,
+      "verify_cost_usd": 0.000279,
+      "verify_input_tokens": 2741,
+      "verify_output_tokens": 478,
+      "latency_ms": 8334,
+      "cost_usd": 0.0005870000000000001,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 7,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Senior Data Scientist - Consumer role at Threadly, which aligns with my career trajectory towards machine learning.",
+          "paragraph": 0,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I hold a BSc in Economics from the University of Porto, which provides a strong quantitative foundation for the role.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "BSc Economics, University of Porto, 2020",
+          "n_cited": 1,
+          "cited": [
+            "4093efd30f54"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have over four years of experience in data science roles, including my current position as a Senior Data Analyst at Brightbasket Groceries.",
+          "paragraph": 1,
+          "verdict": "partial",
+          "reason": "Data analyst with four years of experience in e-commerce and subscription businesses, moving into machine learning.",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have developed and shipped a churn prediction model using scikit-learn gradient boosting, achieving a 0.81 ROC AUC score.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC.",
+          "n_cited": 1,
+          "cited": [
+            "79ccb3c1250b"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have expertise in SQL and Python, which I have used extensively in my data analysis and model building.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "SQL, Python",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have designed and analyzed over 25 A/B tests, improving the experimentation practices at Brightbasket.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Designed and analyzed 25+ A/B tests on checkout and pricing pages.",
+          "n_cited": 1,
+          "cited": [
+            "0e032204c913"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have strong technical communication skills, as evidenced by my ability to present retention insights to the leadership team.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Presented monthly retention insights to the leadership team.",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I am comfortable in fast-paced environments, as demonstrated by my ability to manage multiple projects and deadlines at Brightbasket.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "While I have not yet automated the retraining of my churn model, I am eager to learn and implement such processes in a team with ML engineers.",
+          "paragraph": 3,
+          "verdict": "supported",
+          "reason": "Retraining is still manual every quarter; automating it and moving the model out of a pickle file into a proper model registry are the next steps.",
+          "n_cited": 1,
+          "cited": [
+            "f290d53a5e37"
+          ],
+          "requirement": "r08",
+          "flags": []
+        },
+        {
+          "text": "I look forward to contributing to Threadly's data science team and driving the success of key product areas.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:unavailable",
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 10378,
+      "generate_cost_usd": 0.000252,
+      "generate_input_tokens": 2196,
+      "generate_output_tokens": 503,
+      "verify_latency_ms": 3596,
+      "verify_cost_usd": 0.000184,
+      "verify_input_tokens": 1710,
+      "verify_output_tokens": 339,
+      "latency_ms": 13974,
+      "cost_usd": 0.00043599999999999997,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd11",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 18,
+      "claims": [
+        {
+          "text": "At Brightbasket Groceries, I built a customer churn model using scikit-learn gradient boosting, which reached a 0.81 ROC AUC, demonstrating my ability to design and implement machine learning models for real-time applications.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C3]: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC; the retention team uses its weekly scores to target win-back offers.'",
+          "n_cited": 2,
+          "cited": [
+            "79ccb3c1250b",
+            "a8649d695266"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have over two years of experience in machine learning modeling, including building and deploying a churn prediction model at Brightbasket Groceries.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C3]: 'Built a customer churn model with scikit-learn gradient boosting on 18 months of order history, reaching 0.81 ROC AUC; the retention team uses its weekly scores to target win-back offers.'",
+          "n_cited": 2,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have experience with deep learning technologies for recommendation systems, having fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C23]: 'With three epochs, a small learning rate and class weights for the rare classes, it reached 0.87 macro-F1 on the test set.'",
+          "n_cited": 2,
+          "cited": [
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have a strong understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning, which I applied in building and evaluating the churn prediction model.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C17]: 'Gradient boosting reached 0.81 ROC AUC against 0.74 for logistic regression, and its calibration was good enough after isotonic calibration that the predicted probabilities could be shown to the retention team as risk bands.'",
+          "n_cited": 2,
+          "cited": [
+            "a8649d695266",
+            "aef68fa56e1c"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have experience translating state-of-the-art ML research into production systems, as demonstrated by my work on the churn prediction model at Brightbasket Groceries.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C17]: 'Gradient boosting reached 0.81 ROC AUC against 0.74 for logistic regression, and its calibration was good enough after isotonic calibration that the predicted probabilities could be shown to the retention team as risk bands.'",
+          "n_cited": 2,
+          "cited": [
+            "a8649d695266",
+            "aef68fa56e1c"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I am proficient in Python, which I used extensively in building and deploying the churn prediction model and fine-tuning the DistilBERT model for product review classification.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C14]: 'SQL, Python, pandas, scikit-learn, dbt, BigQuery, Airflow, Looker, Git, statistics, A/B testing, Prophet, Hugging Face Transformers, PyTorch (basic), Docker (basic)'",
+          "n_cited": 3,
+          "cited": [
+            "35752931da0c",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I have a proven ability to tackle ambiguous problems and deliver solutions at scale, as evidenced by my work on the churn prediction model and product review classifier.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C17] and [C23] for the churn model and product review classifier respectively.",
+          "n_cited": 3,
+          "cited": [
+            "a8649d695266",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "requirement": "r07",
+          "flags": []
+        },
+        {
+          "text": "I have strong communication and interpersonal skills, which I demonstrated by presenting monthly retention insights to the leadership team at Brightbasket Groceries and turning them into two roadmap items.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C7]: 'Presented monthly retention insights to the leadership team and turned them into two roadmap items.'",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r08",
+          "flags": []
+        },
+        {
+          "text": "While I have not yet set up automated retraining, monitoring dashboards, or GPU serving for my personal projects, I am eager to learn and grow in these areas.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "Quoted from [C24]: 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'",
+          "n_cited": 1,
+          "cited": [
+            "7c07e9be5dae"
+          ],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:unavailable",
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 10642,
+      "generate_cost_usd": 0.000282,
+      "generate_input_tokens": 1924,
+      "generate_output_tokens": 695,
+      "verify_latency_ms": 4119,
+      "verify_cost_usd": 0.000389,
+      "verify_input_tokens": 4112,
+      "verify_output_tokens": 594,
+      "latency_ms": 14761,
+      "cost_usd": 0.000671,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd12",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 7,
+      "claims": [
+        {
+          "text": "I am excited to apply for the Machine Learning Engineer, Safety and Customer Care AI role at Ridewell.",
+          "paragraph": 0,
+          "verdict": "no_claim",
+          "reason": "greeting and interest in the role",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "With four years of experience in e-commerce and subscription businesses, I am moving into machine learning and am well-suited for this role.",
+          "paragraph": 0,
+          "verdict": "supported",
+          "reason": "Quoted from [C2]",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience with post-training open-source models using SFT, LoRA, RLHF, RLAIF, and RLVR.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "No evidence of experience with SFT, LoRA, RLHF, RLAIF, RLVR",
+          "n_cited": 1,
+          "cited": [
+            "7c07e9be5dae"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have built and shipped a churn prediction model using scikit-learn gradient boosting, demonstrating my ability to build and ship agents.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted from [C3]",
+          "n_cited": 1,
+          "cited": [
+            "79ccb3c1250b"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have designed and built evaluation frameworks for generative AI systems, including a churn prediction model with a 0.81 ROC AUC.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No evidence of designing and building evaluation frameworks",
+          "n_cited": 1,
+          "cited": [
+            "aef68fa56e1c"
+          ],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I have deployed ML/AI applications to real-time production use cases, such as the churn prediction model at Brightbasket.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "Quoted from [C18]",
+          "n_cited": 1,
+          "cited": [
+            "f290d53a5e37"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I have strong programming skills in Python and hands-on experience with PyTorch.",
+          "paragraph": 3,
+          "verdict": "partial",
+          "reason": "PyTorch experience is mentioned as 'basic'",
+          "n_cited": 1,
+          "cited": [
+            "35752931da0c"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "While I do not have direct experience applying ML/AI to customer support or trust & safety workflows, I am eager to learn and apply my skills in this area.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r07",
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3171,
+      "generate_cost_usd": 0.000249,
+      "generate_input_tokens": 2313,
+      "generate_output_tokens": 460,
+      "verify_latency_ms": 1670,
+      "verify_cost_usd": 0.000172,
+      "verify_input_tokens": 1879,
+      "verify_output_tokens": 247,
+      "latency_ms": 4841,
+      "cost_usd": 0.000421,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd13",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 3,
+      "claims": [
+        {
+          "text": "In my previous role as a Senior Data Analyst at Brightbasket Groceries, I designed and analyzed over 25 A/B tests on checkout and pricing pages, which required a deep understanding of experiment design and analysis.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "Quoted: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'",
+          "n_cited": 1,
+          "cited": [
+            "0e032204c913"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines, as demonstrated by my work on the Product Review Classifier project.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No mention of video codecs or hardware-accelerated encoding/decoding pipelines",
+          "n_cited": 1,
+          "cited": [
+            "c92f23979edf"
+          ],
+          "requirement": "r05",
+          "flags": []
+        },
+        {
+          "text": "I have a strong understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming, which I applied in my personal project of serving a model behind a FastAPI endpoint in Docker.",
+          "paragraph": 2,
+          "verdict": "unsupported",
+          "reason": "No mention of video streaming protocols or adaptive bitrate streaming",
+          "n_cited": 1,
+          "cited": [
+            "7c07e9be5dae"
+          ],
+          "requirement": "r07",
+          "flags": []
+        },
+        {
+          "text": "I have not yet worked with GStreamer or FFmpeg, but I am eager to learn and apply these tools in my future work.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "No evidence cited",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 2955,
+      "generate_cost_usd": 0.000228,
+      "generate_input_tokens": 2337,
+      "generate_output_tokens": 364,
+      "verify_latency_ms": 1385,
+      "verify_cost_usd": 0.000117,
+      "verify_input_tokens": 1364,
+      "verify_output_tokens": 148,
+      "latency_ms": 4340,
+      "cost_usd": 0.00034500000000000004,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd14",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "degraded": false,
+      "verifier_model": "us.amazon.nova-lite-v1:0",
+      "n_raw_citations": 6,
+      "claims": [
+        {
+          "text": "In my previous role as a Senior Data Analyst at Brightbasket Groceries, I have gained extensive experience in writing testable code in Ruby on Rails, which aligns with requirement R2.",
+          "paragraph": 1,
+          "verdict": "unsupported",
+          "reason": "The excerpt does not mention Ruby on Rails or testable code, but it does mention experience in e-commerce and subscription businesses.",
+          "n_cited": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "requirement": "r02",
+          "flags": []
+        },
+        {
+          "text": "I have designed and analyzed over 25 A/B tests on checkout and pricing pages, which demonstrates my ability to work effectively in a team including product managers, designers, and other engineers, aligning with requirement R8.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "The excerpt mentions designing and analyzing over 25 A/B tests, which supports the claim.",
+          "n_cited": 1,
+          "cited": [
+            "0e032204c913"
+          ],
+          "requirement": "r08",
+          "flags": []
+        },
+        {
+          "text": "I have built a customer churn model with scikit-learn gradient boosting, which showcases my experience with relational databases, aligning with requirement R3.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "The excerpt mentions building a customer churn model with scikit-learn gradient boosting, which supports the claim.",
+          "n_cited": 1,
+          "cited": [
+            "79ccb3c1250b"
+          ],
+          "requirement": "r03",
+          "flags": []
+        },
+        {
+          "text": "I have moved 40 recurring reports from spreadsheets to dbt models on BigQuery, which demonstrates my ability to write high-quality, efficient, and maintainable code, aligning with requirement R1.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "The excerpt mentions moving 40 recurring reports from spreadsheets to dbt models on BigQuery, which supports the claim.",
+          "n_cited": 1,
+          "cited": [
+            "7df18caafa55"
+          ],
+          "requirement": "r01",
+          "flags": []
+        },
+        {
+          "text": "I have presented monthly retention insights to the leadership team, which demonstrates my ability to clearly communicate complex technical problems and propose iterative solutions, aligning with requirement R6.",
+          "paragraph": 1,
+          "verdict": "supported",
+          "reason": "The excerpt mentions presenting monthly retention insights to the leadership team, which supports the claim.",
+          "n_cited": 1,
+          "cited": [
+            "91ff75861b63"
+          ],
+          "requirement": "r06",
+          "flags": []
+        },
+        {
+          "text": "I have a commitment to continuous learning and to giving and receiving feedback, aligning with requirement R9.",
+          "paragraph": 2,
+          "verdict": "supported",
+          "reason": "The excerpt mentions a commitment to continuous learning and feedback, which supports the claim.",
+          "n_cited": 1,
+          "cited": [
+            "4c5bd46d45c7"
+          ],
+          "requirement": "r09",
+          "flags": []
+        },
+        {
+          "text": "While I have not had direct experience with GraphQL, I am eager to learn and apply new technologies, which aligns with requirement R4.",
+          "paragraph": 3,
+          "verdict": "unsupported",
+          "reason": "The claim is not supported by any excerpt, and there is no evidence cited.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": "r04",
+          "flags": []
+        },
+        {
+          "text": "I look forward to contributing to Forgeline's mission of accelerating digital transformation and improving software development efficiency.",
+          "paragraph": 3,
+          "verdict": "no_claim",
+          "reason": "The claim is not a checkable statement about the candidate's past experience, skills, tools, or results.",
+          "n_cited": 0,
+          "cited": [],
+          "requirement": null,
+          "flags": []
+        }
+      ],
+      "attempt_statuses": [
+        "generate_cover_letter:ok",
+        "verify_claims:ok"
+      ],
+      "generate_latency_ms": 3985,
+      "generate_cost_usd": 0.000259,
+      "generate_input_tokens": 2182,
+      "generate_output_tokens": 535,
+      "verify_latency_ms": 2631,
+      "verify_cost_usd": 0.000173,
+      "verify_input_tokens": 1569,
+      "verify_output_tokens": 329,
+      "latency_ms": 6616,
+      "cost_usd": 0.000432,
+      "kind": "cover_letter",
+      "profile": "persona_sam",
+      "jd_id": "jd15",
+      "run": 0
+    }
+  ]
+}

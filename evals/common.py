@@ -44,7 +44,15 @@ ALEMBIC_INI = EVALS.parent / "backend" / "alembic.ini"
 PROFILE_DIRS = (DATA / "profiles", PRIVATE / "profiles")
 GOLD_FILES = (DATA / "gold" / "retrieval.csv", PRIVATE / "gold" / "retrieval.csv")
 REQUIREMENTS_FILE = DATA / "gold" / "requirements.csv"
+CLAIMS_FILE = DATA / "gold" / "claims.csv"
+ANSWERS_FILE = DATA / "interview_answers.json"
 JDS_FILE = DATA / "jds.json"
+
+# The frozen eval set. Any edit to a committed data file changes `committed_data_hash()` and
+# fails `evals/tests/test_data.py` until both constants are bumped and the change is noted in
+# the README results log (results on different data aren't comparable).
+DATA_VERSION = "v1"
+FROZEN_DATA_HASH = "ba18eb8ccc781ca3"  # data v1, frozen 2026-11-17
 
 RESUME_SUFFIXES = (".md", ".docx", ".pdf")
 # One source of truth: the API/LLM schemas.
@@ -53,6 +61,11 @@ CATEGORIES = get_args(Category)
 LEVELS = get_args(MatchLevel)
 Bucket = Literal["well", "stretch", "mismatch"]
 BUCKETS = ("well", "stretch", "mismatch")
+# Human claim labels: `label` uses the verifier's verdicts (judged against the claim's own
+# cited excerpts, the verifier's task); `in_profile` is judged against the whole profile.
+CLAIM_LABELS = ("supported", "partial", "unsupported", "no_claim")
+IN_PROFILE = ("yes", "partly", "no", "na")
+_CHUNK_KEY = re.compile(r"^[0-9a-f]{12}$")
 # Fixed namespace so each profile maps to the same user id on every run.
 USER_NAMESPACE = uuid.UUID("5b0f5d0e-6c1a-4d43-9a4e-2f5f1c1e7d10")
 
@@ -92,6 +105,26 @@ class GoldRow:
     # Gold fit level (strong/partial/none) for the fit eval.
     level: str
     gold_keys: tuple[str, ...]
+    notes: str
+
+
+@dataclass(frozen=True)
+class GoldClaim:
+    claim_id: str
+    profile: str
+    jd_id: str
+    bucket: str
+    # Source document, e.g. "cover_letter/jd07/r0": claims from one letter are verified in
+    # one call, as in production.
+    doc: str
+    paragraph: int
+    text: str
+    requirement: str | None  # gold req_id, or None
+    evidence_keys: tuple[str, ...]
+    writer_model: str
+    writer_prompt_version: str
+    label: str
+    in_profile: str
     notes: str
 
 
@@ -174,6 +207,73 @@ def load_gold(requirements: dict[tuple[str, str], Requirement]) -> list[GoldRow]
     return rows
 
 
+def load_claims(
+    jds: dict[str, JD],
+    requirements: dict[tuple[str, str], Requirement],
+    *,
+    require_labels: bool = True,
+) -> list[GoldClaim]:
+    """The frozen, hand-labeled claim sample (judge calibration). Empty if the file is
+    missing. `require_labels=False` accepts the unlabeled sheet the sampler writes."""
+    if not CLAIMS_FILE.is_file():
+        return []
+    claims: list[GoldClaim] = []
+    seen: set[str] = set()
+    for line, raw in _read_csv(CLAIMS_FILE):
+        where = f"{CLAIMS_FILE.name}:{line}"
+
+        def get(key: str, raw: dict[str, str] = raw) -> str:
+            return (raw.get(key) or "").strip()
+
+        try:
+            paragraph = int(get("paragraph") or 0)
+        except ValueError as exc:
+            raise EvalDataError(f"{where}: paragraph must be an integer") from exc
+        claim = GoldClaim(
+            claim_id=get("claim_id"),
+            profile=get("profile"),
+            jd_id=get("jd_id"),
+            bucket=get("bucket"),
+            doc=get("doc"),
+            paragraph=paragraph,
+            text=get("text"),
+            requirement=get("requirement") or None,
+            evidence_keys=tuple(k.strip() for k in get("evidence_keys").split(";") if k.strip()),
+            writer_model=get("writer_model"),
+            writer_prompt_version=get("writer_prompt_version"),
+            label=get("label"),
+            in_profile=get("in_profile"),
+            notes=get("notes"),
+        )
+        if not claim.claim_id or claim.claim_id in seen:
+            raise EvalDataError(f"{where}: missing or duplicate claim_id {claim.claim_id!r}")
+        seen.add(claim.claim_id)
+        if claim.jd_id not in jds:
+            raise EvalDataError(f"{where}: unknown jd_id {claim.jd_id}")
+        if claim.bucket != jds[claim.jd_id].bucket:
+            raise EvalDataError(f"{where}: bucket {claim.bucket!r} != jds.json's")
+        if claim.requirement and (claim.jd_id, claim.requirement) not in requirements:
+            raise EvalDataError(f"{where}: unknown requirement {claim.jd_id}/{claim.requirement}")
+        if bad := [k for k in claim.evidence_keys if not _CHUNK_KEY.match(k)]:
+            raise EvalDataError(f"{where}: malformed chunk keys {bad}")
+        if not claim.text or not claim.doc:
+            raise EvalDataError(f"{where}: text and doc are required")
+        for field_, allowed in (("label", CLAIM_LABELS), ("in_profile", IN_PROFILE)):
+            value = getattr(claim, field_)
+            if value and value not in allowed:
+                raise EvalDataError(f"{where}: {field_} must be one of {allowed}")
+            if require_labels and not value:
+                raise EvalDataError(f"{where}: {field_} isn't labeled yet")
+        if (
+            claim.label
+            and claim.in_profile
+            and (claim.label == "no_claim") != (claim.in_profile == "na")
+        ):
+            raise EvalDataError(f"{where}: in_profile is 'na' if and only if label is 'no_claim'")
+        claims.append(claim)
+    return claims
+
+
 def find_profiles(names: Sequence[str] | None = None) -> list[Profile]:
     """Profiles present on disk. The private (real) profile is absent in a fresh clone."""
     found: dict[str, Profile] = {}
@@ -192,14 +292,44 @@ def find_profiles(names: Sequence[str] | None = None) -> list[Profile]:
     return list(found.values())
 
 
-def data_hash() -> str:
-    """Fingerprint of the labels, so results can be traced to the data they came from."""
+def committed_data_files() -> list[Path]:
+    """Every committed file the evals read: JDs, labels, coach answers, persona profiles.
+    (`data/chunks/` is derived from the profiles, so it's checked by the data test instead.)"""
+    files = [
+        JDS_FILE,
+        *sorted((DATA / "jds").glob("*.md")),
+        *sorted((DATA / "gold").glob("*.csv")),
+        ANSWERS_FILE,
+        *sorted(p for p in (DATA / "profiles").rglob("*") if p.is_file()),
+    ]
+    return [p for p in files if p.is_file()]
+
+
+def _hash_files(paths: Sequence[Path]) -> str:
     digest = hashlib.sha256()
-    for path in (JDS_FILE, REQUIREMENTS_FILE, *GOLD_FILES):
-        if path.is_file():
-            digest.update(path.name.encode())
-            digest.update(path.read_bytes())
+    for path in paths:
+        digest.update(path.relative_to(DATA).as_posix().encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
     return digest.hexdigest()[:16]
+
+
+def committed_data_hash() -> str:
+    """Fingerprint of the committed eval data (what `FROZEN_DATA_HASH` freezes)."""
+    return _hash_files(committed_data_files())
+
+
+def data_hash() -> str:
+    """Fingerprint of everything the evals read, private labels included when present, so
+    results can be traced to the data they came from."""
+    private = [p for p in GOLD_FILES[1:] if p.is_file()]
+    return _hash_files([*committed_data_files(), *private])
+
+
+def results_path(name: str) -> Path:
+    """Default output path: results on different data versions never overwrite each other
+    (the top-level `results/*.json` files are the v0 record)."""
+    return RESULTS / f"data_{DATA_VERSION}" / name
 
 
 def git_sha() -> str | None:
@@ -230,6 +360,29 @@ def _read_csv(path: Path) -> Iterator[tuple[int, dict[str, str]]]:
 def chunk_key(filename: str, section: str, text_: str) -> str:
     """Stable id for a chunk across databases and re-ingests (DB ids are neither)."""
     return hashlib.sha256(f"{filename}\n{section}\n{text_}".encode()).hexdigest()[:12]
+
+
+def profile_chunk_keys(profile: Profile) -> list[dict]:
+    """The profile's chunks as the app's parser and chunker produce them, without a database:
+    the same keys `ingest_profile` computes (export rows minus `ordinal`'s DB meaning)."""
+    from app.ingestion.chunker import chunk_document
+    from app.ingestion.parsers import parse
+
+    rows: list[dict] = []
+    for kind, path in profile.files():
+        parsed = parse(path.name, path.read_bytes())
+        for draft in chunk_document(parsed, kind, fallback_section=path.stem):
+            rows.append(
+                {
+                    "key": chunk_key(path.name, draft.section, draft.text),
+                    "filename": path.name,
+                    "kind": kind,
+                    "section": draft.section,
+                    "ordinal": draft.ordinal,
+                    "text": draft.text,
+                }
+            )
+    return rows
 
 
 @dataclass(frozen=True)

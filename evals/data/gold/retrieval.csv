@@ -37,3 +37,86 @@ persona_sam,jd05,r04,none,,gap
 persona_sam,jd05,r05,none,,gap
 persona_sam,jd05,r06,none,,gap
 persona_sam,jd05,r07,partial,fefc0709bbaa;0e032204c913,"partial: A/B tests incl. mobile app, not mobile-specific"
+persona_sam,jd06,r01,partial,ddda83260954,partial: four years as a data analyst; ML work only in the current role
+persona_sam,jd06,r02,strong,79ccb3c1250b;a8649d695266;aef68fa56e1c;f290d53a5e37;9c5641be7fb0,
+persona_sam,jd06,r03,strong,35752931da0c;79ccb3c1250b;93ee652efa26,
+persona_sam,jd06,r04,strong,0e032204c913;fefc0709bbaa;4fb30d0fe626,
+persona_sam,jd06,r05,partial,aadd734eb42e;7c07e9be5dae;f290d53a5e37,"partial: one FastAPI endpoint in a personal project; at work batch scoring, not a service"
+persona_sam,jd06,r06,strong,91ff75861b63;aef68fa56e1c,
+persona_sam,jd06,r07,none,,gap
+persona_sam,jd06,r08,none,,"gap: BSc only, no publications"
+persona_sam,jd06,r09,partial,79ccb3c1250b;aef68fa56e1c,partial: churn scores drive offers to customers; no fraud/AML/credit
+persona_sam,jd06,r10,none,,"gap: payments data at a subscription company, not fintech"
+persona_sam,jd07,r01,strong,ddda83260954,
+persona_sam,jd07,r02,strong,35752931da0c;ae6399a86d09;9ec4ff1dd1c1,
+persona_sam,jd07,r03,strong,7df18caafa55;a8649d695266;35752931da0c,BigQuery counts as a distributed data system
+persona_sam,jd07,r04,strong,0e032204c913;fefc0709bbaa;e7629df2d725,
+persona_sam,jd07,r05,strong,91ff75861b63;1067330f8fdc,
+persona_sam,jd07,r06,strong,1067330f8fdc;0e032204c913;e7629df2d725,"finance (dashboards, budget forecast) and product (checkout tests)"
+persona_sam,jd07,r07,none,,gap
+persona_sam,jd08,r01,none,,"gap: BSc Economics, no master's"
+persona_sam,jd08,r02,strong,a8649d695266,
+persona_sam,jd08,r03,strong,35752931da0c;ae6399a86d09,2.4M customer-week rows
+persona_sam,jd08,r04,strong,79ccb3c1250b;aef68fa56e1c;e7629df2d725,
+persona_sam,jd08,r05,strong,91ff75861b63;aef68fa56e1c,
+persona_sam,jd08,r06,none,,gap
+persona_sam,jd08,r07,strong,91ff75861b63;aef68fa56e1c;4fb30d0fe626,
+persona_sam,jd09,r01,strong,e7629df2d725,
+persona_sam,jd09,r02,partial,4093efd30f54,partial: BSc Economics plus online ML coursework; no graduate degree
+persona_sam,jd09,r03,strong,91ff75861b63;4fb30d0fe626;aef68fa56e1c,
+persona_sam,jd09,r04,partial,35752931da0c;7df18caafa55,"partial: SQL, Python and dbt; no AI analysis tools"
+persona_sam,jd09,r05,strong,91ff75861b63;0e032204c913,monthly leadership presentations; wrote the team's testing guide
+persona_sam,jd09,r06,partial,e7629df2d725;ddda83260954,"partial: subscriber forecasting at subscription/e-commerce companies, not high-growth consumer tech"
+persona_sam,jd09,r07,none,,gap
+persona_sam,jd09,r08,none,,gap
+persona_sam,jd10,r01,strong,ddda83260954;1067330f8fdc;7df18caafa55,
+persona_sam,jd10,r02,strong,7df18caafa55;1067330f8fdc;35752931da0c;a8649d695266,
+persona_sam,jd10,r03,partial,1067330f8fdc;7df18caafa55;35752931da0c,partial: Looker and BigQuery; no Databricks or Snowflake
+persona_sam,jd10,r04,partial,7df18caafa55;a8649d695266;fefc0709bbaa,"partial: dbt data-quality and leakage tests, metric definitions in test plans; no semantic layer"
+persona_sam,jd10,r05,none,,gap
+persona_sam,jd10,r06,none,,gap
+persona_sam,jd10,r07,strong,1067330f8fdc;7df18caafa55,
+persona_sam,jd10,r08,strong,a8649d695266;fefc0709bbaa,
+persona_sam,jd10,r09,strong,91ff75861b63,
+persona_sam,jd11,r01,none,,gap: BSc only
+persona_sam,jd11,r02,partial,ddda83260954,"partial: four years, as a data analyst"
+persona_sam,jd11,r03,strong,35752931da0c;ae6399a86d09;9ec4ff1dd1c1,
+persona_sam,jd11,r04,strong,0e032204c913;fefc0709bbaa;4fb30d0fe626;aef68fa56e1c,A/B tests with CUPED and SRM checks; holdout test for the churn model
+persona_sam,jd11,r05,none,,gap
+persona_sam,jd11,r06,strong,91ff75861b63;0e032204c913,
+persona_sam,jd11,r07,strong,91ff75861b63;aef68fa56e1c;fefc0709bbaa,
+persona_sam,jd11,r08,strong,a8649d695266;fefc0709bbaa,
+persona_sam,jd12,r01,partial,4093efd30f54,"partial: BSc Economics, quantitative but not computer science"
+persona_sam,jd12,r02,partial,79ccb3c1250b;378cfdb8f71a;ddda83260954,partial: one production churn model plus a personal project
+persona_sam,jd12,r03,partial,93ee652efa26;378cfdb8f71a,"partial: deep learning only for text classification, no recommendation systems"
+persona_sam,jd12,r04,strong,0e032204c913;fefc0709bbaa;aef68fa56e1c;378cfdb8f71a,
+persona_sam,jd12,r05,none,,gap
+persona_sam,jd12,r06,strong,35752931da0c;f290d53a5e37,
+persona_sam,jd12,r07,partial,a8649d695266,partial: framed the churn problem; not at marketplace scale
+persona_sam,jd12,r08,strong,91ff75861b63;aef68fa56e1c,
+persona_sam,jd13,r01,partial,ddda83260954;79ccb3c1250b,partial: ML work since 2023 within an analyst role; no MS/PhD
+persona_sam,jd13,r02,partial,93ee652efa26;378cfdb8f71a,partial: fine-tuned DistilBERT for classification; no LLM post-training (LoRA/RLHF)
+persona_sam,jd13,r03,none,,gap
+persona_sam,jd13,r04,none,,"gap: evaluation only for classifiers, not generative systems"
+persona_sam,jd13,r05,partial,aadd734eb42e;7c07e9be5dae;f290d53a5e37,partial: real-time endpoint only in a personal project; weekly batch scoring at work
+persona_sam,jd13,r06,partial,35752931da0c;378cfdb8f71a,partial: PyTorch listed as basic
+persona_sam,jd13,r07,partial,9ec4ff1dd1c1;c92f23979edf,partial: analyzed and labeled support tickets; no ML in support workflows
+persona_sam,jd13,r08,none,,gap
+persona_sam,jd13,r09,none,,gap
+persona_sam,jd14,r01,none,,gap: BSc Economics
+persona_sam,jd14,r02,none,,gap
+persona_sam,jd14,r03,none,,gap
+persona_sam,jd14,r04,none,,gap
+persona_sam,jd14,r05,none,,gap
+persona_sam,jd14,r06,none,,gap
+persona_sam,jd14,r07,none,,gap
+persona_sam,jd14,r08,none,,gap
+persona_sam,jd15,r01,none,,gap
+persona_sam,jd15,r02,none,,gap
+persona_sam,jd15,r03,partial,ae6399a86d09;35752931da0c;7c07e9be5dae,partial: SQL for analysis and SQLite logging; not as a backend developer
+persona_sam,jd15,r04,none,,gap
+persona_sam,jd15,r05,none,,gap
+persona_sam,jd15,r06,partial,fefc0709bbaa;91ff75861b63,partial: explains analytical rather than architectural problems
+persona_sam,jd15,r07,partial,aadd734eb42e;7c07e9be5dae;35752931da0c,partial: one small service built and shipped in a personal project
+persona_sam,jd15,r08,partial,91ff75861b63;fefc0709bbaa,partial: works with product and leadership; no evidence of working with designers or engineers
+persona_sam,jd15,r09,partial,4093efd30f54;c92f23979edf;f290d53a5e37,partial: continuous learning is clear; nothing on giving or receiving feedback

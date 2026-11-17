@@ -33,8 +33,8 @@ from app.models import Job, LlmCall
 from app.models import Requirement as RequirementRow
 from app.pipelines.fit_analysis import LEVEL_POINTS, PRIORITY_WEIGHTS, analyze_job
 from evals.common import (
+    DATA_VERSION,
     LEVELS,
-    RESULTS,
     CachingEmbedder,
     EvalDataError,
     GoldRow,
@@ -49,6 +49,7 @@ from evals.common import (
     load_gold,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.metrics import accuracy, confusion, macro_f1, per_class_prf, percentile
 
@@ -65,7 +66,7 @@ def main() -> None:
     parser.add_argument("--jds", nargs="*", help="JD ids (default: every JD with gold levels)")
     parser.add_argument("--profiles", nargs="*", help="profile names (default: all present)")
     parser.add_argument("--runs", type=int, default=1, help="calls per (model, profile, JD)")
-    parser.add_argument("--out", type=Path, default=RESULTS / "fit_v3.json")
+    parser.add_argument("--out", type=Path, default=results_path("fit_v3.json"))
     parser.add_argument(
         "--record",
         type=Path,
@@ -190,6 +191,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "prompt_version": match_prompt.VERSION,
         "profiles": {
             name: {"chunks": len(item.chunks), "private": item.profile.private}

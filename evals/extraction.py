@@ -33,7 +33,7 @@ from app.models import LlmCall
 from app.pipelines.extraction import extract_requirements
 from evals.common import (
     DATA,
-    RESULTS,
+    DATA_VERSION,
     EvalDataError,
     RecordingClient,
     Requirement,
@@ -42,6 +42,7 @@ from evals.common import (
     git_sha,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.metrics import cosine, greedy_match, percentile, precision_recall_f1
 
@@ -58,7 +59,7 @@ def main() -> None:
     parser.add_argument("--jds", nargs="*", help="JD ids (default: every labeled JD)")
     parser.add_argument("--runs", type=int, default=1, help="calls per (model, JD)")
     parser.add_argument("--threshold", type=float, default=THRESHOLD)
-    parser.add_argument("--out", type=Path, default=RESULTS / "extraction_v1.json")
+    parser.add_argument("--out", type=Path, default=results_path("extraction_v1.json"))
     parser.add_argument(
         "--record",
         type=Path,
@@ -146,6 +147,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "prompt_version": extract_prompt.VERSION,
         "config": {
             "models": models,

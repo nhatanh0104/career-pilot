@@ -4,7 +4,14 @@
   {"id": "jd03", "file": "jd03.md", "company": "Northwind Health", "title": "MLOps Engineer", "bucket": "stretch", "labeled": true, "source": "synthetic"},
   {"id": "jd04", "file": "jd04.md", "company": "Quillmark", "title": "NLP Engineer", "bucket": "stretch", "labeled": true, "source": "synthetic"},
   {"id": "jd05", "file": "jd05.md", "company": "Tidepool Fitness", "title": "Senior iOS Engineer", "bucket": "mismatch", "labeled": true, "source": "synthetic"},
-  {"id": "jd06", "file": "jd06.md", "company": "Harvest Lane", "title": "Analytics Engineer", "bucket": "well", "labeled": false, "source": "synthetic"},
-  {"id": "jd07", "file": "jd07.md", "company": "Railhop", "title": "Data Engineer, Streaming", "bucket": "stretch", "labeled": false, "source": "synthetic"},
-  {"id": "jd08", "file": "jd08.md", "company": "Pallet & Co", "title": "Frontend Engineer", "bucket": "mismatch", "labeled": false, "source": "synthetic"}
+  {"id": "jd06", "file": "jd06.md", "company": "Ledgerline", "title": "Data Scientist II, Applied ML", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd07", "file": "jd07.md", "company": "Canvasly", "title": "Data Scientist", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd08", "file": "jd08.md", "company": "Moodloom", "title": "Master's University Grad Data Scientist", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd09", "file": "jd09.md", "company": "Verbly", "title": "Senior Data Scientist, Growth Forecasting", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd10", "file": "jd10.md", "company": "Paywise", "title": "Analytics Engineer II, Full Stack (Revenue Analytics)", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd11", "file": "jd11.md", "company": "Threadly", "title": "Senior Data Scientist - Consumer", "bucket": "well", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd12", "file": "jd12.md", "company": "Ridewell", "title": "Machine Learning Engineer", "bucket": "stretch", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd13", "file": "jd13.md", "company": "Ridewell", "title": "Machine Learning Engineer, Safety and Customer Care AI", "bucket": "stretch", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd14", "file": "jd14.md", "company": "Sentrycam", "title": "Embedded Engineer - Streaming", "bucket": "mismatch", "labeled": true, "source": "real (anonymized)"},
+  {"id": "jd15", "file": "jd15.md", "company": "Forgeline", "title": "Intermediate Backend Engineer, Pipeline Authoring", "bucket": "mismatch", "labeled": true, "source": "real (anonymized)"}
 ]

@@ -37,3 +37,86 @@ jd05,r04,Experience shipping apps to the App Store and managing releases,must,pr
 jd05,r05,Experience mentoring engineers,must,soft
 jd05,r06,Experience with Core ML for on-device models,nice,ml
 jd05,r07,Experience with mobile A/B testing,nice,practice
+jd06,r01,3+ years of experience in data science or ML roles (or 2+ years with a PhD in a quantitative field),must,experience_years
+jd06,r02,"Owning end-to-end model development, including productionization",must,ml
+jd06,r03,"Expertise in Python, SQL and ML frameworks",must,language
+jd06,r04,Applying statistical techniques such as hypothesis testing and A/B testing,must,practice
+jd06,r05,"Software engineering fundamentals, including API development and integrating ML systems into production services",must,practice
+jd06,r06,Communication and collaboration with technical and non-technical stakeholders,must,soft
+jd06,r07,Experience with real-time models,nice,ml
+jd06,r08,Advanced degree (MSc/PhD) or published research in machine learning or a related field,nice,education
+jd06,r09,"Experience in the risk domain (fraud, AML, credit) or building customer-facing ML models",nice,domain
+jd06,r10,Experience in the fintech industry,nice,domain
+jd07,r01,"4+ years of experience in analytics, data science or a related field",must,experience_years
+jd07,r02,Fluency in SQL and a scripting language such as Python or R,must,language
+jd07,r03,"Experience with distributed data systems (Redshift, Snowflake, Presto, Hive, Spark)",must,data
+jd07,r04,"Strong foundation in statistical methods, experimentation or forecasting",must,practice
+jd07,r05,Working cross-functionally and communicating with technical and non-technical partners,must,soft
+jd07,r06,"Experience supporting Product, Marketing, Finance or internal platform/tooling teams",must,domain
+jd07,r07,Comfortable defining own priorities and adapting quickly as priorities shift,nice,soft
+jd08,r01,"Master's degree in statistics, mathematics, economics, applied sciences, computer science or a related field",must,education
+jd08,r02,"Manipulating large, high-dimensional data sets",must,data
+jd08,r03,Fluency in SQL and Python or R,must,language
+jd08,r04,"Solving analytical problems with machine learning, statistical modeling, forecasting or econometrics",must,ml
+jd08,r05,Explaining learnings to technical and non-technical partners,must,soft
+jd08,r06,"Critically validating AI-generated suggestions for correctness, performance, security and maintainability",must,practice
+jd08,r07,Connecting data analysis to real business problems,must,soft
+jd09,r01,Applied industry experience building forecasts in messy real-world settings,must,ml
+jd09,r02,"Graduate degree in data science, statistics, economics or a related field, or equivalent expertise",must,education
+jd09,r03,Connecting technical results to recommendations and translating business changes into technical requirements,must,soft
+jd09,r04,"Strong command of SQL, Python, AI analysis tools and data/analytics engineering ecosystems",must,language
+jd09,r05,Exceptional written and verbal communication of complex quantitative work,must,soft
+jd09,r06,"Experience at a high-growth consumer technology company, including user growth forecasting",nice,domain
+jd09,r07,Experience at a public company with investor-grade reporting and forecasting,nice,domain
+jd09,r08,An impressive Verbly streak,nice,domain
+jd10,r01,3+ years of experience in an analytics engineering or business intelligence role,must,experience_years
+jd10,r02,"Strong working knowledge of SQL, dbt, Python, data modeling and data visualization",must,data
+jd10,r03,"Hands-on experience with BI tools (Sigma, Looker, Tableau), Databricks and cloud data warehouses (Snowflake)",must,data
+jd10,r04,"Understanding of data foundations for reliable AI: semantic layers, metadata, evals, metric definitions, data quality",must,data
+jd10,r05,Integrating AI tools into day-to-day analytics engineering workflows,must,practice
+jd10,r06,Familiarity with Salesforce and supporting commercial areas of the business,must,domain
+jd10,r07,"Translating user needs into robust, scalable data products",must,soft
+jd10,r08,Breaking ambiguous problems down into tangible steps and working toward an impactful solution,must,soft
+jd10,r09,Communicating findings and recommendations to technical and non-technical audiences,must,soft
+jd11,r01,Advanced degree (Master's or PhD) in a quantitative field,must,education
+jd11,r02,5+ years of industry experience in applied science or data science roles (4+ with a PhD),must,experience_years
+jd11,r03,Expertise in SQL and a programming language such as R or Python,must,language
+jd11,r04,"Deep understanding of online experimentation (A/B testing), causal inference and statistical techniques",must,practice
+jd11,r05,"Comfortable in fast-paced environments, with a bias toward action",must,soft
+jd11,r06,Strong technical communication and data storytelling,must,soft
+jd11,r07,Discuss complex topic with technical and non-technical audiences alike,must,soft
+jd11,r08,"Tackling ambiguous problems by creating a plan, getting feedback and iterating",must,soft
+jd12,r01,BS/MS in computer science or a related field,must,education
+jd12,r02,2+ years of experience in machine learning modeling,must,experience_years
+jd12,r03,"Experience with deep learning for recommendation systems (TensorFlow, PyTorch or similar)",must,ml
+jd12,r04,"Understanding of hypothesis testing, regression analysis and ML evaluation metrics",must,practice
+jd12,r05,Translating state-of-the-art ML research into production systems,must,ml
+jd12,r06,"Proficiency in Python, Golang or another programming language",must,language
+jd12,r07,Tackling ambiguous problems and delivering solutions at scale,must,soft
+jd12,r08,Strong communication and interpersonal skills for cross-functional collaboration,must,soft
+jd13,r01,"3+ years of industry experience in applied ML/AI, including an MS or PhD",must,experience_years
+jd13,r02,"Post-training experience with open-source models (SFT, LoRA, RLHF, RLAIF, RLVR)",must,ml
+jd13,r03,Built and shipped agents with LangGraph or equivalent frameworks,must,ml
+jd13,r04,Designing metrics and offline/online evaluation for generative AI systems,must,ml
+jd13,r05,Deploying ML/AI applications to real-time production use cases,must,infra
+jd13,r06,Strong Python and hands-on experience with PyTorch,must,language
+jd13,r07,Applying ML/AI to customer support or trust & safety workflows,nice,domain
+jd13,r08,"PhD in computer science, machine learning, statistics or a related field",nice,education
+jd13,r09,Publications at top-tier peer-reviewed research venues,nice,domain
+jd14,r01,BS or MS in computer science or a similar field,must,education
+jd14,r02,"5+ years of professional embedded systems development, focused on video streaming",must,experience_years
+jd14,r03,Proficiency in C/C++ for embedded Linux environments,must,language
+jd14,r04,Willing and able to work onsite five days per week,must,soft
+jd14,r05,"Hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding",nice,domain
+jd14,r06,Familiarity with multimedia frameworks such as GStreamer or FFmpeg,nice,framework
+jd14,r07,"Understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming",nice,domain
+jd14,r08,Optimizing latency and startup time under constrained resources,nice,practice
+jd15,r01,Proficiency with Ruby and Ruby on Rails,must,framework
+jd15,r02,Writing testable code in Ruby on Rails,must,practice
+jd15,r03,Experience with relational databases (PostgreSQL a plus),must,data
+jd15,r04,Experience with GraphQL,nice,framework
+jd15,r05,"Self-managing in an asynchronous, collaborative work environment",must,soft
+jd15,r06,Clearly communicating complex technical problems and proposing iterative solutions,must,soft
+jd15,r07,Familiarity with the end-to-end software development lifecycle (Agile a plus),must,practice
+jd15,r08,"Working effectively with product managers, designers and engineers",must,soft
+jd15,r09,Commitment to continuous learning and to giving and receiving feedback,must,soft

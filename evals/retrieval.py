@@ -26,7 +26,7 @@ from app.retrieval.rrf import RRF_K
 from app.retrieval.search import CANDIDATES, TOP_K, search
 from app.schemas.search import SearchMode
 from evals.common import (
-    RESULTS,
+    DATA_VERSION,
     CachingEmbedder,
     EvalDataError,
     GoldRow,
@@ -39,6 +39,7 @@ from evals.common import (
     load_gold,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.metrics import QueryScore, aggregate, score_query
 
@@ -52,7 +53,7 @@ def main() -> None:
     parser.add_argument("--modes", nargs="*", choices=MODES, default=list(MODES))
     parser.add_argument("--k", type=int, default=TOP_K)
     parser.add_argument("--profiles", nargs="*", help="profile names (default: all present)")
-    parser.add_argument("--out", type=Path, default=RESULTS / "retrieval_v0.json")
+    parser.add_argument("--out", type=Path, default=results_path("retrieval.json"))
     parser.add_argument(
         "--fake-embeddings",
         action="store_true",
@@ -129,6 +130,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "profiles": {
             name: {"chunks": len(item.chunks), "private": item.profile.private}
             for name, item in ingested.items()

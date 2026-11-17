@@ -2,6 +2,36 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-17 · Eval data v1: real anonymized postings, blind claim labels, a hash freeze
+
+**Decision.** The eval set is frozen as v1 (`evals/common.DATA_VERSION`, `FROZEN_DATA_HASH`;
+`evals/tests/test_data.py` fails on any edit until both are bumped). 15 JDs: the 5 synthetic
+v0 JDs plus 10 **real postings, anonymized** (public Greenhouse boards, invented company and
+product names, URLs/emails/salaries removed, the rest word for word; source URLs only in the
+gitignored `evals/data/private/jd_sources.json`), 8 well / 4 stretch / 3 mismatch for
+persona_sam. 121 requirement pairs with fit levels and evidence keys. 30 cover-letter claims
+sampled from one production-route run (10 per bucket, seed 16, without looking at verdicts)
+and labeled blind by a human with two labels: `label` (against the cited excerpts only, the
+verifier's own task and definitions) and `in_profile` (against the whole profile). v1 results
+go to `evals/results/data_v1/`; top-level results stay as the v0 record.
+
+**Why.**
+- Every v0 result carried the caveat that the persona, JDs and labels were written together.
+  Real postings bring real phrasing, boilerplate and requirement mixes. Postings with more than
+  10 requirements were skipped rather than trimmed, so gold always lists every stated one.
+- Two claim labels separate a judge error from a writer error: `label` measures the verifier;
+  `in_profile` splits flagged claims into fabricated (not in the profile) and miscited (true,
+  wrong or no citation).
+- Labels follow the v1 prompt's definitions literally (a stated gap is a claim), so
+  disagreement measures the judge, not a definition change; changing the definition is a new
+  prompt version.
+- Provenance: the jd06–jd15 requirements and fit labels were drafted by Claude from the posting
+  text and the whole chunk export, then reviewed and corrected by a human; the claim labels are
+  human-only, since they calibrate an LLM judge.
+- First result on v1 (`grounding_v1`): the Nova Lite judge misses every target (binary κ 0.47,
+  false pass 0.38): it passes partially supported claims as supported. The fix is D17's judge
+  ablation, measured on these same 30 claims.
+
 ## 2026-11-04 · Weakness dashboard: live SQL aggregates, CSS bars, a daily DB keep-alive
 
 **Decision.** `GET /weaknesses?sessions=N` (N 1–20, default 5) computes everything on read

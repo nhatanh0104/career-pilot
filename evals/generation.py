@@ -34,9 +34,10 @@ from app.pipelines.generation import PROMPTS, ROUTES, VERIFY_ROUTE, generate_doc
 from app.schemas.generation import ClaimVerdict, GeneratedKind
 from evals.common import (
     DATA,
-    RESULTS,
+    DATA_VERSION,
     CachingEmbedder,
     EvalDataError,
+    IngestedProfile,
     RecordingClient,
     data_hash,
     eval_database,
@@ -46,6 +47,7 @@ from evals.common import (
     load_gold,
     load_jds,
     load_requirements,
+    results_path,
 )
 from evals.fit import _make_embedder
 from evals.metrics import percentile
@@ -64,7 +66,7 @@ def main() -> None:
     parser.add_argument("--jds", nargs="*", help="JD ids (default: every JD with gold labels)")
     parser.add_argument("--profiles", nargs="*", help="profile names (default: all present)")
     parser.add_argument("--runs", type=int, default=1, help="runs per (model, kind, profile, JD)")
-    parser.add_argument("--out", type=Path, default=RESULTS / "generation_v1.json")
+    parser.add_argument("--out", type=Path, default=results_path("generation_v1.json"))
     parser.add_argument(
         "--record",
         type=Path,
@@ -151,6 +153,8 @@ def run(
                         'limit? retry with a="--voyage-rpm 3")'
                     )
             jobs: dict[tuple[str, str], Job] = {}
+            # Gold req_id per requirement ordinal, to map a claim's requirement back.
+            req_ids: dict[tuple[str, str], list[str]] = {}
             for profile, jd_id in cases:
                 jd = jds[jd_id]
                 reqs = sorted(
@@ -170,6 +174,7 @@ def run(
                 )
                 session.add(job)
                 jobs[(profile, jd_id)] = job
+                req_ids[(profile, jd_id)] = [r.req_id for r in reqs]
             session.commit()
             # Embed every requirement query once, up front, so each kind and model sees the
             # same retrieval and a Voyage failure stops the run instead of degrading it.
@@ -197,7 +202,16 @@ def run(
                             if record_dir:
                                 client.start(f"{kind}-{profile}-{jd_id}", run_index)
                             call = _run_one(
-                                session, llm, embedder, make_session, model, verifier, kind, job
+                                session,
+                                llm,
+                                embedder,
+                                make_session,
+                                model,
+                                verifier,
+                                kind,
+                                job,
+                                ingested[profile],
+                                req_ids[(profile, jd_id)],
                             )
                             calls.append(
                                 call
@@ -230,6 +244,7 @@ def run(
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_sha": git_sha(),
         "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
         "prompt_versions": {
             **{kind: PROMPTS[kind].VERSION for kind in kinds},
             "verify": verify_claims.VERSION,
@@ -258,6 +273,8 @@ def _run_one(
     verifier: str | None,
     kind: GeneratedKind,
     job: Job,
+    item: IngestedProfile,
+    req_ids: list[str],
 ) -> dict[str, Any]:
     with make_session() as log_session:
         last_id = log_session.scalar(select(LlmCall.id).order_by(LlmCall.id.desc()).limit(1)) or 0
@@ -270,6 +287,7 @@ def _run_one(
         call |= {"status": exc.kind, "error": str(exc), "claims": []}
     else:
         raw = gen.generated.value.claims
+        gold_req = {req.id: req_ids[req.ordinal] for req in job.requirements}
         call |= {
             "status": "ok",
             "degraded": gen.doc.degraded,
@@ -282,6 +300,10 @@ def _run_one(
                     "verdict": c.verdict,
                     "reason": c.reason,
                     "n_cited": len(c.evidence_chunk_ids),
+                    # Stable chunk keys and the gold req_id, so claims can be frozen and
+                    # labeled (evals/labeling.py claims).
+                    "cited": [item.id_to_key[cid] for cid in c.evidence_chunk_ids],
+                    "requirement": gold_req.get(c.requirement_id),
                     "flags": c.flags,
                 }
                 for c in gen.claims

@@ -5,21 +5,34 @@ Results are versioned JSON in `results/`. Only the pure metric tests (`tests/`) 
 
 ```
 make db
+make eval              # every eval, production model routes → results/data_v1/ + summary.json
+make eval a="--fake"   # the same offline (fake LLM + embeddings), writes nothing
+make eval a="--only fit grounding --runs 3"
 make eval-chunks       # export chunks + stable keys for labeling
-make eval-retrieval    # needs VOYAGE_API_KEY → results/retrieval_v0.json
+make eval-label-fit    # fit labeling sheet + blank gold rows (data/labeling/, gitignored)
+make eval-label-claims a="--from ../evals/results/data_v1/generation_v1.json"  # claim sample
+make eval-grounding m="<judge id>"              # needs AWS → results/data_v1/grounding_v1.json
+make eval-retrieval    # needs VOYAGE_API_KEY → results/data_v1/retrieval.json
 make eval-retrieval a="--fake-embeddings"   # offline dry run, writes nothing
-make eval-extraction m="<model id> <model id>"  # needs AWS + VOYAGE_API_KEY → results/extraction_v1.json
+make eval-extraction m="<model id> <model id>"  # needs AWS + VOYAGE_API_KEY → results/data_v1/extraction_v1.json
 make eval-extraction m=x a="--fake-llm"         # offline dry run, writes nothing
-make eval-fit m="<model id> <model id>"         # needs AWS + VOYAGE_API_KEY → results/fit_v3.json
+make eval-fit m="<model id> <model id>"         # needs AWS + VOYAGE_API_KEY → results/data_v1/fit_v3.json
 make eval-fit m=x a="--fake-llm"                # offline dry run, writes nothing
-make eval-generation m="<model id>"             # needs AWS + VOYAGE_API_KEY → results/generation_v1.json
+make eval-generation m="<model id>"             # needs AWS + VOYAGE_API_KEY → results/data_v1/generation_v1.json
 make eval-generation m=x a="--fake-llm"         # offline dry run, writes nothing
-make eval-interview m="<model id>"              # needs AWS + VOYAGE_API_KEY → results/interview_questions_<prompt version>.json
+make eval-interview m="<model id>"              # needs AWS + VOYAGE_API_KEY → results/data_v1/interview_questions_<prompt version>.json
 make eval-interview m=x a="--levels none"       # no fit analysis (as the v1 run) → interview_questions_<prompt version>_nolevels.json
 make eval-interview m=x a="--fake-llm"          # offline dry run, writes nothing
 ```
 
 All scripts use a throwaway `<db>_eval` database (dropped afterwards), never the dev data.
+
+**Data versions.** The labels are frozen as **data v1** (`DATA_VERSION` in `common.py`); every
+report records `data_version` and `data_hash`. Results go to `results/data_v1/`; the
+top-level `results/*.json` files are the **v0** record (5 labeled synthetic JDs, 38 pairs) and
+stay as they are, since the results log below refers to them. `tests/test_data.py` (runs in
+CI) checks the data is consistent and that the committed files hash to `FROZEN_DATA_HASH`: to
+change frozen data on purpose, bump `DATA_VERSION` and `FROZEN_DATA_HASH` and log it below.
 
 ## Data
 
@@ -32,13 +45,42 @@ All scripts use a throwaway `<db>_eval` database (dropped afterwards), never the
 | `data/gold/requirements.csv` | Gold requirements per labeled JD | yes |
 | `data/gold/retrieval.csv` | Gold fit level + evidence per (profile, requirement) for the persona | yes |
 | `data/private/gold/retrieval.csv` | Same, for the real profile | **no** |
+| `data/gold/claims.csv` | 30 frozen cover-letter claims with human `label` + `in_profile` (judge calibration) | yes |
+| `data/interview_answers.json` | 10 hand-written answers for the coach eval | yes |
+| `data/private/jd_sources.json` | Where each real posting came from (URL, date) | **no** |
+| `data/labeling/` | Generated labeling sheets (`evals.labeling`) | **no** |
 
 Profiles: `persona_sam` (data analyst moving into ML; buckets in `jds.json` are relative to
 this persona). The real profile goes in `data/private/profiles/me/`; the eval runs on
 whichever profiles are present and records them in the results (`profiles`, `profiles_skipped`).
 
-**The v0 JDs are synthetic** (`"source": "synthetic"`), written to cover the buckets. Replace
-them with real postings (text only) as you collect them, and relabel the requirements.
+**JDs.** jd01–jd05 are the synthetic v0 JDs (`"source": "synthetic"`), kept so v0 results stay
+comparable. jd06–jd15 are **real postings, anonymized** (`"source": "real (anonymized)"`),
+which replaced three unlabeled synthetic ones in v1. Buckets (relative to persona_sam): 8 well,
+4 stretch, 3 mismatch (`test_data.py` checks this).
+
+**v1 (frozen 2026-11-17, `DATA_VERSION = "v1"`, hash `ba18eb8ccc781ca3`).**
+
+| | well | stretch | mismatch | total |
+|---|---|---|---|---|
+| JDs (synthetic + real) | 8 (2 + 6) | 4 (2 + 2) | 3 (1 + 2) | 15 |
+| Fit pairs, persona_sam (strong / partial / none) | 65 (42 / 11 / 12) | 32 (5 / 13 / 14) | 24 (0 / 6 / 18) | 121 (47 / 30 / 44) |
+| Claims (judge calibration) | 10 | 10 | 10 | 30 |
+
+Requirements: 92 must, 29 nice. Claims: 9 supported, 6 partial, 10 unsupported, 5 no_claim;
+`in_profile` 13 yes, 4 partly, 8 no (fabricated), 5 na. Sampled from one Nova Lite
+cover-letter run (`generate_cover_letter.v1`, seed 16).
+
+Picking and anonymizing a posting:
+- English, 6–10 explicit requirements, some must and some nice-to-have. If it lists more
+  than 10, pick another posting rather than cutting it down (gold lists **every** stated
+  requirement, or extraction precision is penalized for real requirements).
+- Bucket: `well` = most must-haves would be strong for the persona; `stretch` = about half
+  partial or none; `mismatch` = nearly all none.
+- Replace company and product names with invented ones (consistently within the posting);
+  remove URLs, emails, recruiter names, salary and street addresses. Keep everything else
+  word for word, boilerplate included (realistic noise for the extractor). The source URL goes
+  in `data/private/jd_sources.json`, never in a committed file.
 
 ### Chunk keys
 
@@ -64,7 +106,27 @@ the chunker changes, the eval fails and lists the gold keys it can't find: re-ru
   only if `gold_chunk_keys` is empty (the loader checks this). Say why in `notes` for
   partials. The v0 levels were added on D7 from the existing notes; jd01/r06 (PyTorch listed
   as basic) and jd01/r07 (Docker/serving only in a personal project) are judgment calls.
-- Cap: ≤100 (profile, requirement) pairs for v0.
+  The jd06–jd15 requirements and rows (83 pairs) were drafted by Claude from the posting text
+  and the whole chunk export (2026-11-06), then reviewed and corrected by a human
+  (2026-11-17); the claim labels are human-only.
+- **Before running anything on new JDs.** Write gold requirements from the JD text (not from
+  extractor output) and label levels before any fit eval runs on them.
+- Every requirement of a labeled JD needs exactly one row per committed profile
+  (`make eval-label-fit` appends blank rows and writes a sheet with every chunk).
+- Size: v0 had 38 pairs; v1 has 121 (persona_sam × 15 JDs).
+- **Claims** (`claims.csv`, judge calibration): `make eval-label-claims` samples 30 claims from
+  one cover-letter generation run (production routes), 10 per bucket, spread round-robin over
+  that bucket's letters, without looking at verdicts (seed 16). Label **blind**: from
+  `data/labeling/claims_sheet.md` (claim + the full text of its cited excerpts, no verdict),
+  without opening the generation results. Two labels:
+  - `label` = the verifier's own definitions (`verify_claims.v1`), judged against **only the
+    claim's cited excerpts**: `no_claim` (nothing checkable about the candidate: greeting,
+    interest, thanks, closing, a plan to learn), `supported` (every fact it states is in its
+    excerpts; rewording is fine), `partial` (the main point is there, a detail isn't: a
+    number, tool, scope, result, or "led" for "contributed to"), `unsupported` (a claim its
+    excerpts don't state, contradict, or none cited).
+  - `in_profile`, judged against **the whole profile**: `yes` / `partly` / `no` (made up) /
+    `na` (for `no_claim`). This separates miscitation from fabrication.
 
 ## Retrieval eval
 
@@ -216,7 +278,86 @@ The **no-tools baseline** sends the same prompt and schema through `LLM.parse`, 
 Model decision rule (set 2026-11-04, before the run): best score direction and tag recall
 within noise → the cheapest, with p95 ≤ ~20 s.
 
+## Grounding eval (judge calibration)
+
+`make eval-grounding m="<judge ids>"` (`evals/grounding.py`) → `results/data_v1/grounding_v1.json`.
+The 30 frozen claims are re-judged, not regenerated: claims are grouped by the letter they came
+from (one `verify_claims` call per letter, as in production), each judged against only its own
+cited excerpts, then `apply_verdicts` applies the app's rules (no valid citation →
+`unsupported`). Any judge model or prompt version can be compared on the same claims. No
+Voyage calls.
+
+- **agreement / κ** (Cohen's) over the 4 verdicts, after the rules; **raw agreement** on the
+  judge's own verdicts. Confusion matrix (human → judge).
+- **binary agreement / κ**: "ok" (supported, no_claim; shown as is) vs "flag" (partial,
+  unsupported; shown flagged).
+- **false pass**: human flags it, the judge says supported, so it's shown to the user as fact
+  (the expensive error); rate over human-flagged claims. **false flag**: the reverse (e.g.
+  honest-gap sentences); rate over human-ok claims.
+- **unsupported before the verifier**: share of the writer's factual claims a human flags.
+  **after**: of the claims the judge passes as supported, the share a human flags.
+- **fabricated** (`in_profile` = no) vs **miscited** (unsupported by its excerpts, but true).
+- **verdict stability** across `--runs`; per bucket; p50/p95 latency, cost per call.
+
+The sample is stratified (10 claims per bucket), so rates describe the sample, not every
+letter; they are reported per bucket as well.
+
+## Running everything (`run_all`)
+
+`make eval` (`evals/run_all.py`) runs each eval's `run()` with the production routes from
+settings: retrieval (all modes), extraction / fit / generation on `MODEL_MAIN` (verifier on
+`MODEL_JUDGE`), grounding on `MODEL_JUDGE`, interview on `MODEL_INTERVIEW`, coach on
+`MODEL_COACH` (with its no-tools baseline). Each report goes to `results/data_v1/` under the
+scripts' default names, plus `summary.json`: headline metrics, targets met or missed, cost,
+latency, models and prompt versions per eval. A failing eval is recorded and the rest still run
+(exit code 1). `--only`/`--skip`, `--runs N`, `--fake` (offline, writes nothing). Model
+comparisons and ablations stay in the per-eval scripts.
+
+## v1 targets
+
+Set 2026-11-06, before any run on data v1. Reported as measured, including misses.
+
+| Area | Target |
+|---|---|
+| Retrieval | hybrid recall@5 ≥ 0.80; hybrid recall@5 ≥ max(vector, keyword) (unchanged) |
+| Extraction | F1 ≥ 0.90 |
+| Fit | macro-F1 ≥ 0.80; gap recall ≥ 0.85 |
+| Judge | binary agreement ≥ 0.85; binary κ ≥ 0.6; false-pass rate ≤ 0.10 |
+| Grounding | unsupported rate after the verifier ≤ 0.05 (PLAN §4) |
+| Coach | pairwise accuracy ≥ 0.9 (same 10 answers as coach_v1) |
+
 ## Results log
+
+### grounding_v1 (data v1, judge = Nova Lite, `verify_claims.v1`)
+
+2026-11-17, git `baed8d7` + working tree, 30 claims in 15 letters, 1 run, all calls ok.
+Results: `results/data_v1/grounding_v1.json`.
+
+| | value | target |
+|---|---|---|
+| 4-way agreement / κ | 0.73 / 0.63 | |
+| binary agreement / κ | 0.73 / 0.47 | ≥ 0.85 / ≥ 0.6: **not met** |
+| false pass (human flags, judge supported) | 6/16 = 0.38 | ≤ 0.10: **not met** |
+| false flag (human ok, judge flags) | 2/14 = 0.14 | |
+| unsupported before → after the verifier | 0.64 → 0.43 | after ≤ 0.05: **not met** |
+| latency p50 / p95, cost | 1.1 s / 1.8 s, $0.0013 for 15 calls | |
+
+Binary agreement per bucket: well 0.7, stretch 0.7, mismatch 0.8.
+
+- **The judge almost never says `partial`.** 5 of the 6 human-`partial` claims came back
+  `supported` (c05, c09, c19, c25, c28): if any part of a claim is quoted, the whole claim
+  passes. It used `partial` twice in 30.
+- **One fabricated claim passed:** c15 "over two years of experience in machine learning
+  modeling" (`in_profile` = no) → `supported`, "Quoted from [C2] and [C3]". For c05 the reason
+  "quotes" a phrase that is in the claim, not in the excerpt.
+- **Outright fabrication is caught:** 7 of 8 fabricated claims flagged (jd05 iOS claims,
+  LoRA/RLHF, video protocols, "extensive experience"); 9/10 human-`unsupported` agree.
+- **Honest gaps are inconsistent:** c14 (a true gap, cited) → `unsupported`; c17, the same
+  sentence, passed. c06 (a plan to learn) → `partial`.
+- Caveats: n = 30, one run, so κ is noisy; Nova Lite also wrote the letters.
+- Next (D17, ablation F): a stronger judge (Haiku 4.5, Kimi K2.5) and/or `verify_claims.v2`
+  (every stated detail must be quoted before `supported`; a true stated gap needs no
+  evidence), re-run on the same 30 claims.
 
 ### coach_v1 (model comparison)
 

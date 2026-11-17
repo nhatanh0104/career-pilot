@@ -33,3 +33,5 @@ PLAN.md
 
 # Eval data that must stay local: the real résumé/notes and anything generated from them
 evals/data/private/
+# Generated labeling sheets (evals/labeling.py), regenerable from committed files
+evals/data/labeling/
