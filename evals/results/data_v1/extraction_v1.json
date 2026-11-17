@@ -1,0 +1,6085 @@
+{
+  "eval": "extraction",
+  "version": "v1",
+  "created_at": "2026-11-17T11:19:16+00:00",
+  "git_sha": "30d90d8",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "prompt_version": "extract_requirements.v1",
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "jds": [
+      "jd01",
+      "jd02",
+      "jd03",
+      "jd04",
+      "jd05",
+      "jd06",
+      "jd07",
+      "jd08",
+      "jd09",
+      "jd10",
+      "jd11",
+      "jd12",
+      "jd13",
+      "jd14",
+      "jd15"
+    ],
+    "runs": 3,
+    "match": "greedy one-to-one, cosine >= threshold",
+    "threshold": 0.85,
+    "embedding_model": "voyage-3.5",
+    "region": "us-east-1",
+    "fake_llm": false
+  },
+  "n_gold": {
+    "jd01": 8,
+    "jd02": 8,
+    "jd03": 8,
+    "jd04": 7,
+    "jd05": 7,
+    "jd06": 10,
+    "jd07": 7,
+    "jd08": 7,
+    "jd09": 8,
+    "jd10": 9,
+    "jd11": 8,
+    "jd12": 8,
+    "jd13": 9,
+    "jd14": 8,
+    "jd15": 9
+  },
+  "decision": {
+    "passed_gate": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "best_f1": 0.8543,
+    "within_margin": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "choice": "us.amazon.nova-lite-v1:0"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n_calls": 45,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 0.9555555555555556,
+      "errors": {},
+      "precision": 0.774,
+      "recall": 0.9532,
+      "f1": 0.8543,
+      "priority_accuracy": 0.974,
+      "category_accuracy": 0.7514,
+      "mean_predicted": 9.9333,
+      "latency_ms_p50": 2160,
+      "latency_ms_p95": 3032,
+      "mean_input_tokens": 1826.8444,
+      "mean_output_tokens": 347.8222,
+      "mean_cost_usd": 0.000193,
+      "total_cost_usd": 0.008689
+    }
+  },
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2233,
+      "input_tokens": 1150,
+      "output_tokens": 242,
+      "cost_usd": 0.000127,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Experience with Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1838,
+      "input_tokens": 1150,
+      "output_tokens": 242,
+      "cost_usd": 0.000127,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Experience with Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd01",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "2+ years of professional experience with Python and SQL",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience designing or analyzing A/B tests",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Good communication with non-technical stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with deep learning frameworks such as PyTorch",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with Docker and serving models behind an API",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2170,
+      "input_tokens": 1150,
+      "output_tokens": 242,
+      "cost_usd": 0.000127,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Experience with Docker and serving models behind an API",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Hands-on experience training and evaluating supervised models with scikit-learn or similar",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Familiarity with a workflow orchestrator such as Airflow or Dagster",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Exposure to a cloud data warehouse (BigQuery, Snowflake)",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Good communication with non-technical stakeholders",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with deep learning frameworks such as PyTorch",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "2+ years of professional experience with Python and SQL",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience designing or analyzing A/B tests",
+          "gold_id": "r03",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong Python (pandas) skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1676,
+      "input_tokens": 1116,
+      "output_tokens": 245,
+      "cost_usd": 0.000126,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong Python (pandas) skills for analysis",
+          "gold_id": "r01",
+          "sim": 0.938
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.925
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong Python (pandas) for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "infra"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1675,
+      "input_tokens": 1116,
+      "output_tokens": 243,
+      "cost_usd": 0.000125,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong Python (pandas) for analysis",
+          "gold_id": "r01",
+          "sim": 0.95
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.906
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd02",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong Python (pandas) skills for analysis",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building dashboards in a BI tool",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Ability to present findings to leadership and influence the roadmap",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Degree in a quantitative field such as statistics, economics or computer science",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Experience with time-series forecasting",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with payments or subscription billing data",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with dbt",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1654,
+      "input_tokens": 1116,
+      "output_tokens": 245,
+      "cost_usd": 0.000126,
+      "n_predicted": 9,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "priority_correct": 8,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience with payments or subscription billing data",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep understanding of experiment design: power analysis, variance reduction, common pitfalls",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Ability to present findings to leadership and influence the roadmap",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Degree in a quantitative field such as statistics, economics or computer science",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with time-series forecasting",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with dbt",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building dashboards in a BI tool",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong Python (pandas) skills for analysis",
+          "gold_id": "r01",
+          "sim": 0.938
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong SQL skills for analysis",
+          "best_gold": {
+            "gold_id": "r01",
+            "sim": 0.925
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1346,
+      "input_tokens": 1100,
+      "output_tokens": 195,
+      "cost_usd": 0.000113,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1354,
+      "input_tokens": 1100,
+      "output_tokens": 195,
+      "cost_usd": 0.000113,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd03",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of software engineering experience in Python",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Production experience with Kubernetes and Docker",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with infrastructure as code (Terraform)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience monitoring models in production, including drift detection",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with GPU inference serving",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Background in healthcare or other regulated industries",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1752,
+      "input_tokens": 1100,
+      "output_tokens": 195,
+      "cost_usd": 0.000113,
+      "n_predicted": 7,
+      "n_gold": 8,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Production experience with Kubernetes and Docker",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with infrastructure as code (Terraform)",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience monitoring models in production, including drift detection",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with GPU inference serving",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "4+ years of software engineering experience in Python",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Background in healthcare or other regulated industries",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with a model registry and experiment tracking (MLflow or similar)",
+          "gold_id": "r04",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        {
+          "gold_id": "r06",
+          "text": "Experience building CI/CD pipelines for model training and deployment"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1619,
+      "input_tokens": 1108,
+      "output_tokens": 211,
+      "cost_usd": 0.000117,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience with multi-label classification",
+          "gold_id": "r05",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design",
+          "gold_id": "r03",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1640,
+      "input_tokens": 1108,
+      "output_tokens": 211,
+      "cost_usd": 0.000117,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd04",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Solid Python engineering and experience building APIs.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with multi-label classification.",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with vector databases or embedding search.",
+          "priority": "nice",
+          "category": "data"
+        },
+        {
+          "text": "Published research or open-source contributions in NLP.",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1667,
+      "input_tokens": 1108,
+      "output_tokens": 211,
+      "cost_usd": 0.000117,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Experience fine-tuning transformer models with Hugging Face or PyTorch.",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Strong understanding of evaluation for classification (precision, recall, F1) and of labeled data quality.",
+          "gold_id": "r02",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Experience with vector databases or embedding search.",
+          "gold_id": "r06",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Published research or open-source contributions in NLP.",
+          "gold_id": "r07",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Solid Python engineering and experience building APIs.",
+          "gold_id": "r04",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Experience building LLM applications with retrieval (RAG) and prompt design.",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Experience with multi-label classification.",
+          "gold_id": "r05",
+          "sim": 0.97
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1392,
+      "input_tokens": 1085,
+      "output_tokens": 191,
+      "cost_usd": 0.000111,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1461,
+      "input_tokens": 1085,
+      "output_tokens": 191,
+      "cost_usd": 0.000111,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd05",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "5+ years of iOS development with Swift",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Deep experience with SwiftUI and UIKit",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with HealthKit or other Apple frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience shipping apps to the App Store and managing releases",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience mentoring engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience with Core ML for on-device models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with mobile A/B testing",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1387,
+      "input_tokens": 1085,
+      "output_tokens": 191,
+      "cost_usd": 0.000111,
+      "n_predicted": 7,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 7,
+      "category_correct": 7,
+      "matches": [
+        {
+          "predicted": "Experience shipping apps to the App Store and managing releases",
+          "gold_id": "r04",
+          "sim": 1.0
+        },
+        {
+          "predicted": "5+ years of iOS development with Swift",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Core ML for on-device models",
+          "gold_id": "r06",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with mobile A/B testing",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Deep experience with SwiftUI and UIKit",
+          "gold_id": "r02",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with HealthKit or other Apple frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience mentoring engineers",
+          "gold_id": "r05",
+          "sim": 1.0
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd06",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Demonstrated ability to own end-to-end model development, including productionization",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Expertise in Python programming",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "SQL queries",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "ML-related frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong software engineering fundamentals",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with API development",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Integrating ML systems into production services",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong communication skills",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to collaborate with various stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience working with real-time models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience in the fintech industry",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3032,
+      "input_tokens": 1604,
+      "output_tokens": 423,
+      "cost_usd": 0.000198,
+      "n_predicted": 15,
+      "n_gold": 10,
+      "n_matched": 10,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "priority_correct": 10,
+      "category_correct": 10,
+      "matches": [
+        {
+          "predicted": "Experience in the fintech industry",
+          "gold_id": "r10",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "gold_id": "r08",
+          "sim": 0.998
+        },
+        {
+          "predicted": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "gold_id": "r09",
+          "sim": 0.983
+        },
+        {
+          "predicted": "Experience working with real-time models",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Expertise in Python programming",
+          "gold_id": "r03",
+          "sim": 0.94
+        },
+        {
+          "predicted": "Demonstrated ability to own end-to-end model development, including productionization",
+          "gold_id": "r02",
+          "sim": 0.935
+        },
+        {
+          "predicted": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "gold_id": "r04",
+          "sim": 0.919
+        },
+        {
+          "predicted": "Integrating ML systems into production services",
+          "gold_id": "r05",
+          "sim": 0.911
+        },
+        {
+          "predicted": "Ability to collaborate with various stakeholders",
+          "gold_id": "r06",
+          "sim": 0.896
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "SQL queries",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.827
+          }
+        },
+        {
+          "text": "ML-related frameworks",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.859
+          }
+        },
+        {
+          "text": "Strong software engineering fundamentals",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.824
+          }
+        },
+        {
+          "text": "Experience with API development",
+          "best_gold": {
+            "gold_id": "r10",
+            "sim": 0.885
+          }
+        },
+        {
+          "text": "Strong communication skills",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.823
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd06",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Demonstrated ability to own end-to-end model development, including productionization",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Expertise in Python programming",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "SQL queries",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "ML-related frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong software engineering fundamentals, including experience with API development",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong communication skills and the ability to collaborate with various stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience working with real-time models",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience in the fintech industry",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2310,
+      "input_tokens": 1604,
+      "output_tokens": 369,
+      "cost_usd": 0.000185,
+      "n_predicted": 12,
+      "n_gold": 10,
+      "n_matched": 10,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "priority_correct": 10,
+      "category_correct": 8,
+      "matches": [
+        {
+          "predicted": "Experience in the fintech industry",
+          "gold_id": "r10",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "gold_id": "r08",
+          "sim": 0.998
+        },
+        {
+          "predicted": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "gold_id": "r09",
+          "sim": 0.983
+        },
+        {
+          "predicted": "Experience working with real-time models",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Expertise in Python programming",
+          "gold_id": "r03",
+          "sim": 0.94
+        },
+        {
+          "predicted": "Demonstrated ability to own end-to-end model development, including productionization",
+          "gold_id": "r02",
+          "sim": 0.935
+        },
+        {
+          "predicted": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "gold_id": "r04",
+          "sim": 0.919
+        },
+        {
+          "predicted": "Strong software engineering fundamentals, including experience with API development",
+          "gold_id": "r05",
+          "sim": 0.877
+        },
+        {
+          "predicted": "Strong communication skills and the ability to collaborate with various stakeholders",
+          "gold_id": "r06",
+          "sim": 0.856
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "SQL queries",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.827
+          }
+        },
+        {
+          "text": "ML-related frameworks",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.859
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd06",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Demonstrated ability to own end-to-end model development, including productionization",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Expertise in Python programming",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "SQL queries",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "ML-related frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong software engineering fundamentals",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with API development",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Integrating ML systems into production services",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong communication skills",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to collaborate with various stakeholders",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience working with real-time models",
+          "priority": "nice",
+          "category": "ml"
+        },
+        {
+          "text": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Experience in the fintech industry",
+          "priority": "nice",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2481,
+      "input_tokens": 1604,
+      "output_tokens": 423,
+      "cost_usd": 0.000198,
+      "n_predicted": 15,
+      "n_gold": 10,
+      "n_matched": 10,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "priority_correct": 10,
+      "category_correct": 10,
+      "matches": [
+        {
+          "predicted": "Experience in the fintech industry",
+          "gold_id": "r10",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Advanced degree (MSc/PhD) or published research in Machine Learning or a related field",
+          "gold_id": "r08",
+          "sim": 0.998
+        },
+        {
+          "predicted": "3+ years of experience in Data Science/ML roles, or 2+ years with a PhD in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Previous experience in the risk domain (fraud, AML, and/or credit) or building customer-facing ML models (suggestions/automations)",
+          "gold_id": "r09",
+          "sim": 0.983
+        },
+        {
+          "predicted": "Experience working with real-time models",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Expertise in Python programming",
+          "gold_id": "r03",
+          "sim": 0.94
+        },
+        {
+          "predicted": "Demonstrated ability to own end-to-end model development, including productionization",
+          "gold_id": "r02",
+          "sim": 0.935
+        },
+        {
+          "predicted": "Ability to apply statistical techniques such as hypothesis testing and A/B testing",
+          "gold_id": "r04",
+          "sim": 0.919
+        },
+        {
+          "predicted": "Integrating ML systems into production services",
+          "gold_id": "r05",
+          "sim": 0.911
+        },
+        {
+          "predicted": "Ability to collaborate with various stakeholders",
+          "gold_id": "r06",
+          "sim": 0.896
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "SQL queries",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.827
+          }
+        },
+        {
+          "text": "ML-related frameworks",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.859
+          }
+        },
+        {
+          "text": "Strong software engineering fundamentals",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.824
+          }
+        },
+        {
+          "text": "Experience with API development",
+          "best_gold": {
+            "gold_id": "r10",
+            "sim": 0.885
+          }
+        },
+        {
+          "text": "Strong communication skills",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.823
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd07",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of experience in Analytics, Data Science, or a related field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Fluency in SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proficiency in a scripting language like Python or R",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "priority": "nice",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1780,
+      "input_tokens": 2214,
+      "output_tokens": 272,
+      "cost_usd": 0.000198,
+      "n_predicted": 8,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "gold_id": "r03",
+          "sim": 0.997
+        },
+        {
+          "predicted": "4+ years of experience in Analytics, Data Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "gold_id": "r07",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "gold_id": "r04",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "gold_id": "r06",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Proficiency in a scripting language like Python or R",
+          "gold_id": "r02",
+          "sim": 0.962
+        },
+        {
+          "predicted": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "gold_id": "r05",
+          "sim": 0.914
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Fluency in SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.919
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd07",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of experience in Analytics, Data Science, or a related field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Fluency in SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proficiency in a scripting language like Python or R",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "priority": "nice",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1912,
+      "input_tokens": 2214,
+      "output_tokens": 272,
+      "cost_usd": 0.000198,
+      "n_predicted": 8,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "gold_id": "r03",
+          "sim": 0.997
+        },
+        {
+          "predicted": "4+ years of experience in Analytics, Data Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "gold_id": "r07",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "gold_id": "r04",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "gold_id": "r06",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Proficiency in a scripting language like Python or R",
+          "gold_id": "r02",
+          "sim": 0.962
+        },
+        {
+          "predicted": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "gold_id": "r05",
+          "sim": 0.914
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Fluency in SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.919
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd07",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "4+ years of experience in Analytics, Data Science, or a related field",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Fluency in SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proficiency in a scripting language like Python or R",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "priority": "nice",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1903,
+      "input_tokens": 2214,
+      "output_tokens": 272,
+      "cost_usd": 0.000198,
+      "n_predicted": 8,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Experience working with distributed data systems (e.g., Redshift, Snowflake, Presto, Hive, Spark)",
+          "gold_id": "r03",
+          "sim": 0.997
+        },
+        {
+          "predicted": "4+ years of experience in Analytics, Data Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Comfortable defining your own priorities and adapting quickly as priorities shift",
+          "gold_id": "r07",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong foundation in statistical methods, experimentation, and/or forecasting",
+          "gold_id": "r04",
+          "sim": 0.991
+        },
+        {
+          "predicted": "Experience supporting one or more of the following: Product, Marketing, Finance, or internal Platform/Tooling teams",
+          "gold_id": "r06",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Proficiency in a scripting language like Python or R",
+          "gold_id": "r02",
+          "sim": 0.962
+        },
+        {
+          "predicted": "A track record of working cross-functionally and communicating effectively with both technical and non-technical partners",
+          "gold_id": "r05",
+          "sim": 0.914
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Fluency in SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.919
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd08",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Fluency in SQL and a scripting language (Python or R).",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "priority": "must",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2787,
+      "input_tokens": 2056,
+      "output_tokens": 446,
+      "cost_usd": 0.00023,
+      "n_predicted": 11,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.6363636363636364,
+      "recall": 1.0,
+      "f1": 0.7777777777777778,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Fluency in SQL and a scripting language (Python or R).",
+          "gold_id": "r03",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "gold_id": "r06",
+          "sim": 0.917
+        },
+        {
+          "predicted": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "gold_id": "r07",
+          "sim": 0.91
+        },
+        {
+          "predicted": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "gold_id": "r04",
+          "sim": 0.896
+        },
+        {
+          "predicted": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "gold_id": "r05",
+          "sim": 0.876
+        },
+        {
+          "predicted": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "gold_id": "r02",
+          "sim": 0.87
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.802
+          }
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.814
+          }
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.787
+          }
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.807
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd08",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Fluency in SQL and a scripting language (Python or R).",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "priority": "must",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2591,
+      "input_tokens": 2056,
+      "output_tokens": 446,
+      "cost_usd": 0.00023,
+      "n_predicted": 11,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.6363636363636364,
+      "recall": 1.0,
+      "f1": 0.7777777777777778,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Fluency in SQL and a scripting language (Python or R).",
+          "gold_id": "r03",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "gold_id": "r06",
+          "sim": 0.917
+        },
+        {
+          "predicted": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "gold_id": "r07",
+          "sim": 0.91
+        },
+        {
+          "predicted": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "gold_id": "r04",
+          "sim": 0.896
+        },
+        {
+          "predicted": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "gold_id": "r05",
+          "sim": 0.876
+        },
+        {
+          "predicted": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "gold_id": "r02",
+          "sim": 0.87
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.802
+          }
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.814
+          }
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.787
+          }
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.807
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd08",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Fluency in SQL and a scripting language (Python or R).",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "priority": "must",
+          "category": "domain"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2766,
+      "input_tokens": 2056,
+      "output_tokens": 446,
+      "cost_usd": 0.00023,
+      "n_predicted": 11,
+      "n_gold": 7,
+      "n_matched": 7,
+      "precision": 0.6363636363636364,
+      "recall": 1.0,
+      "f1": 0.7777777777777778,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Master’s degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Fluency in SQL and a scripting language (Python or R).",
+          "gold_id": "r03",
+          "sim": 0.992
+        },
+        {
+          "predicted": "Strong critical thinking when working with AI-generated suggestions, with a clear approach to validating correctness, performance, security, and maintainability.",
+          "gold_id": "r06",
+          "sim": 0.917
+        },
+        {
+          "predicted": "Ability to connect data analysis to real business problems, in order to impact business performance.",
+          "gold_id": "r07",
+          "sim": 0.91
+        },
+        {
+          "predicted": "Experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields.",
+          "gold_id": "r04",
+          "sim": 0.896
+        },
+        {
+          "predicted": "Excellent communication skills and the ability to explain learnings to both technical and non-technical partners.",
+          "gold_id": "r05",
+          "sim": 0.876
+        },
+        {
+          "predicted": "Ability to manipulate large data sets with high dimensionality and complexity.",
+          "gold_id": "r02",
+          "sim": 0.87
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design and implement core metrics that guide the team efforts and help design and evaluate A/B experiments that drive these metrics.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.802
+          }
+        },
+        {
+          "text": "Explore alternative experimentation techniques to help internal teams evaluate their ideas faster.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.814
+          }
+        },
+        {
+          "text": "Work cross-functionally to build and communicate key insights, and collaborate closely with product managers, engineers, designers, and researchers to help build the next experiences on Moodloom.",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.787
+          }
+        },
+        {
+          "text": "Contribute to our product roadmap and mission - to bring everyone the inspiration to create a life they love - using data and exploratory analysis to understand user behavior and trends, and identify opportunities for product innovation.",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.807
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd09",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Applied industry experience building forecasts in messy real world settings",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Demonstrated ability to connect technical results to real-world recommendations",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong command of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong command of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Exceptional communication skills, both written and verbal",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience operating at a high-growth consumer technology company",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience at a public company with investor-grade reporting and forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "An impressive Verbly streak",
+          "priority": "nice",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1869,
+      "input_tokens": 1637,
+      "output_tokens": 283,
+      "cost_usd": 0.000166,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "priority_correct": 8,
+      "category_correct": 3,
+      "matches": [
+        {
+          "predicted": "Experience at a public company with investor-grade reporting and forecasting",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "An impressive Verbly streak",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Applied industry experience building forecasts in messy real world settings",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "gold_id": "r02",
+          "sim": 0.966
+        },
+        {
+          "predicted": "Experience operating at a high-growth consumer technology company",
+          "gold_id": "r06",
+          "sim": 0.928
+        },
+        {
+          "predicted": "Exceptional communication skills, both written and verbal",
+          "gold_id": "r05",
+          "sim": 0.907
+        },
+        {
+          "predicted": "Strong command of SQL",
+          "gold_id": "r04",
+          "sim": 0.889
+        },
+        {
+          "predicted": "Demonstrated ability to connect technical results to real-world recommendations",
+          "gold_id": "r03",
+          "sim": 0.874
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong command of Python",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.857
+          }
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.918
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd09",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Applied industry experience building forecasts in messy real world settings",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Demonstrated ability to connect technical results to real-world recommendations",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong command of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong command of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Exceptional communication skills, both written and verbal",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Experience operating at a high-growth consumer technology company",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience at a public company with investor-grade reporting and forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "An impressive Verbly streak",
+          "priority": "nice",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1995,
+      "input_tokens": 1637,
+      "output_tokens": 283,
+      "cost_usd": 0.000166,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "priority_correct": 8,
+      "category_correct": 3,
+      "matches": [
+        {
+          "predicted": "Experience at a public company with investor-grade reporting and forecasting",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "An impressive Verbly streak",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Applied industry experience building forecasts in messy real world settings",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "gold_id": "r02",
+          "sim": 0.966
+        },
+        {
+          "predicted": "Experience operating at a high-growth consumer technology company",
+          "gold_id": "r06",
+          "sim": 0.928
+        },
+        {
+          "predicted": "Exceptional communication skills, both written and verbal",
+          "gold_id": "r05",
+          "sim": 0.907
+        },
+        {
+          "predicted": "Strong command of SQL",
+          "gold_id": "r04",
+          "sim": 0.889
+        },
+        {
+          "predicted": "Demonstrated ability to connect technical results to real-world recommendations",
+          "gold_id": "r03",
+          "sim": 0.874
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong command of Python",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.857
+          }
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.918
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd09",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Applied industry experience building forecasts in messy real world settings",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Demonstrated ability to connect technical results to real-world recommendations",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong command of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong command of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience building forecasts in high-growth consumer technology company",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience at a public company with investor-grade reporting and forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "Exceptional communication skills, both written and verbal",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to translate product and business changes into technical requirements",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "priority": "nice",
+          "category": "experience_years"
+        },
+        {
+          "text": "An impressive Verbly streak",
+          "priority": "nice",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2144,
+      "input_tokens": 1637,
+      "output_tokens": 310,
+      "cost_usd": 0.000173,
+      "n_predicted": 11,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578948,
+      "priority_correct": 8,
+      "category_correct": 3,
+      "matches": [
+        {
+          "predicted": "Experience at a public company with investor-grade reporting and forecasting",
+          "gold_id": "r07",
+          "sim": 1.0
+        },
+        {
+          "predicted": "An impressive Verbly streak",
+          "gold_id": "r08",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Applied industry experience building forecasts in messy real world settings",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Graduate degree in Data Science, Statistics, Economics, or related quantitative field",
+          "gold_id": "r02",
+          "sim": 0.966
+        },
+        {
+          "predicted": "Experience building forecasts in high-growth consumer technology company",
+          "gold_id": "r06",
+          "sim": 0.933
+        },
+        {
+          "predicted": "Ability to translate product and business changes into technical requirements",
+          "gold_id": "r03",
+          "sim": 0.907
+        },
+        {
+          "predicted": "Exceptional communication skills, both written and verbal",
+          "gold_id": "r05",
+          "sim": 0.907
+        },
+        {
+          "predicted": "Strong command of SQL",
+          "gold_id": "r04",
+          "sim": 0.889
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Demonstrated ability to connect technical results to real-world recommendations",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.874
+          }
+        },
+        {
+          "text": "Strong command of Python",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.857
+          }
+        },
+        {
+          "text": "Experience with user growth forecasting",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.918
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd10",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Strong working knowledge of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of dbt",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Understanding of the data foundations required for reliable AI",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Familiarity with Salesforce",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to identify user needs and translate them into robust, scalable data products",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "priority": "must",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2747,
+      "input_tokens": 2106,
+      "output_tokens": 395,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 0.8888888888888888,
+      "f1": 0.6956521739130435,
+      "priority_correct": 7,
+      "category_correct": 3,
+      "matches": [
+        {
+          "predicted": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "gold_id": "r03",
+          "sim": 0.963
+        },
+        {
+          "predicted": "Familiarity with Salesforce",
+          "gold_id": "r06",
+          "sim": 0.947
+        },
+        {
+          "predicted": "Strong working knowledge of dbt",
+          "gold_id": "r02",
+          "sim": 0.941
+        },
+        {
+          "predicted": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "gold_id": "r09",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Ability to identify user needs and translate them into robust, scalable data products",
+          "gold_id": "r07",
+          "sim": 0.929
+        },
+        {
+          "predicted": "Understanding of the data foundations required for reliable AI",
+          "gold_id": "r04",
+          "sim": 0.916
+        },
+        {
+          "predicted": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "gold_id": "r05",
+          "sim": 0.905
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong working knowledge of SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.901
+          }
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.888
+          }
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.913
+          }
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.907
+          }
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.897
+          }
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.928
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r08",
+          "text": "Breaking ambiguous problems down into tangible steps and working toward an impactful solution"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd10",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Strong working knowledge of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of dbt",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Understanding of the data foundations required for reliable AI",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Familiarity with Salesforce",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to identify user needs and translate them into robust, scalable data products",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "priority": "must",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2376,
+      "input_tokens": 2106,
+      "output_tokens": 395,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 0.8888888888888888,
+      "f1": 0.6956521739130435,
+      "priority_correct": 7,
+      "category_correct": 3,
+      "matches": [
+        {
+          "predicted": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "gold_id": "r03",
+          "sim": 0.963
+        },
+        {
+          "predicted": "Familiarity with Salesforce",
+          "gold_id": "r06",
+          "sim": 0.947
+        },
+        {
+          "predicted": "Strong working knowledge of dbt",
+          "gold_id": "r02",
+          "sim": 0.941
+        },
+        {
+          "predicted": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "gold_id": "r09",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Ability to identify user needs and translate them into robust, scalable data products",
+          "gold_id": "r07",
+          "sim": 0.929
+        },
+        {
+          "predicted": "Understanding of the data foundations required for reliable AI",
+          "gold_id": "r04",
+          "sim": 0.916
+        },
+        {
+          "predicted": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "gold_id": "r05",
+          "sim": 0.905
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong working knowledge of SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.901
+          }
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.888
+          }
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.913
+          }
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.907
+          }
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.897
+          }
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.928
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r08",
+          "text": "Breaking ambiguous problems down into tangible steps and working toward an impactful solution"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd10",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Strong working knowledge of SQL",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of dbt",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "priority": "must",
+          "category": "infra"
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "priority": "must",
+          "category": "data"
+        },
+        {
+          "text": "Understanding of the data foundations required for reliable AI",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Familiarity with Salesforce",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "Ability to identify user needs and translate them into robust, scalable data products",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "priority": "must",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2550,
+      "input_tokens": 2106,
+      "output_tokens": 395,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 0.8888888888888888,
+      "f1": 0.6956521739130435,
+      "priority_correct": 7,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "3+ years of work experience in an analytics engineering or business intelligence role",
+          "gold_id": "r01",
+          "sim": 0.998
+        },
+        {
+          "predicted": "Hands-on experience with BI tools (Sigma/Looker/Tableau)",
+          "gold_id": "r03",
+          "sim": 0.963
+        },
+        {
+          "predicted": "Familiarity with Salesforce",
+          "gold_id": "r06",
+          "sim": 0.947
+        },
+        {
+          "predicted": "Strong working knowledge of dbt",
+          "gold_id": "r02",
+          "sim": 0.941
+        },
+        {
+          "predicted": "Ability to communicate findings and recommendations clearly to both technical and non-technical audiences",
+          "gold_id": "r09",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Ability to identify user needs and translate them into robust, scalable data products",
+          "gold_id": "r07",
+          "sim": 0.929
+        },
+        {
+          "predicted": "Understanding of the data foundations required for reliable AI",
+          "gold_id": "r04",
+          "sim": 0.916
+        },
+        {
+          "predicted": "Demonstrated experience integrating AI tools into day-to-day analytics engineering workflows",
+          "gold_id": "r05",
+          "sim": 0.905
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Strong working knowledge of SQL",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.901
+          }
+        },
+        {
+          "text": "Strong working knowledge of Python",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.888
+          }
+        },
+        {
+          "text": "Strong working knowledge of data modeling",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.913
+          }
+        },
+        {
+          "text": "Strong working knowledge of data visualization",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.907
+          }
+        },
+        {
+          "text": "Hands-on experience with Databricks",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.897
+          }
+        },
+        {
+          "text": "Hands-on experience with cloud data warehouses (Snowflake)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.928
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r08",
+          "text": "Breaking ambiguous problems down into tangible steps and working toward an impactful solution"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd11",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Expertise in querying relational databases (SQL)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of online experimentation (A/B testing)",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Deep understanding of causal inference and statistical techniques",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong technical communication / data storytelling skills",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to tackle ambiguous and undefined problems",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners",
+          "priority": "nice",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1905,
+      "input_tokens": 2016,
+      "output_tokens": 303,
+      "cost_usd": 0.000194,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 5,
+      "precision": 0.5,
+      "recall": 0.625,
+      "f1": 0.5555555555555556,
+      "priority_correct": 5,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Strong technical communication / data storytelling skills",
+          "gold_id": "r06",
+          "sim": 0.985
+        },
+        {
+          "predicted": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "gold_id": "r02",
+          "sim": 0.985
+        },
+        {
+          "predicted": "Deep understanding of online experimentation (A/B testing)",
+          "gold_id": "r04",
+          "sim": 0.96
+        },
+        {
+          "predicted": "Expertise in querying relational databases (SQL)",
+          "gold_id": "r03",
+          "sim": 0.915
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.974
+          }
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.876
+          }
+        },
+        {
+          "text": "Deep understanding of causal inference and statistical techniques",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.906
+          }
+        },
+        {
+          "text": "Ability to tackle ambiguous and undefined problems",
+          "best_gold": {
+            "gold_id": "r08",
+            "sim": 0.846
+          }
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.782
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r05",
+          "text": "Comfortable in fast-paced environments, with a bias toward action"
+        },
+        {
+          "gold_id": "r07",
+          "text": "Discuss complex topic with technical and non-technical audiences alike"
+        },
+        {
+          "gold_id": "r08",
+          "text": "Tackling ambiguous problems by creating a plan, getting feedback and iterating"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd11",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Expertise in querying relational databases (SQL)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of online experimentation (A/B testing)",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Causal inference and statistical techniques",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong technical communication / data storytelling skills",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to tackle ambiguous and undefined problems",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners",
+          "priority": "nice",
+          "category": "soft"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2198,
+      "input_tokens": 2016,
+      "output_tokens": 302,
+      "cost_usd": 0.000193,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 5,
+      "precision": 0.5,
+      "recall": 0.625,
+      "f1": 0.5555555555555556,
+      "priority_correct": 5,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Strong technical communication / data storytelling skills",
+          "gold_id": "r06",
+          "sim": 0.985
+        },
+        {
+          "predicted": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "gold_id": "r02",
+          "sim": 0.985
+        },
+        {
+          "predicted": "Deep understanding of online experimentation (A/B testing)",
+          "gold_id": "r04",
+          "sim": 0.96
+        },
+        {
+          "predicted": "Expertise in querying relational databases (SQL)",
+          "gold_id": "r03",
+          "sim": 0.915
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.974
+          }
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.876
+          }
+        },
+        {
+          "text": "Causal inference and statistical techniques",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.848
+          }
+        },
+        {
+          "text": "Ability to tackle ambiguous and undefined problems",
+          "best_gold": {
+            "gold_id": "r08",
+            "sim": 0.846
+          }
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.782
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r05",
+          "text": "Comfortable in fast-paced environments, with a bias toward action"
+        },
+        {
+          "gold_id": "r07",
+          "text": "Discuss complex topic with technical and non-technical audiences alike"
+        },
+        {
+          "gold_id": "r08",
+          "text": "Tackling ambiguous problems by creating a plan, getting feedback and iterating"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd11",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Expertise in querying relational databases (SQL)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Deep understanding of online experimentation (A/B testing), causal inference, and statistical techniques",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Strong technical communication / data storytelling skills",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Ability to tackle ambiguous and undefined problems by creating an action plan, getting feedback, and iterating",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners in data science best practices and methods",
+          "priority": "nice",
+          "category": "soft"
+        },
+        {
+          "text": "Create new ETLs, tables, dashboards, and other self-serve tools",
+          "priority": "nice",
+          "category": "data"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2299,
+      "input_tokens": 2016,
+      "output_tokens": 338,
+      "cost_usd": 0.000202,
+      "n_predicted": 10,
+      "n_gold": 8,
+      "n_matched": 6,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666665,
+      "priority_correct": 6,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Deep understanding of online experimentation (A/B testing), causal inference, and statistical techniques",
+          "gold_id": "r04",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Advanced degree (Masters or Ph.D.) in a quantitative field",
+          "gold_id": "r01",
+          "sim": 0.997
+        },
+        {
+          "predicted": "Strong technical communication / data storytelling skills",
+          "gold_id": "r06",
+          "sim": 0.985
+        },
+        {
+          "predicted": "4+ years of industry experience in applied science or data science roles for Ph.D. holders",
+          "gold_id": "r02",
+          "sim": 0.985
+        },
+        {
+          "predicted": "Ability to tackle ambiguous and undefined problems by creating an action plan, getting feedback, and iterating",
+          "gold_id": "r08",
+          "sim": 0.944
+        },
+        {
+          "predicted": "Expertise in querying relational databases (SQL)",
+          "gold_id": "r03",
+          "sim": 0.915
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "5+ years of industry experience in applied science or data science roles for M.S. holders",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.974
+          }
+        },
+        {
+          "text": "Programming languages (e.g., R / Python)",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.876
+          }
+        },
+        {
+          "text": "Mentor more junior data scientists and business partners in data science best practices and methods",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.777
+          }
+        },
+        {
+          "text": "Create new ETLs, tables, dashboards, and other self-serve tools",
+          "best_gold": {
+            "gold_id": "r03",
+            "sim": 0.734
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r05",
+          "text": "Comfortable in fast-paced environments, with a bias toward action"
+        },
+        {
+          "gold_id": "r07",
+          "text": "Discuss complex topic with technical and non-technical audiences alike"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd12",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS/MS in Computer Science, or a related field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "2+ years of experience in machine learning modeling or related fields",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with translating state-of-the-art ML research into production systems",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Proficiency in Python, Golang, or other programming language",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "priority": "must",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2810,
+      "input_tokens": 1814,
+      "output_tokens": 466,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "priority_correct": 8,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "BS/MS in Computer Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Proficiency in Python, Golang, or other programming language",
+          "gold_id": "r06",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "gold_id": "r03",
+          "sim": 0.99
+        },
+        {
+          "predicted": "2+ years of experience in machine learning modeling or related fields",
+          "gold_id": "r02",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "gold_id": "r04",
+          "sim": 0.97
+        },
+        {
+          "predicted": "Experience with translating state-of-the-art ML research into production systems",
+          "gold_id": "r05",
+          "sim": 0.948
+        },
+        {
+          "predicted": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "gold_id": "r07",
+          "sim": 0.924
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.889
+          }
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.839
+          }
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.846
+          }
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.788
+          }
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.874
+          }
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.811
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd12",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS/MS in Computer Science, or a related field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "2+ years of experience in machine learning modeling or related fields",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with translating state-of-the-art ML research into production systems",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Proficiency in Python, Golang, or other programming language",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "priority": "must",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2710,
+      "input_tokens": 1814,
+      "output_tokens": 466,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "priority_correct": 8,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "BS/MS in Computer Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Proficiency in Python, Golang, or other programming language",
+          "gold_id": "r06",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "gold_id": "r03",
+          "sim": 0.99
+        },
+        {
+          "predicted": "2+ years of experience in machine learning modeling or related fields",
+          "gold_id": "r02",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "gold_id": "r04",
+          "sim": 0.97
+        },
+        {
+          "predicted": "Experience with translating state-of-the-art ML research into production systems",
+          "gold_id": "r05",
+          "sim": 0.948
+        },
+        {
+          "predicted": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "gold_id": "r07",
+          "sim": 0.924
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.889
+          }
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.839
+          }
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.846
+          }
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.788
+          }
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.874
+          }
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.811
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd12",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS/MS in Computer Science, or a related field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "2+ years of experience in machine learning modeling or related fields",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "priority": "must",
+          "category": "domain"
+        },
+        {
+          "text": "Experience with translating state-of-the-art ML research into production systems",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Proficiency in Python, Golang, or other programming language",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "priority": "must",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2760,
+      "input_tokens": 1814,
+      "output_tokens": 466,
+      "cost_usd": 0.000221,
+      "n_predicted": 14,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "priority_correct": 8,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "Strong communication and interpersonal skills for effective cross-functional collaboration",
+          "gold_id": "r08",
+          "sim": 0.997
+        },
+        {
+          "predicted": "BS/MS in Computer Science, or a related field",
+          "gold_id": "r01",
+          "sim": 0.996
+        },
+        {
+          "predicted": "Proficiency in Python, Golang, or other programming language",
+          "gold_id": "r06",
+          "sim": 0.995
+        },
+        {
+          "predicted": "Experience with deep learning technologies for recommendation systems, including TensorFlow, PyTorch, or similar frameworks",
+          "gold_id": "r03",
+          "sim": 0.99
+        },
+        {
+          "predicted": "2+ years of experience in machine learning modeling or related fields",
+          "gold_id": "r02",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Understanding of statistical concepts such as hypothesis testing, regression analysis, and performance evaluation metrics for machine learning",
+          "gold_id": "r04",
+          "sim": 0.97
+        },
+        {
+          "predicted": "Experience with translating state-of-the-art ML research into production systems",
+          "gold_id": "r05",
+          "sim": 0.948
+        },
+        {
+          "predicted": "Proven ability to tackle ambiguous problems and deliver solutions at scale",
+          "gold_id": "r07",
+          "sim": 0.924
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Design, build, and deploy machine learning models for real-time applications",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.889
+          }
+        },
+        {
+          "text": "Design and implement feature pipelines, model training workflows, and serving infrastructure",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.839
+          }
+        },
+        {
+          "text": "Evaluate ML system performance against business KPIs, run experiments, and drive continuous model improvement",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.846
+          }
+        },
+        {
+          "text": "Partner with ML engineers, product managers, data scientists, and software engineers to align ML initiatives with business goals",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.788
+          }
+        },
+        {
+          "text": "Leverage data-driven insights to inform and refine ML strategies and solutions",
+          "best_gold": {
+            "gold_id": "r05",
+            "sim": 0.874
+          }
+        },
+        {
+          "text": "Write production-level code and participate in code reviews to ensure quality and share knowledge across the team",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.811
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd13",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of industry experience in applied ML/AI",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Post-training experience with open-source models",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Agentic development experience",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Built and shipped agents with LangGraph or equivalent frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience deploying ML/AI applications to real-time production use cases",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Hands-on experience with PyTorch",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Publications at top-tier peer-reviewed research venues",
+          "priority": "nice",
+          "category": "education"
+        }
+      ],
+      "attempt_statuses": [
+        "schema_error",
+        "ok"
+      ],
+      "latency_ms": 6799,
+      "input_tokens": 4523,
+      "output_tokens": 1148,
+      "cost_usd": 0.000546,
+      "n_predicted": 12,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.6666666666666666,
+      "recall": 0.8888888888888888,
+      "f1": 0.761904761904762,
+      "priority_correct": 8,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "Publications at top-tier peer-reviewed research venues",
+          "gold_id": "r09",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Built and shipped agents with LangGraph or equivalent frameworks",
+          "gold_id": "r03",
+          "sim": 1.0
+        },
+        {
+          "predicted": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "gold_id": "r08",
+          "sim": 0.995
+        },
+        {
+          "predicted": "3+ years of industry experience in applied ML/AI",
+          "gold_id": "r01",
+          "sim": 0.976
+        },
+        {
+          "predicted": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Experience deploying ML/AI applications to real-time production use cases",
+          "gold_id": "r05",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Hands-on experience with PyTorch",
+          "gold_id": "r06",
+          "sim": 0.932
+        },
+        {
+          "predicted": "Post-training experience with open-source models",
+          "gold_id": "r02",
+          "sim": 0.893
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.875
+          }
+        },
+        {
+          "text": "Agentic development experience",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.783
+          }
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.847
+          }
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.903
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r04",
+          "text": "Designing metrics and offline/online evaluation for generative AI systems"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd13",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of industry experience in applied ML/AI",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Post-training experience with open-source models",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Agentic development experience with LangGraph or equivalent frameworks",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience deploying ML/AI applications to real-time production use cases",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Hands-on experience with PyTorch",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Publications at top-tier peer-reviewed research venues",
+          "priority": "nice",
+          "category": "education"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2266,
+      "input_tokens": 2239,
+      "output_tokens": 339,
+      "cost_usd": 0.000216,
+      "n_predicted": 11,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.7272727272727273,
+      "recall": 0.8888888888888888,
+      "f1": 0.7999999999999999,
+      "priority_correct": 8,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Publications at top-tier peer-reviewed research venues",
+          "gold_id": "r09",
+          "sim": 1.0
+        },
+        {
+          "predicted": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "gold_id": "r08",
+          "sim": 0.995
+        },
+        {
+          "predicted": "3+ years of industry experience in applied ML/AI",
+          "gold_id": "r01",
+          "sim": 0.976
+        },
+        {
+          "predicted": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Experience deploying ML/AI applications to real-time production use cases",
+          "gold_id": "r05",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Hands-on experience with PyTorch",
+          "gold_id": "r06",
+          "sim": 0.932
+        },
+        {
+          "predicted": "Post-training experience with open-source models",
+          "gold_id": "r02",
+          "sim": 0.893
+        },
+        {
+          "predicted": "Agentic development experience with LangGraph or equivalent frameworks",
+          "gold_id": "r03",
+          "sim": 0.89
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.875
+          }
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.847
+          }
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.903
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r04",
+          "text": "Designing metrics and offline/online evaluation for generative AI systems"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd13",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "3+ years of industry experience in applied ML/AI",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "MS or PhD in Computer Science, Machine Learning, Artificial Intelligence or a related technical field",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "Post-training experience with open-source models",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Agentic development experience with LangGraph or equivalent frameworks",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Experience deploying ML/AI applications to real-time production use cases",
+          "priority": "must",
+          "category": "ml"
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Hands-on experience with PyTorch",
+          "priority": "must",
+          "category": "framework"
+        },
+        {
+          "text": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "priority": "nice",
+          "category": "domain"
+        },
+        {
+          "text": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "priority": "nice",
+          "category": "education"
+        },
+        {
+          "text": "Publications at top-tier peer-reviewed research venues",
+          "priority": "nice",
+          "category": "education"
+        }
+      ],
+      "attempt_statuses": [
+        "schema_error",
+        "ok"
+      ],
+      "latency_ms": 7255,
+      "input_tokens": 4523,
+      "output_tokens": 1161,
+      "cost_usd": 0.00055,
+      "n_predicted": 12,
+      "n_gold": 9,
+      "n_matched": 8,
+      "precision": 0.6666666666666666,
+      "recall": 0.8888888888888888,
+      "f1": 0.761904761904762,
+      "priority_correct": 8,
+      "category_correct": 4,
+      "matches": [
+        {
+          "predicted": "Publications at top-tier peer-reviewed research venues",
+          "gold_id": "r09",
+          "sim": 1.0
+        },
+        {
+          "predicted": "PhD in Computer Science, Machine Learning, Statistics, or a related technical field",
+          "gold_id": "r08",
+          "sim": 0.995
+        },
+        {
+          "predicted": "3+ years of industry experience in applied ML/AI",
+          "gold_id": "r01",
+          "sim": 0.976
+        },
+        {
+          "predicted": "Experience applying ML/AI to customer support or trust & safety workflows",
+          "gold_id": "r07",
+          "sim": 0.95
+        },
+        {
+          "predicted": "Experience deploying ML/AI applications to real-time production use cases",
+          "gold_id": "r05",
+          "sim": 0.938
+        },
+        {
+          "predicted": "Hands-on experience with PyTorch",
+          "gold_id": "r06",
+          "sim": 0.932
+        },
+        {
+          "predicted": "Post-training experience with open-source models",
+          "gold_id": "r02",
+          "sim": 0.893
+        },
+        {
+          "predicted": "Agentic development experience with LangGraph or equivalent frameworks",
+          "gold_id": "r03",
+          "sim": 0.89
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "MS or PhD in Computer Science, Machine Learning, Artificial Intelligence or a related technical field",
+          "best_gold": {
+            "gold_id": "r08",
+            "sim": 0.98
+          }
+        },
+        {
+          "text": "Hands-on familiarity with fine-tuning and preference-tuning paradigms such as SFT, LoRA, RLHF, RLAIF, and RLVR",
+          "best_gold": {
+            "gold_id": "r02",
+            "sim": 0.875
+          }
+        },
+        {
+          "text": "Experience with AI/LLM evaluation",
+          "best_gold": {
+            "gold_id": "r04",
+            "sim": 0.847
+          }
+        },
+        {
+          "text": "Strong programming skills in Python",
+          "best_gold": {
+            "gold_id": "r06",
+            "sim": 0.903
+          }
+        }
+      ],
+      "unmatched_gold": [
+        {
+          "gold_id": "r04",
+          "text": "Designing metrics and offline/online evaluation for generative AI systems"
+        }
+      ]
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd14",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS or MS degree in Computer Science (or similar degree).",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Proficiency in C/C++ for embedded Linux environments.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Must be willing and able to work onsite five days per week.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2649,
+      "input_tokens": 2329,
+      "output_tokens": 310,
+      "cost_usd": 0.000214,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Proficiency in C/C++ for embedded Linux environments.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "gold_id": "r02",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "gold_id": "r07",
+          "sim": 0.989
+        },
+        {
+          "predicted": "BS or MS degree in Computer Science (or similar degree).",
+          "gold_id": "r01",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "gold_id": "r06",
+          "sim": 0.982
+        },
+        {
+          "predicted": "Must be willing and able to work onsite five days per week.",
+          "gold_id": "r04",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "gold_id": "r05",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "gold_id": "r08",
+          "sim": 0.93
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd14",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS or MS degree in Computer Science (or similar degree).",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Proficiency in C/C++ for embedded Linux environments.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Must be willing and able to work onsite five days per week.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1927,
+      "input_tokens": 2329,
+      "output_tokens": 310,
+      "cost_usd": 0.000214,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Proficiency in C/C++ for embedded Linux environments.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "gold_id": "r02",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "gold_id": "r07",
+          "sim": 0.989
+        },
+        {
+          "predicted": "BS or MS degree in Computer Science (or similar degree).",
+          "gold_id": "r01",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "gold_id": "r06",
+          "sim": 0.982
+        },
+        {
+          "predicted": "Must be willing and able to work onsite five days per week.",
+          "gold_id": "r04",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "gold_id": "r05",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "gold_id": "r08",
+          "sim": 0.93
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd14",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "BS or MS degree in Computer Science (or similar degree).",
+          "priority": "must",
+          "category": "education"
+        },
+        {
+          "text": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "priority": "must",
+          "category": "experience_years"
+        },
+        {
+          "text": "Proficiency in C/C++ for embedded Linux environments.",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Must be willing and able to work onsite five days per week.",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "priority": "nice",
+          "category": "framework"
+        },
+        {
+          "text": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "priority": "nice",
+          "category": "practice"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1936,
+      "input_tokens": 2329,
+      "output_tokens": 310,
+      "cost_usd": 0.000214,
+      "n_predicted": 8,
+      "n_gold": 8,
+      "n_matched": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "priority_correct": 8,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Proficiency in C/C++ for embedded Linux environments.",
+          "gold_id": "r03",
+          "sim": 0.995
+        },
+        {
+          "predicted": "5+ years of professional experience in embedded systems development, with a focus on video streaming applications.",
+          "gold_id": "r02",
+          "sim": 0.989
+        },
+        {
+          "predicted": "Solid understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) and adaptive bitrate streaming.",
+          "gold_id": "r07",
+          "sim": 0.989
+        },
+        {
+          "predicted": "BS or MS degree in Computer Science (or similar degree).",
+          "gold_id": "r01",
+          "sim": 0.984
+        },
+        {
+          "predicted": "Familiarity with multimedia frameworks such as GStreamer, FFmpeg, or custom video pipelines.",
+          "gold_id": "r06",
+          "sim": 0.982
+        },
+        {
+          "predicted": "Must be willing and able to work onsite five days per week.",
+          "gold_id": "r04",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Strong hands-on experience with video codecs (H.264, H.265/HEVC, AV1) and hardware-accelerated encoding/decoding pipelines.",
+          "gold_id": "r05",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Experience optimizing for low latency and startup time (TTFF) under constrained resources.",
+          "gold_id": "r08",
+          "sim": 0.93
+        }
+      ],
+      "unmatched_predicted": [],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd15",
+      "run": 0,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Proficiency with Ruby and Ruby on Rails",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proven experience writing testable code in Ruby on Rails",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with GraphQL is a plus",
+          "priority": "nice",
+          "category": "language"
+        },
+        {
+          "text": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "priority": "must",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2403,
+      "input_tokens": 2306,
+      "output_tokens": 351,
+      "cost_usd": 0.000223,
+      "n_predicted": 10,
+      "n_gold": 9,
+      "n_matched": 9,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526316,
+      "priority_correct": 7,
+      "category_correct": 5,
+      "matches": [
+        {
+          "predicted": "Proficiency with Ruby and Ruby on Rails",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "gold_id": "r07",
+          "sim": 0.987
+        },
+        {
+          "predicted": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "gold_id": "r09",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Experience with GraphQL is a plus",
+          "gold_id": "r04",
+          "sim": 0.953
+        },
+        {
+          "predicted": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "gold_id": "r06",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "gold_id": "r05",
+          "sim": 0.923
+        },
+        {
+          "predicted": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "gold_id": "r08",
+          "sim": 0.889
+        },
+        {
+          "predicted": "Proven experience writing testable code in Ruby on Rails",
+          "gold_id": "r02",
+          "sim": 0.889
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.773
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd15",
+      "run": 1,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Proficiency with Ruby and Ruby on Rails",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proven experience writing testable code in Ruby on Rails",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with GraphQL is a plus",
+          "priority": "nice",
+          "category": "language"
+        },
+        {
+          "text": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "priority": "must",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2160,
+      "input_tokens": 2306,
+      "output_tokens": 351,
+      "cost_usd": 0.000223,
+      "n_predicted": 10,
+      "n_gold": 9,
+      "n_matched": 9,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526316,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Proficiency with Ruby and Ruby on Rails",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "gold_id": "r07",
+          "sim": 0.987
+        },
+        {
+          "predicted": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "gold_id": "r09",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Experience with GraphQL is a plus",
+          "gold_id": "r04",
+          "sim": 0.953
+        },
+        {
+          "predicted": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "gold_id": "r06",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "gold_id": "r05",
+          "sim": 0.923
+        },
+        {
+          "predicted": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "gold_id": "r08",
+          "sim": 0.889
+        },
+        {
+          "predicted": "Proven experience writing testable code in Ruby on Rails",
+          "gold_id": "r02",
+          "sim": 0.889
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.773
+          }
+        }
+      ],
+      "unmatched_gold": []
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "jd_id": "jd15",
+      "run": 2,
+      "status": "ok",
+      "predicted": [
+        {
+          "text": "Proficiency with Ruby and Ruby on Rails",
+          "priority": "must",
+          "category": "language"
+        },
+        {
+          "text": "Proven experience writing testable code in Ruby on Rails",
+          "priority": "must",
+          "category": "practice"
+        },
+        {
+          "text": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "priority": "nice",
+          "category": "infra"
+        },
+        {
+          "text": "Experience with GraphQL is a plus",
+          "priority": "nice",
+          "category": "language"
+        },
+        {
+          "text": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "priority": "nice",
+          "category": "practice"
+        },
+        {
+          "text": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "priority": "must",
+          "category": "soft"
+        },
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "priority": "must",
+          "category": "experience_years"
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2311,
+      "input_tokens": 2306,
+      "output_tokens": 351,
+      "cost_usd": 0.000223,
+      "n_predicted": 10,
+      "n_gold": 9,
+      "n_matched": 9,
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9473684210526316,
+      "priority_correct": 7,
+      "category_correct": 6,
+      "matches": [
+        {
+          "predicted": "Proficiency with Ruby and Ruby on Rails",
+          "gold_id": "r01",
+          "sim": 1.0
+        },
+        {
+          "predicted": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
+          "gold_id": "r03",
+          "sim": 0.994
+        },
+        {
+          "predicted": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
+          "gold_id": "r07",
+          "sim": 0.987
+        },
+        {
+          "predicted": "Commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development",
+          "gold_id": "r09",
+          "sim": 0.965
+        },
+        {
+          "predicted": "Experience with GraphQL is a plus",
+          "gold_id": "r04",
+          "sim": 0.953
+        },
+        {
+          "predicted": "Demonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
+          "gold_id": "r06",
+          "sim": 0.943
+        },
+        {
+          "predicted": "Ability to self manage and organize in an asynchronous and collaborative work environment",
+          "gold_id": "r05",
+          "sim": 0.923
+        },
+        {
+          "predicted": "Proven ability to work effectively in a team including product managers, designers, and other engineers",
+          "gold_id": "r08",
+          "sim": 0.889
+        },
+        {
+          "predicted": "Proven experience writing testable code in Ruby on Rails",
+          "gold_id": "r02",
+          "sim": 0.889
+        }
+      ],
+      "unmatched_predicted": [
+        {
+          "text": "Participate in Tier 2 on-call rotations to assist troubleshooting product operations, security operations, and urgent engineering issues",
+          "best_gold": {
+            "gold_id": "r07",
+            "sim": 0.773
+          }
+        }
+      ],
+      "unmatched_gold": []
+    }
+  ]
+}

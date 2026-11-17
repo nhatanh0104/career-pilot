@@ -15,7 +15,7 @@ from app.llm.client import Prompt
 from app.llm.prompts.common import EVIDENCE_TAG, Evidence, chunk_label, escape_data, evidence_block
 from app.schemas.fit import MAX_CITATIONS
 
-__all__ = ["VERSION", "Evidence", "RequirementInput", "build", "chunk_label"]
+__all__ = ["FULL_CONTEXT_SUFFIX", "VERSION", "Evidence", "RequirementInput", "build", "chunk_label"]
 
 VERSION = "match_requirements.v3"
 
@@ -52,6 +52,24 @@ Assess every requirement, in the given order.
 """
 
 
+# The no-RAG baseline (eval ablation A): the whole profile as evidence, no per-requirement
+# search lists, so the sentences about them go. Its prompt version gets this suffix.
+FULL_CONTEXT_SUFFIX = "+full"
+_HINT_SENTENCES = (
+    (
+        ' and a "search first" list: the excerpts a search found for it, unranked. Usually '
+        "only one or two of them are relevant, and the evidence can also be an excerpt that "
+        "isn't listed.",
+        ".",
+    ),
+    ("Being on the search-first list is not a reason to cite an excerpt: leave out", "Leave out"),
+)
+SYSTEM_FULL_CONTEXT = SYSTEM
+for _old, _new in _HINT_SENTENCES:
+    assert _old in SYSTEM_FULL_CONTEXT, _old
+    SYSTEM_FULL_CONTEXT = SYSTEM_FULL_CONTEXT.replace(_old, _new)
+
+
 @dataclass(frozen=True)
 class RequirementInput:
     label: str  # "R1"
@@ -65,15 +83,19 @@ def _hints(chunk_ids: Sequence[int]) -> str:
     return ", ".join(chunk_label(c) for c in sorted(chunk_ids)) or "(nothing found)"
 
 
-def build(requirements: Sequence[RequirementInput], evidence: Sequence[Evidence]) -> Prompt:
-    """The evidence block comes first, as the cacheable prefix."""
+def build(
+    requirements: Sequence[RequirementInput], evidence: Sequence[Evidence], hints: bool = True
+) -> Prompt:
+    """The evidence block comes first, as the cacheable prefix. `hints=False` is the
+    full-context baseline: no "search first" lists (and no sentences about them)."""
     reqs = "\n".join(
-        f"{r.label} [{r.priority}] {r.text}\n   search first: {_hints(r.candidate_chunk_ids)}"
+        f"{r.label} [{r.priority}] {r.text}"
+        + (f"\n   search first: {_hints(r.candidate_chunk_ids)}" if hints else "")
         for r in requirements
     )
     return Prompt(
-        version=VERSION,
-        system=SYSTEM,
+        version=VERSION if hints else VERSION + FULL_CONTEXT_SUFFIX,
+        system=SYSTEM if hints else SYSTEM_FULL_CONTEXT,
         cacheable_prefix=evidence_block(evidence),
         user=f"<{REQUIREMENTS_TAG}>\n{escape_data(reqs, REQUIREMENTS_TAG)}\n</{REQUIREMENTS_TAG}>",
     )

@@ -8,7 +8,7 @@ outputs and without a database.
 import logging
 import uuid
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from sqlalchemy import exists, select
@@ -21,6 +21,7 @@ from app.models import Chunk, FitAnalysis, Job, Requirement, RequirementMatch
 from app.pipelines.citations import collect_evidence, validate_citations
 from app.retrieval.search import search_many
 from app.schemas.fit import FitMatchOutput, MatchLevel
+from app.schemas.search import SearchHit
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +31,11 @@ MAX_OUTPUT_TOKENS = 3072
 
 LEVEL_POINTS: dict[str, float] = {"strong": 1.0, "partial": 0.5, "none": 0.0}
 PRIORITY_WEIGHTS: dict[str, int] = {"must": 2, "nice": 1}
+
+# (session, embedder, user_id, requirement texts) → (hits per requirement, degraded).
+Retriever = Callable[
+    [Session, Embedder | None, uuid.UUID, list[str]], tuple[list[list[SearchHit]], bool]
+]
 
 
 class NoProfileError(Exception):
@@ -125,17 +131,23 @@ def analyze_job(
     user_id: uuid.UUID,
     job: Job,
     model: str | None = None,
+    retrieve: Retriever | None = None,
+    hints: bool = True,
 ) -> FitRun:
     """Run the pipeline for `job` and add the analysis to the session (not committed).
 
     Nothing is added if the LLM call fails. Raises `NoProfileError` before any LLM call when
-    the user has no chunks, and `LLMError` from the match call.
+    the user has no chunks, and `LLMError` from the match call. `retrieve` and `hints` exist
+    for the eval's ablations (other retrieval modes, the full-context baseline); the app
+    always uses hybrid `search_many` with the per-requirement hint lists.
     """
     requirements: list[Requirement] = list(job.requirements)
     if not session.scalar(select(exists().where(Chunk.user_id == user_id))):
         raise NoProfileError("Upload a résumé or notes before running a fit analysis.")
 
-    hits_per_req, degraded = search_many(session, embedder, user_id, [r.text for r in requirements])
+    hits_per_req, degraded = (retrieve or search_many)(
+        session, embedder, user_id, [r.text for r in requirements]
+    )
     candidates = {
         r.id: [hit.chunk_id for hit in hits]
         for r, hits in zip(requirements, hits_per_req, strict=True)
@@ -147,6 +159,7 @@ def analyze_job(
             for i, r in enumerate(requirements)
         ],
         list(evidence.values()),
+        hints=hints,
     )
 
     parsed = llm.parse(

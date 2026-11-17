@@ -1,0 +1,3934 @@
+{
+  "eval": "coach",
+  "version": "v1",
+  "created_at": "2026-11-17T11:43:21+00:00",
+  "git_sha": "30d90d8",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "answers_hash": "09b52ca0e1fba702",
+  "prompt_version": "evaluate_answer.v1",
+  "config": {
+    "models": [
+      "moonshotai.kimi-k2.5"
+    ],
+    "answers": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w5"
+    ],
+    "runs": 3,
+    "baseline": true,
+    "fit_analysis": "gold levels and gold evidence",
+    "question_citations": "gold evidence, at most 3",
+    "weakness_history": "empty (each evaluation rolled back)",
+    "embedding_model": "voyage-3.5",
+    "fake_llm": false
+  },
+  "results": {
+    "moonshotai.kimi-k2.5 [tools]": {
+      "n_calls": 30,
+      "n_unavailable_retries": 0,
+      "ok_rate": 1.0,
+      "errors": {},
+      "schema_valid_rate": 1.0,
+      "mean_overall_strong": 4.97,
+      "mean_overall_weak": 2.35,
+      "score_gap": 2.63,
+      "pairwise_accuracy": 1.0,
+      "dimensions": {
+        "strong": {
+          "structure": 4.93,
+          "relevance": 5,
+          "specificity": 4.93,
+          "evidence": 5
+        },
+        "weak": {
+          "structure": 2.2,
+          "relevance": 2.33,
+          "specificity": 2.4,
+          "evidence": 2.4
+        }
+      },
+      "tag_recall": 0.7143,
+      "tag_precision": 0.907,
+      "tag_f1": 0.7992,
+      "strong_false_tag_rate": 0.0,
+      "unsupported_caught": "3/3",
+      "unsupported_false_alarms": 0,
+      "tags": {
+        "no_metrics": 8,
+        "no_star_result": 6,
+        "missing_context": 5,
+        "too_generic": 13,
+        "off_topic": 5,
+        "unsupported_claim": 3,
+        "shallow_technical": 3
+      },
+      "iterations": {
+        "2": 16,
+        "3": 14
+      },
+      "mean_tool_calls": 2.93,
+      "tool_calls": {
+        "search_experience": 30,
+        "get_requirement": 28,
+        "get_weakness_history": 30
+      },
+      "tool_error_rate": 0.0,
+      "rejected_submits": 0,
+      "n_forced": 0,
+      "n_exhausted": 0,
+      "raw_citation_validity": 1.0,
+      "latency_ms_p50": 4776,
+      "latency_ms_p95": 7251,
+      "mean_cost_usd": 0.004676,
+      "total_cost_usd": 0.140267
+    },
+    "moonshotai.kimi-k2.5 [baseline]": {
+      "n_calls": 30,
+      "n_unavailable_retries": 0,
+      "ok_rate": 1.0,
+      "errors": {},
+      "schema_valid_rate": 1.0,
+      "mean_overall_strong": 4.85,
+      "mean_overall_weak": 2.27,
+      "score_gap": 2.58,
+      "pairwise_accuracy": 1.0,
+      "dimensions": {
+        "strong": {
+          "structure": 4.8,
+          "relevance": 5,
+          "specificity": 4.67,
+          "evidence": 4.8
+        },
+        "weak": {
+          "structure": 2.2,
+          "relevance": 2.53,
+          "specificity": 2.13,
+          "evidence": 2.13
+        }
+      },
+      "tag_recall": 0.619,
+      "tag_precision": 0.7949,
+      "tag_f1": 0.696,
+      "strong_false_tag_rate": 0.0667,
+      "unsupported_caught": "3/3",
+      "unsupported_false_alarms": 2,
+      "tags": {
+        "no_metrics": 10,
+        "no_star_result": 3,
+        "too_generic": 9,
+        "missing_context": 3,
+        "shallow_technical": 3,
+        "missing_tradeoffs": 1,
+        "vague_role": 2,
+        "unsupported_claim": 5,
+        "off_topic": 3
+      },
+      "iterations": {
+        "1": 30
+      },
+      "mean_tool_calls": 0.0,
+      "tool_calls": {},
+      "tool_error_rate": null,
+      "rejected_submits": 0,
+      "n_forced": 0,
+      "n_exhausted": 0,
+      "raw_citation_validity": 0.7719,
+      "latency_ms_p50": 3935,
+      "latency_ms_p95": 5818,
+      "mean_cost_usd": 0.001921,
+      "total_cost_usd": 0.057642
+    }
+  },
+  "per_call": [
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "retention insights leadership team Brightbasket presentation"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You clearly name the audience (leadership team), the decision at stake (roadmap items), and the concrete outcome (two roadmap items adopted). The specific techniques you used to make the analysis understandable—reframing around two questions, using risk bands instead of probabilities, and showing the financial impact—demonstrate sophisticated stakeholder communication. The metrics (45% reduction, €30K/month) add credibility.",
+      "outline": [
+        "This answer is already strong. To make it even better, you could briefly mention how you gauged audience understanding during the presentation (e.g., checking for questions, adjusting on the fly).",
+        "You could also mention any follow-up you did to ensure the roadmap items were implemented successfully."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3305,
+      "cost_usd": 0.003346,
+      "input_tokens": 4242,
+      "output_tokens": 267,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "retention insights leadership team Brightbasket"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Strong answer. You clearly name the audience (leadership team), the decision at stake (two roadmap items), and the concrete outcome (30,000 euros/month saved). The translation from model metrics to business questions is well explained. One small addition: briefly mention your role in the holdout test design to reinforce your ownership.",
+      "outline": [
+        "Open with the business problem: retention team sending blanket discounts",
+        "Explain your two-question framing and why you chose risk bands over probabilities",
+        "Describe the holdout test you designed and your role in it",
+        "State the 45% reduction in discounts and €30k/month value",
+        "Close with the two roadmap items leadership adopted and your reusable framework"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3624,
+      "cost_usd": 0.003322,
+      "input_tokens": 4241,
+      "output_tokens": 259,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "retention insights leadership team Brightbasket"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You clearly name the audience (leadership team), the decision at stake (roadmap priorities), and the concrete outcome (two roadmap items adopted). The two-question framing and risk bands show exactly how you made technical analysis understandable. The 45% discount reduction and €30k monthly value add credibility. This is a strong STAR response.",
+      "outline": [
+        "Keep the two-question framing (who are we losing, what does it cost)",
+        "Continue using risk bands instead of raw probabilities",
+        "Mention the specific roadmap items if known (e.g., substitution quality initiative)",
+        "Reference the repeatable structure you've adopted"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3690,
+      "cost_usd": 0.003283,
+      "input_tokens": 4241,
+      "output_tokens": 246,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer with clear structure and concrete results. You named the audience (leadership team), explained your translation strategy (risk bands, two-question framing, cost focus), and stated the outcome (two roadmap items, €30K monthly value). One gap: you say 'I've used the same two-question structure since' but don't give a brief example of how this created impact in a later presentation—this would strengthen the 'changed what they decided' claim beyond the single instance.",
+      "outline": [
+        "Open with the specific monthly presentation where substitution data revealed the churn pattern",
+        "Describe the before state: model-heavy slides that lost the room",
+        "Detail your reframing: risk bands, cost framing, and the holdout test showing 45% discount reduction",
+        "State the decision outcome: two roadmap items prioritized by leadership",
+        "Add one sentence on a later result from reusing this structure to show sustained impact"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2090,
+      "cost_usd": 0.001618,
+      "input_tokens": 1431,
+      "output_tokens": 253,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer with clear structure and concrete results. You named the audience (leadership team), explained your translation technique (risk bands, two-question framing, cost focus), and stated the outcome (two roadmap items, €30k/month value). One improvement: explicitly state what decision was at stake before you presented—were they considering cutting the retention program? This would strengthen the 'changed what they decided' hook.",
+      "outline": [
+        "Set the stakes: leadership was considering reducing retention spend or needed to prioritize Q3 initiatives",
+        "Describe the original deck's problem (model metrics, technical jargon) and why it failed",
+        "Explain your two-question reframe and visual choices (risk bands, lapse rate chart)",
+        "Present the holdout test: 45% discount reduction, €30k/month savings, flat retention",
+        "State the decision change: two roadmap items approved, program continued/enhanced"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3200,
+      "cost_usd": 0.001612,
+      "input_tokens": 1431,
+      "output_tokens": 251,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer with clear structure and concrete results. You named the audience (leadership team), explained your simplification strategy (two questions, risk bands, cost framing), and stated the outcome (two roadmap items, €30k/month value). To strengthen further, explicitly state what decision was at stake before the presentation—e.g., 'we needed to decide whether to invest in substitution fixes or broad win-back campaigns'—so the listener feels the tension you resolved.",
+      "outline": [
+        "Set the scene: name the specific decision leadership faced (e.g., where to allocate retention budget)",
+        "Describe the original deck's problem and why it failed with this audience",
+        "Explain your two-question reframing and visual choices (risk bands, lapse rate chart)",
+        "Present the holdout test result with the €30k/month figure and finance's reaction",
+        "Close with the concrete decision change: two roadmap items approved and your lasting template"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3667,
+      "cost_usd": 0.001627,
+      "input_tokens": 1431,
+      "output_tokens": 256,
+      "answer": "s1",
+      "quality": "strong",
+      "kind": "behavioral",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "vague_role"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model training evaluation validation split time-based"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Excellent answer. You clearly describe the label (28-day lapse), snapshot design (weekly over 18 months, 2.4M rows), time-based validation split (14/2/2 months) with the rationale, leakage handling (support contacts, dbt tests), calibration (isotonic), and real-world validation (45% discount reduction). All claims are backed by your documents. No weaknesses.",
+      "outline": [
+        "This answer is already strong; minor polish could include explicitly naming the tool (scikit-learn HistGradientBoostingClassifier) and briefly mentioning why you chose gradient boosting over logistic regression beyond AUC (e.g., handling non-linear interactions)."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4560,
+      "cost_usd": 0.006221,
+      "input_tokens": 9057,
+      "output_tokens": 262,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model training evaluation time-based split"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You clearly explained the label (28-day lapse), snapshot design (2.4M customer-week rows), time-based split rationale (14/2/2 months to avoid future leakage), and calibration (isotonic for risk bands). The holdout test with business impact (45% fewer discounts, €30k/month saved) shows you understand offline metrics aren't the real test. No weaknesses to flag.",
+      "outline": [
+        "Keep this structure—it's strong.",
+        "If pressed for time, you could trim the dbt test detail while keeping the leakage fix.",
+        "Mentioning the model comparison (0.74 vs 0.81) reinforces your evaluation rigor.",
+        "The holdout result is your differentiator; always include it."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4368,
+      "cost_usd": 0.006285,
+      "input_tokens": 9055,
+      "output_tokens": 284,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model training evaluation time-based split leakage calibration"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You clearly describe the label (28-day lapse), snapshot design (weekly over 18 months), time-based validation split (14/2/2 months) with the rationale, leakage detection and fix (support contacts), calibration (isotonic), and real-world validation (holdout test with 45% discount reduction). All claims are backed by your documents. No weaknesses to flag.",
+      "outline": [
+        "This answer is already strong; minor polish could include explicitly naming the metric (ROC AUC 0.81) and the model type (HistogramGradientBoostingClassifier) when comparing to logistic regression.",
+        "You could briefly mention the dbt test as a safeguard against future leakage.",
+        "The holdout result could include the €30k/month figure to strengthen business impact."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3887,
+      "cost_usd": 0.004207,
+      "input_tokens": 5601,
+      "output_tokens": 282,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [
+        "no_metrics"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer with concrete details: you clearly describe the label (28-day lapse), snapshot design (2.4M customer-week rows), time-based split rationale (14/2/2 months to avoid future leakage), and calibration (isotonic for risk bands). The leakage fix and dbt test show rigor. One gap: you mention the holdout cut discounts 45% but omit the €30k/month savings figure from your notes, which would strengthen the business impact. Also clarify your personal role in the holdout design versus team execution.",
+      "outline": [
+        "State the label definition (lapse in 28 days) and snapshot granularity (2.4M customer-week rows) upfront",
+        "Describe the leakage you found (support contacts in snapshot week) and the fix (strict pre-snapshot features plus dbt test)",
+        "Explain the time-based split (14/2/2 months) and why random splits would fail",
+        "Add the model comparison numbers (0.81 vs 0.74 ROC AUC) and calibration method",
+        "Close with the holdout result including the €30k/month savings figure and your role in designing it"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5405,
+      "cost_usd": 0.002242,
+      "input_tokens": 2271,
+      "output_tokens": 293,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer. You clearly describe the label (28-day lapse risk), snapshot design (weekly, 2.4M rows), time-based split rationale (14/2/2 months to avoid future leakage), and leakage prevention (dbt tests). The holdout test with 45% discount reduction and €30k monthly savings provides concrete business validation. One improvement: explicitly state why isotonic calibration was chosen over alternatives like Platt scaling, and mention any monitoring you set up for model drift in production.",
+      "outline": [
+        "State the prediction target: probability of customer lapse in next 28 days",
+        "Explain weekly snapshot design with dbt pipelines ensuring train/scoring parity",
+        "Detail time-based split (14/2/2 months) and why random split would fail",
+        "Describe leakage found (support contacts in snapshot week) and fix (dbt tests)",
+        "Compare calibration methods (isotonic vs Platt) and why chosen",
+        "Add production monitoring approach for drift detection"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4985,
+      "cost_usd": 0.002116,
+      "input_tokens": 2271,
+      "output_tokens": 251,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer with excellent structure and concrete details. You clearly explained the label (28-day lapse), snapshot design (2.4M customer-week rows), time-based validation split (14/2/2 months), leakage prevention (dbt tests for temporal features), and calibration (isotonic). The holdout test with business impact (45% fewer discounts, €30K/month saved) powerfully demonstrates real-world validation. One minor gap: you mention the first version leaked but don't explicitly state what the final label definition was—you imply 28-day lapse but should state it directly.",
+      "outline": [
+        "Explicitly state the label definition: customers who lapse within 28 days of the snapshot date",
+        "Mention why time-based split matters for this business: customer behavior changes seasonally and random split would inflate AUC",
+        "Add one sentence on how you monitored calibration in production (e.g., weekly reliability diagrams)",
+        "Quantify the holdout: '45% fewer discounts at same retention rate' and the €30K/month finance impact"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3867,
+      "cost_usd": 0.002203,
+      "input_tokens": 2271,
+      "output_tokens": 280,
+      "answer": "s2",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Excellent answer. You clearly walk through the full A/B test lifecycle: pre-launch planning (MDE, sample size, weekly cycles), guardrail metrics, decision rules, analysis methods (two-sided test, CUPED), and validation checks (sample ratio mismatch). The concrete examples with metrics (1.8% conversion lift, revenue per visitor decline) demonstrate real decision-making. No repeated weaknesses.",
+      "outline": [
+        "Start with the problem context: tests were being stopped early without planned sample sizes",
+        "Describe the pre-launch plan: hypothesis, primary metric, guardrails (refund rate, delivery delays), decision rule, MDE-based sample size, full weekly cycles",
+        "Explain the analysis approach: two-sided test with CUPED adjustment on pre-period spend to reduce variance",
+        "Mention validation: sample ratio mismatch check that caught broken mobile app assignments twice",
+        "Close with concrete results: the 1.8% conversion lift from slot ordering and the counter-intuitive pricing test that decreased revenue per visitor"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4252,
+      "cost_usd": 0.003632,
+      "input_tokens": 4498,
+      "output_tokens": 311,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer—you covered sample size planning, guardrail metrics, decision rules, sample ratio mismatch checks, and concrete results. The structure flows logically from problem to approach to outcomes. To strengthen it further: explicitly state the statistical power (e.g., 80%) and significance level you use for sample sizing, and briefly explain what CUPED is for interviewers less familiar with variance reduction techniques. Your 25+ tests and the 1.8% conversion lift are well-supported by your documents.",
+      "outline": [
+        "Start with the business problem: before your guide, tests were stopped arbitrarily, leading to false positives",
+        "State your pre-launch planning: hypothesis, primary metric, guardrails (refund rate, delivery delays), decision rule, and sample size calculation using MDE with 80% power",
+        "Explain the analysis: two-sided test with CUPED adjustment (variance reduction using pre-period spend) to shorten tests from 4 weeks to under 3",
+        "Mention the sample ratio mismatch check that caught broken mobile assignments twice",
+        "Close with two concrete results: the 1.8% conversion lift from slot ordering (shipped) and the revenue-negative pricing test (rejected)"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4097,
+      "cost_usd": 0.003728,
+      "input_tokens": 4498,
+      "output_tokens": 343,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer. You clearly cover sample size planning, guardrail metrics, decision rules, and sample ratio mismatch checks. The two concrete examples with outcomes (1.8% conversion lift, revenue-per-visitor drop) demonstrate trustworthy analysis. One improvement: briefly explain *why* CUPED works (covariance adjustment reduces variance) to show deeper technical understanding.",
+      "outline": [
+        "Start with the problem: pre-planning prevents peeking bias and false positives",
+        "Explain the one-page plan: hypothesis, primary metric, guardrails, decision rule, and sample size from MDE over full weekly cycles",
+        "Describe the analysis: two-sided test with CUPED adjustment (leveraging pre-period spend as a covariate to reduce variance)",
+        "Mention the sample ratio mismatch check that caught broken mobile app assignments",
+        "Close with the two concrete results: delivery slot ordering (+1.8% conversion) and delivery fee threshold (revenue-per-visitor decrease, so not shipped)"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4446,
+      "cost_usd": 0.003599,
+      "input_tokens": 4498,
+      "output_tokens": 300,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Strong answer—you covered sample size planning, guardrail metrics, decision rules, and sample ratio mismatch checks with concrete examples. To improve: explicitly state the statistical significance threshold (e.g., p < 0.05) you use for the decision rule, and briefly explain what CUPED does for listeners unfamiliar with the term. Your structure is clear, but lead with the problem you solved (stopping tests arbitrarily) before diving into your solution.",
+      "outline": [
+        "Start with the problem: tests were stopped arbitrarily, causing false positives and shipped changes with no lasting effect.",
+        "Describe your pre-launch plan: hypothesis, primary metric, guardrails (refund rate, delivery delays), decision rule including significance threshold, and sample size based on minimum detectable effect with weekly cycle coverage.",
+        "Explain your analysis approach: two-sided test with CUPED variance reduction (briefly: uses pre-experiment data to reduce noise), cutting test duration from 4 weeks to under 3.",
+        "Mention your validation check: sample ratio mismatch test that caught broken mobile app assignments twice.",
+        "Close with two concrete results: the 1.8% conversion lift from slot ordering (shipped) and the revenue-negative pricing test (rejected despite team expectations)."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3935,
+      "cost_usd": 0.002219,
+      "input_tokens": 2053,
+      "output_tokens": 329,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Strong answer—you covered sample size planning, guardrail metrics, decision rules, and sample ratio mismatch checks with concrete examples. To improve: explicitly state the statistical significance threshold (e.g., p < 0.05) you use for the decision rule, and briefly explain what CUPED does for listeners unfamiliar with the term. Your structure is clear, but lead with the problem you solved (stopping tests early) before jumping to the solution.",
+      "outline": [
+        "Start with the problem: tests were stopped when they 'looked good,' causing shipped changes with no lasting effect.",
+        "Describe your pre-launch plan: hypothesis, primary metric, guardrails (refund rate, delivery delays), decision rule with significance threshold, and sample size from minimum detectable effect run over full weekly cycles.",
+        "Explain analysis: two-sided test with CUPED variance reduction using pre-period spend, cutting test duration from four weeks to under three.",
+        "Mention the sample ratio mismatch check that caught broken mobile assignments twice.",
+        "Close with two concrete results: delivery slot ordering (+1.8% conversion, shipped) and fee threshold test (revenue per visitor fell, rejected despite team expectations)."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5004,
+      "cost_usd": 0.002177,
+      "input_tokens": 2053,
+      "output_tokens": 315,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Strong answer—you covered sample size planning, guardrail metrics, decision rules, and sample ratio mismatch checks with concrete examples. To improve: explicitly state the statistical significance threshold (e.g., p < 0.05) you use for the decision rule, and briefly explain what CUPED does for listeners unfamiliar with the term. Your structure is clear, but lead with the problem you solved (stopping tests arbitrarily) before diving into your solution.",
+      "outline": [
+        "Start with the problem: tests were stopped arbitrarily, causing false positives and shipped changes with no lasting effect.",
+        "Describe your pre-launch plan: hypothesis, primary metric, guardrails (refund rate, delivery delays), decision rule including significance threshold, and sample size based on minimum detectable effect over full weekly cycles.",
+        "Explain analysis: two-sided test with CUPED variance reduction (using pre-period spend), which cut test duration from four weeks to under three.",
+        "Mention the sample ratio mismatch check that caught broken mobile app assignments twice.",
+        "Close with two concrete results: delivery slot ordering (+1.8% conversion, shipped) and delivery fee threshold test (revenue per visitor fell, not shipped despite team expectations)."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5100,
+      "cost_usd": 0.002186,
+      "input_tokens": 2053,
+      "output_tokens": 318,
+      "answer": "s3",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [
+        "no_metrics"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer. You clearly describe the DAG steps, dependencies, and failure handling. The \"why\" behind keeping features in dbt shows good judgment. To reach specificity=5, add one metric—e.g., how many customers scored weekly or the alert threshold (hours late). Mentioning the manual retraining and pickle file as improvement areas shows self-awareness that aligns with the junior role.",
+      "outline": [
+        "State the scale: 'scores ~500K active customers weekly'",
+        "Mention the alert threshold: 'alerts if data is >2 hours late'",
+        "Keep the dbt rationale and data checks as-is",
+        "Keep the drift report mention",
+        "Expand the improvement section: 'automate retraining via CI/CD pipeline and register model in MLflow or Vertex AI'"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4442,
+      "cost_usd": 0.00442,
+      "input_tokens": 6072,
+      "output_tokens": 259,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer. You clearly described the DAG steps, dependencies, and failure handling with concrete details. The mention of dbt for shared feature definitions and the drift report shows thoughtful ML ops awareness. Your improvement ideas (automated retraining, model registry) demonstrate growth mindset. No weaknesses detected.",
+      "outline": [
+        "Keep the clear three-step DAG structure",
+        "Emphasize the data freshness check as a specific safeguard you implemented",
+        "Mention the drift report as proactive monitoring",
+        "Retain the honest self-assessment about manual retraining and pickle files"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3589,
+      "cost_usd": 0.004285,
+      "input_tokens": 6072,
+      "output_tokens": 214,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Excellent answer. You clearly describe the DAG's three steps, explain your design choice (dbt for shared feature definitions), and detail failure handling (data freshness checks, drift monitoring). The concrete improvements you mention (automated retraining, model registry) show maturity. No weaknesses to flag.",
+      "outline": [
+        "Keep the three-step DAG structure (dbt refresh → Python scoring → BigQuery write)",
+        "Maintain the rationale for dbt (shared feature definitions between training and scoring)",
+        "Continue highlighting data quality checks (completeness, freshness alerts) and drift detection",
+        "Keep mentioning the manual retraining gap and desire to automate with a model registry"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3123,
+      "cost_usd": 0.003048,
+      "input_tokens": 3970,
+      "output_tokens": 222,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer—you clearly describe the DAG steps, dependencies, and failure handling. To make it even better, add one concrete metric (e.g., 'alerts fire if data is >2 hours late') and explicitly state your role ('I built the DAG' vs. 'the team built it'). The improvement ideas show good judgment, but briefly note why a model registry beats a pickle file (versioning, lineage) to demonstrate deeper systems thinking.",
+      "outline": [
+        "State your ownership: 'I built and maintain an Airflow DAG with three tasks...'",
+        "Detail the DAG: dbt feature refresh → Python scoring task (loads pickled model) → BigQuery write → CRM pickup",
+        "Explain the data check: 'I added a sensor that verifies input tables are fresh within X hours; if not, it alerts and stops the DAG'",
+        "Mention the drift report: compares feature distributions to training set to catch silent degradation",
+        "Close with concrete next steps: automate quarterly retraining and migrate from pickle to a model registry for versioning and lineage"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 6841,
+      "cost_usd": 0.001879,
+      "input_tokens": 1711,
+      "output_tokens": 284,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [
+        "no_metrics"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Strong answer—you clearly describe the DAG steps, dependencies, and failure handling. To make it even better, add one concrete metric (e.g., 'covers 2M active customers weekly') and briefly explain *how* the drift check works (e.g., PSI threshold or visual comparison) to show deeper understanding.",
+      "outline": [
+        "State the scale: 'scores 2M active customers weekly'",
+        "Detail the DAG: dbt feature refresh → Python scoring task → BigQuery write → CRM pickup",
+        "Explain the data check: validates input table freshness before scoring, alerts on late data",
+        "Explain the drift report: compares feature distributions to training period (e.g., PSI or histogram)",
+        "Mention improvements: automate quarterly retraining, move from pickle to model registry"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3519,
+      "cost_usd": 0.001675,
+      "input_tokens": 1711,
+      "output_tokens": 216,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 5
+      },
+      "overall": 4.8,
+      "tags": [
+        "no_metrics"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Strong answer—you clearly describe the DAG steps, dependencies, and failure handling. To strengthen it further, add one concrete metric (e.g., 'alerts fire if data is >2 hours late') and explicitly state your role in building these checks rather than using 'I added.'",
+      "outline": [
+        "State the DAG schedule (weekly) and three sequential steps: dbt feature refresh → Python scoring → BigQuery write-back, with CRM as downstream consumer",
+        "Explain the design choice: dbt owns feature logic so training and scoring share one definition",
+        "Describe the data quality check with a concrete threshold (e.g., alert if input tables are >2 hours stale) and how it prevents silent failures",
+        "Mention the drift report comparing feature distributions to training data as an early warning mechanism",
+        "Close with the two improvements you want to learn: automated quarterly retraining and migrating from pickle to a model registry"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3973,
+      "cost_usd": 0.001855,
+      "input_tokens": 1711,
+      "output_tokens": 276,
+      "answer": "s4",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "no_metrics"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model pickle Airflow scoring task"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "MLflow experiment tracking model registry"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You honestly acknowledge the gap, then build a concrete, step-by-step plan grounded in your real churn model work. The specifics—0.81 AUC baseline, dbt feature versioning, drift reports, Airflow DAG—show you understand how registry and tracking would integrate with your existing pipeline. The promotion criteria and rollback mechanism demonstrate practical MLOps thinking. No weaknesses to flag.",
+      "outline": [
+        "Keep the honest opening about not having run a registry in production",
+        "Mention the specific artifacts you'd log: model binary, requirements.txt, training code version (git commit)",
+        "Add how you'd handle model signature/schema validation before promotion",
+        "Note that you'd start with a staging environment before production"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4776,
+      "cost_usd": 0.005724,
+      "input_tokens": 8140,
+      "output_tokens": 280,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model pickle Airflow scoring task retraining"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "MLflow experiment tracking model registry"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You honestly acknowledge the gap, then build a concrete migration plan grounded in your actual churn model work. The step-by-step approach—tracking first, then registry, then automated promotion—shows you understand the operational sequence. The specific metrics (0.81 AUC, drift report) and tools (dbt, Airflow) tie directly to your documented experience. No repeated weaknesses.",
+      "outline": [
+        "Keep the honest opening about not having run a registry in production",
+        "Maintain the concrete example: churn model, pickle file, Airflow DAG, 0.81 AUC baseline",
+        "Keep the phased approach: tracking → registry → promotion criteria → automation",
+        "Continue citing specific artifacts: dbt feature version, calibration plot, drift report",
+        "Keep the mention of learning from ML engineers—it shows growth mindset"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5224,
+      "cost_usd": 0.005931,
+      "input_tokens": 8304,
+      "output_tokens": 316,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model pickle Airflow scoring task retraining"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "MLflow experiment tracking model registry"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 5
+      },
+      "overall": 5.0,
+      "tags": [],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Excellent answer. You honestly acknowledge the gap, then build a concrete migration plan on your real churn model work. The step-by-step approach (tracking → registry → deployment → automation) is clear, and you include specific metrics (0.81 AUC), tools (MLflow, dbt, Airflow), and validation criteria (holdout window, drift report). The only minor gap: you could briefly mention how you'd handle model artifacts (e.g., pickle vs. native MLflow format) or access control for the registry.",
+      "outline": [
+        "Acknowledge no production registry experience, then reference your Brightbasket churn model (pickle + Airflow) as the concrete starting point",
+        "Step 1: Add MLflow tracking to your existing retraining code, logging parameters, dbt feature version, time-split validation AUC, and calibration plots",
+        "Step 2: Register the model and update the Airflow scoring task to load by version tag instead of file path, enabling instant rollback",
+        "Step 3: Define promotion criteria—new model must match or beat 0.81 AUC on same holdout window and pass drift report",
+        "Step 4: Schedule retraining in the same DAG; mention artifact handling (pickle vs MLflow format) and registry access control"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5877,
+      "cost_usd": 0.006069,
+      "input_tokens": 8144,
+      "output_tokens": 394,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 10,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "evidence": 4
+      },
+      "overall": 4.5,
+      "tags": [],
+      "flags": [
+        "invalid_citation:C1",
+        "invalid_citation:C2",
+        "invalid_citation:C3",
+        "invalid_citation:C4",
+        "invalid_citation:C5",
+        "invalid_citation:C6",
+        "invalid_citation:C7",
+        "invalid_citation:C8",
+        "invalid_citation:C9",
+        "invalid_citation:C10"
+      ],
+      "n_cited": 0,
+      "feedback": "Strong answer for a gap requirement. You clearly acknowledge the gap, then build a concrete migration plan from your actual churn model work. The step-by-step progression from manual pickle to tracked experiments to registry-based deployment shows solid understanding. To strengthen further, add one specific metric you'd track beyond AUC (e.g., precision at top decile) and briefly mention how you'd handle the transition period where both old and new systems run in parallel.",
+      "outline": [
+        "Acknowledge no production registry experience, cite your churn model's current pickle + Airflow setup",
+        "Phase 1: Add MLflow tracking to retraining—log dbt feature version, parameters, AUC, calibration plot, and precision@10%",
+        "Phase 2: Register model, switch scoring task to load 'production' tag instead of file path; mention parallel-run validation period",
+        "Phase 3: Define promotion gate: beat 0.81 AUC on same holdout + pass drift report, then automate in DAG",
+        "Note learning plan: shadow ML engineers on tagging conventions and CI/CD hooks"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5709,
+      "cost_usd": 0.001792,
+      "input_tokens": 1381,
+      "output_tokens": 321,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 4
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [
+        "invalid_citation:C1",
+        "invalid_citation:C2",
+        "invalid_citation:C3"
+      ],
+      "n_cited": 0,
+      "feedback": "Strong technical answer that directly addresses the gap. You clearly explain the transition from pickle file to MLflow, with concrete steps: logging training metadata, registering models, and updating the Airflow task to load from registry. The specific details—0.81 AUC baseline, dbt feature versioning, drift report gating—show you understand production concerns. One improvement: explicitly state what you personally would build versus what you'd learn from ML engineers, since you note relying on them for conventions.",
+      "outline": [
+        "Start with your actual churn model setup: pickled model, quarterly manual retrain, Airflow scoring task",
+        "Walk through MLflow tracking integration: parameters, metrics (AUC, calibration), artifacts, dbt feature version",
+        "Explain registry promotion: beat 0.81 baseline on same holdout, pass drift check, tag as production",
+        "Show deployment change: Airflow loads 'production' tag instead of file path, enabling instant rollback",
+        "Clarify your ownership: build the tracking and registry integration, collaborate with ML engineers on team conventions"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2612,
+      "cost_usd": 0.001699,
+      "input_tokens": 1381,
+      "output_tokens": 290,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 0,
+      "status": "ok",
+      "scores": {
+        "structure": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "evidence": 4
+      },
+      "overall": 4.8,
+      "tags": [],
+      "flags": [],
+      "n_cited": 0,
+      "feedback": "Strong answer: you clearly acknowledge the gap, then build a concrete migration plan from your actual churn work. The step-by-step structure (tracking → registry → deployment → automation) is logical. To strengthen it, add one metric you'd use to prove the registry improved reliability (e.g., rollback time or incident count) and briefly mention a trade-off you considered, such as MLflow vs. Weights & Biases, to show deeper evaluation.",
+      "outline": [
+        "State the gap honestly and anchor to your churn model (pickle + Airflow today).",
+        "Detail MLflow tracking: log training window, dbt feature version, parameters, AUC, calibration plot against the 0.81 baseline.",
+        "Explain registry integration: scoring task loads 'production' tag instead of file path; rollback becomes a tag change.",
+        "Define promotion criteria: beat current AUC on same holdout + pass drift report.",
+        "Add automation: move retraining into the DAG; mention one trade-off evaluated (e.g., MLflow vs. W&B) and one success metric for the migration."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5173,
+      "cost_usd": 0.001681,
+      "input_tokens": 1381,
+      "output_tokens": 284,
+      "answer": "s5",
+      "quality": "strong",
+      "kind": "technical",
+      "expected_tags": [],
+      "acceptable_tags": [
+        "missing_tradeoffs"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "presented analysis leadership team non-technical stakeholders decision changed"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 1,
+        "evidence": 2
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_star_result",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer describes good habits but never tells a story. The rubric asks for a specific time, audience, and decision changed—you gave general principles instead. This is a \"too_generic\" weakness: interviewers want one concrete example, not a list of what you \"usually\" do. You have real material: at Brightbasket you presented retention insights to leadership and turned them into two roadmap items (C7). Use that.",
+      "outline": [
+        "Situation: Monthly retention review with Brightbasket leadership team; the decision at stake was whether to invest engineering time in a churn-prevention feature.",
+        "Task: Make the retention drop visible and actionable without overwhelming them with model details.",
+        "Action: Opened with the business impact (\"we're losing X customers per month\"), showed one trend chart, then proposed two specific roadmap items based on the risk-band analysis from your churn model.",
+        "Result: Leadership approved both items; the model-based targeting later saved ~30k euros monthly (C17).",
+        "Follow-up: Briefly note how you handled their questions about why the model flagged certain customers."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5179,
+      "cost_usd": 0.003511,
+      "input_tokens": 4036,
+      "output_tokens": 363,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "presented analysis leadership team retention insights roadmap"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_star_result",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer describes good practices but never tells a story. You didn't name the audience, the decision at stake, or the outcome—key elements the rubric asks for. The documents show you presented retention insights to leadership and turned them into two roadmap items, but you didn't use that concrete example. Avoid generic statements like \"people tell me my presentations are clear.\" Instead, pick one specific presentation, name the leaders, explain what you changed to make it understandable, and state what they decided.",
+      "outline": [
+        "Situation: At Brightbasket, I presented monthly retention insights to the leadership team about why customers were lapsing.",
+        "Task: The retention team was sending win-back discounts to everyone who hadn't ordered in 30 days, wasting margin on customers who would have returned anyway.",
+        "Action: I translated the churn model results into risk bands and showed how targeting only high-risk customers would cut discounts by 45% while keeping retention steady. I led with the €30k monthly savings figure and used simple charts instead of ROC curves.",
+        "Result: Leadership approved two roadmap items—implementing the risk-based targeting and adding guardrail metrics to future campaigns."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4885,
+      "cost_usd": 0.003569,
+      "input_tokens": 4097,
+      "output_tokens": 370,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "presented analysis leadership team non-technical stakeholders decision changed"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R5"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 1,
+        "evidence": 2
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_metrics",
+        "no_star_result",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic: it describes how you communicate in general rather than telling a specific story. You never name the audience, the decision at stake, or the outcome. The résumé shows you presented retention insights to leadership and turned them into two roadmap items—use that concrete example instead of speaking in abstractions. Structure your answer with Situation, Task, Action, Result to make it memorable.",
+      "outline": [
+        "Situation: At Brightbasket, I presented monthly retention insights to the leadership team",
+        "Task: The goal was to help them decide where to invest in retention efforts",
+        "Action: I translated model outputs into risk bands, showed the 45% reduction in discounts needed, and framed the €30k/month margin savings in business terms",
+        "Result: Leadership added two roadmap items based on my presentation",
+        "Outcome: The retention strategy shifted from blanket discounts to targeted interventions"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4069,
+      "cost_usd": 0.003364,
+      "input_tokens": 4036,
+      "output_tokens": 314,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "no_star_result",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer describes general habits rather than a specific story. The interviewer asked for a time you changed a decision—name that moment. You have one: C7 says you presented retention insights to leadership and turned them into two roadmap items. Lead with that concrete outcome, name the audience (leadership team), and explain exactly how you made retention data understandable to non-technical executives. Avoiding jargon is a start, but what visualization or framing actually moved them? The weakness 'too_generic' appears again—replace generalities with that single Brightbasket example.",
+      "outline": [
+        "Situation: Brightbasket leadership was debating Q3 priorities; retention was unclear",
+        "Task: Present monthly retention analysis to the leadership team to inform their decision",
+        "Action: Translated retention cohort curves into a simple 'leaky bucket' visual showing where customers dropped off; led with 'We lose 30% of new customers in month 2' before showing methodology",
+        "Result: Leadership converted the analysis into two roadmap items focused on onboarding improvements"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3553,
+      "cost_usd": 0.00173,
+      "input_tokens": 1359,
+      "output_tokens": 305,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 1,
+        "evidence": 2
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_star_result",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer describes good practices but never tells the actual story. The interviewer needs a concrete example: who was the audience, what decision was at stake, what analysis you presented, and what changed as a result. You have a perfect case in your résumé—presenting retention insights to leadership that became two roadmap items—but you didn't use it. Avoid generic statements like 'people tell me my presentations are clear'; instead, walk through one specific situation with details.",
+      "outline": [
+        "Situation: At Brightbasket Groceries, I was analyzing monthly customer retention and needed leadership to prioritize fixes.",
+        "Task: Present to the leadership team to secure roadmap commitment for retention initiatives.",
+        "Action: Opened with the churn risk in revenue terms, showed segmented cohort charts without jargon, and tied each insight to a business action.",
+        "Result: Leadership converted two of my recommendations into formal roadmap items for the next quarter."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4768,
+      "cost_usd": 0.001658,
+      "input_tokens": 1359,
+      "output_tokens": 281,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 1,
+        "evidence": 2
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_star_result",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer describes good practices but never tells the actual story. The interviewer needs a concrete example: who was the audience, what decision was at stake, what analysis you presented, and what changed as a result. You have a perfect case in your résumé—presenting retention insights to leadership that became two roadmap items—but you didn't use it. Avoid generic statements like 'people tell me my presentations are clear'; instead, walk through one specific situation with details.",
+      "outline": [
+        "Situation: At Brightbasket Groceries, I was analyzing monthly customer retention trends for the leadership team",
+        "Task: The decision at stake was whether to prioritize acquisition or retention in the next quarter's roadmap",
+        "Action: I translated retention cohort curves into a simple 'leaky bucket' visual showing we were losing 30% of new customers in month one, and framed it as 'we're filling a bucket with holes'",
+        "Result: Leadership shifted two roadmap items to focus on onboarding improvements instead of new acquisition campaigns"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4350,
+      "cost_usd": 0.001718,
+      "input_tokens": 1359,
+      "output_tokens": 301,
+      "answer": "w1",
+      "quality": "weak",
+      "kind": "behavioral",
+      "expected_tags": [
+        "too_generic"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_metrics",
+        "no_star_result",
+        "off_topic"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model training evaluation validation split time-based"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer misses the key details that make your work impressive. You have excellent material in your notes—time-based splits, leakage prevention, calibration, and a holdout test—but you shared almost none of it. The interviewer cannot tell how you ensured offline metrics reflected real use. Lead with the concrete choices: your 14/2/2 month time-based split to match production timing, the dbt feature pipeline that prevented leakage by strictly using pre-snapshot events, and the isotonic calibration that made probability bands trustworthy. Mention the holdout test showing 45% fewer discounts for the same retention. This is your first evaluated answer, so establish the habit of anchoring every claim to a specific technique and outcome.",
+      "outline": [
+        "Start with the label definition: churn = no order in 28 days after snapshot, with weekly snapshots over 18 months",
+        "Explain the time-based split: train on first 14 months, tune on next 2, test on final 2 to match how the model would be used in production",
+        "Describe leakage prevention: features computed strictly from events before the snapshot timestamp using dbt, with tests to catch any post-snapshot data",
+        "Mention calibration: isotonic calibration on gradient boosting outputs so predicted probabilities could be shown as risk bands to the retention team",
+        "Close with the holdout validation: 4-week experiment where targeting by model score cut discounts by 45% while maintaining retention, validating that offline metrics translated to real business impact"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4996,
+      "cost_usd": 0.004516,
+      "input_tokens": 5347,
+      "output_tokens": 436,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model training evaluation validation split time-based"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 2,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.3,
+      "tags": [
+        "no_metrics",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic and misses the key details that show your expertise. You have excellent material in your notes—time-based splits, leakage prevention, isotonic calibration, and a holdout test—but none of it came through. The interviewer needs to hear how you designed the evaluation to match real use, not just that \"results were good.\" Structure your answer around the label definition, the time-based split rationale, and how you handled leakage and calibration. Lead with the specific techniques that made your offline metrics trustworthy.",
+      "outline": [
+        "Define the churn label: no order in 28 days after snapshot, with weekly snapshots over 18 months creating 2.4M rows",
+        "Explain the time-based split: train on first 14 months, tune on next 2, test on final 2 to match production use",
+        "Describe leakage prevention: features computed strictly before snapshot timestamp, with dbt tests to catch future data",
+        "Mention calibration: isotonic calibration so predicted probabilities became usable risk bands for the retention team",
+        "Include the holdout validation: 4-week experiment showing 45% fewer discounts sent while maintaining retention, validating offline metrics"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5203,
+      "cost_usd": 0.004312,
+      "input_tokens": 5347,
+      "output_tokens": 368,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "no_star_result",
+        "missing_context",
+        "too_generic"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer is too vague and misses the key details that show your expertise. You didn't mention the time-based split (14/2/2 months), the comparison between models (0.81 vs 0.74 AUC), isotonic calibration, or the holdout test results (45% fewer discounts, €30k/month saved). These specifics are what interviewers look for to distinguish you from candidates who just \"tried a few models.\" Structure your answer around the problem (leakage from future data), your approach (time-based split), and the outcome (validated offline metrics matched real performance).",
+      "outline": [
+        "Start with the label definition: predicting churn in the next 30 days using 18 months of order history",
+        "Explain the time-based split: train on first 14 months, tune on next 2, test on final 2 to prevent leakage and match real usage",
+        "Mention model comparison: histogram gradient boosting (0.81 AUC) vs logistic regression (0.74 AUC) using scikit-learn",
+        "Describe calibration: applied isotonic calibration so predicted probabilities became reliable risk bands for the retention team",
+        "Close with validation: 4-week holdout test showing 45% reduction in discounts sent while maintaining retention, worth €30k/month"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 3736,
+      "cost_usd": 0.003852,
+      "input_tokens": 4565,
+      "output_tokens": 371,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer misses the concrete details that demonstrate your expertise. You mention 'split the data into train and test' but don't explain the time-based split strategy that made your evaluation realistic. You skip the model comparison, calibration with isotonic regression, and the holdout test that proved business value. The interviewer needs to hear how you prevented data leakage and validated that offline metrics translated to real impact—exactly what the rubric asks for.",
+      "outline": [
+        "Define the churn label (e.g., no order in 30 days) and snapshot design using rolling 18-month windows from order history",
+        "Explain the time-based split: 14 months train, 2 months validation, 2 months test to simulate real forward-looking use",
+        "Compare logistic regression (0.74 AUC) vs. histogram gradient boosting (0.81 AUC) and justify the choice",
+        "Describe isotonic calibration to make probability scores usable for risk bands shown to the retention team",
+        "Mention the 4-week holdout test: 45% fewer discounts sent with same retention, saving ~30k euros monthly"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5163,
+      "cost_usd": 0.002168,
+      "input_tokens": 2138,
+      "output_tokens": 295,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 2
+      },
+      "overall": 2.3,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer is too generic and misses the key technical details that demonstrate your expertise. You didn't explain the time-based split, why it matters for temporal data, or how you handled calibration—critical points for a churn model. The rubric asks specifically about snapshot design, validation strategy, and leakage/calibration. You have excellent material in C17: mention the 14/2/2 month split, the comparison with logistic regression, and the isotonic calibration that made probabilities usable for risk bands. Also cite the holdout test that proved real value (45% fewer discounts, €30k/month savings). These specifics show you understand how to make offline metrics reflect production reality.",
+      "outline": [
+        "Define the churn label and the 18-month snapshot window used for features",
+        "Explain the time-based split: 14 months train, 2 months tune, 2 months test, chosen to prevent leakage and match production timing",
+        "Compare gradient boosting (0.81 AUC) vs logistic regression (0.74) and justify the choice",
+        "Describe isotonic calibration to make probabilities actionable as risk bands for the retention team",
+        "Mention the 4-week holdout experiment proving 45% discount reduction and €30k monthly savings"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5818,
+      "cost_usd": 0.00224,
+      "input_tokens": 2138,
+      "output_tokens": 319,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "missing_tradeoffs"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer misses the key details that show your expertise. You didn't explain the time-based split (train on 14 months, tune on 2, test on 2) or why it matters—this is critical for churn models where random splits create leakage. You also skipped calibration entirely (isotonic calibration) and the holdout test that proved real value (45% fewer discounts, €30k/month saved). These specifics are what distinguish a junior from a senior hire.",
+      "outline": [
+        "Define the churn label (e.g., no order in 30 days) and the 18-month snapshot window",
+        "Explain the time-based split: 14 months train, 2 tune, 2 test—chosen because random splits leak future behavior into training",
+        "Describe comparing logistic regression (0.74 AUC) vs. gradient boosting (0.81 AUC) and selecting the latter",
+        "Mention isotonic calibration so predicted probabilities became usable risk bands for the retention team",
+        "Close with the holdout test result: 45% reduction in discounts sent while maintaining retention, worth €30k/month"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3468,
+      "cost_usd": 0.002138,
+      "input_tokens": 2138,
+      "output_tokens": 285,
+      "answer": "w2",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "no_metrics",
+        "vague_role"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Brightbasket Kubernetes EKS production cluster"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "churn model deployment production"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 3,
+        "evidence": 1
+      },
+      "overall": 2.3,
+      "tags": [
+        "off_topic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer claims production Kubernetes experience at Brightbasket, but your documents show the churn model runs as a weekly Airflow batch job, not a containerized service. You have Docker experience only on a personal project (FastAPI on a laptop/VM). This unsupported claim is a red flag for interviewers. Be honest about your actual experience: you have Docker basics and want to grow into Kubernetes production work.",
+      "outline": [
+        "State honestly: your production ML experience is batch scoring via Airflow, not containerized services",
+        "Describe your personal project: FastAPI model in Docker on a laptop and small cloud VM, 40ms inference, SQLite logging",
+        "Explain what you learned: packaging, containerization basics, and the gaps you identified",
+        "Say what you're building toward: Kubernetes, autoscaling, monitoring, and how you plan to get there",
+        "Connect to the role: your solid foundation in ML pipelines plus hands-on Docker makes you ready to grow into production K8s"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 4921,
+      "cost_usd": 0.006291,
+      "input_tokens": 8735,
+      "output_tokens": 350,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Brightbasket Kubernetes EKS production cluster"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Helm charts canary deployments CI pipeline Docker"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 4,
+        "evidence": 1
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_star_result",
+        "too_generic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer claims production Kubernetes experience at Brightbasket, but your résumé shows only Docker on a personal project—no Kubernetes, no EKS, no Helm, and no 2,000 RPS service. This is a serious credibility issue. The documents show you ran a small FastAPI/Docker service on a laptop and cloud VM, and your churn model at Brightbasket runs as an Airflow DAG, not a containerized service. Be honest about your actual experience: describe your personal project with Docker and FastAPI, mention the scale honestly, and explain what you want to learn next.",
+      "outline": [
+        "Start with your actual experience: the Product Review Classifier personal project where you built a FastAPI endpoint, packaged it in Docker, and ran it on your laptop and a small cloud VM",
+        "Give specifics: 40ms inference time on CPU, SQLite logging for low-confidence cases, and acknowledge you haven't set up monitoring dashboards or autoscaling yet",
+        "Explain your Brightbasket churn model honestly: it runs as an Airflow DAG with dbt feature refresh, not as a containerized service—this shows you understand the difference",
+        "State clearly what you want to grow into: Kubernetes, Helm, horizontal pod autoscaling, canary deployments, and proper model registries",
+        "Connect your learning goals to the job: mention how your Docker foundation and understanding of model serving would help you ramp up quickly on their Kubernetes stack"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 6862,
+      "cost_usd": 0.006017,
+      "input_tokens": 7767,
+      "output_tokens": 452,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Brightbasket Kubernetes EKS churn model"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Helm charts horizontal pod autoscaling CI pipeline Docker"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R2"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 4,
+        "evidence": 1
+      },
+      "overall": 2.5,
+      "tags": [
+        "off_topic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer invents experience that doesn't appear in your documents. You claim to have owned a Kubernetes cluster at Brightbasket, but the evidence shows you only ran a Docker container on a laptop and small cloud VM for a personal project. The churn model at Brightbasket was a batch scoring job via Airflow, not a containerized service. This unsupported claim is a serious credibility issue. Be honest about your actual experience: you have Docker basics from a personal project, not production Kubernetes. For a [gap] requirement, describe how you'd approach learning it based on what you've done.",
+      "outline": [
+        "State honestly: you have basic Docker experience from a personal project, not production Kubernetes.",
+        "Describe the Product Review Classifier: FastAPI endpoint in Docker, ran on laptop and small cloud VM, 40ms inference time.",
+        "Acknowledge the gap: no Kubernetes, no autoscaling, no production monitoring—those are areas you want to grow into.",
+        "Explain your learning approach: you self-taught Docker and FastAPI; you'd apply the same curiosity to Kubernetes on a team with ML engineers.",
+        "Connect to the job: mention the Brightbasket churn model's batch scoring via Airflow as context for understanding model serving needs."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 6844,
+      "cost_usd": 0.006118,
+      "input_tokens": 8127,
+      "output_tokens": 414,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 2,
+        "evidence": 1
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_metrics",
+        "vague_role",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "You claimed Kubernetes and EKS experience at Brightbasket, but your documents only show a personal project with Docker on a laptop and small cloud VM—no Kubernetes, no production scale, no team environment. This unsupported claim is a red flag. Be honest about your actual experience: describe your FastAPI/Docker setup, the 40ms inference time, and what you learned. Then explain how you'd apply that foundation to Kubernetes (e.g., containerizing the same service, deploying to EKS, adding HPA based on CPU).",
+      "outline": [
+        "Situation: Personal project—Product Review Classifier with FastAPI endpoint in Docker",
+        "Action: Packaged model in Docker, ran on laptop and small cloud VM, logged predictions to SQLite for review",
+        "Result: 40ms inference on CPU; identified need for monitoring and GPU serving as growth areas",
+        "Gap approach: Explain how you'd extend this to Kubernetes—containerize the same service, deploy to EKS, add HPA and proper monitoring",
+        "Honest scale: Clarify this was a learning project, not production traffic"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4472,
+      "cost_usd": 0.001756,
+      "input_tokens": 1592,
+      "output_tokens": 267,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 3,
+        "evidence": 1
+      },
+      "overall": 2.3,
+      "tags": [
+        "no_metrics",
+        "vague_role",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "You claimed Kubernetes and EKS experience at Brightbasket, but your documents only show a personal project with Docker on a laptop and small cloud VM—no Kubernetes, no production scale, no team environment. This unsupported claim is a red flag. Be honest about your actual experience: describe your FastAPI/Docker setup, the 40ms inference time, and what you learned. Then explain how you'd apply that foundation to Kubernetes (e.g., containerizing the same service, deploying to a managed cluster, setting up basic monitoring).",
+      "outline": [
+        "Describe your actual scope: personal FastAPI classifier in Docker, laptop and small cloud VM, 40ms CPU inference",
+        "Explain what you built: Docker packaging, SQLite logging for low-confidence review, manual deployment",
+        "Acknowledge gaps explicitly: no Kubernetes yet, no automated scaling or monitoring dashboards",
+        "Bridge to the requirement: outline how you'd containerize for Kubernetes, use a managed service like EKS/GKE, and add basic health checks",
+        "Mention specific next steps: Helm charts for config management, horizontal pod autoscaling based on CPU, simple Prometheus metrics"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3268,
+      "cost_usd": 0.00181,
+      "input_tokens": 1592,
+      "output_tokens": 285,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 3,
+        "relevance": 2,
+        "specificity": 3,
+        "evidence": 1
+      },
+      "overall": 2.3,
+      "tags": [
+        "too_generic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "You claimed Kubernetes and EKS experience at Brightbasket, but your documents only show a personal project with Docker on a laptop and small cloud VM—no Kubernetes, no production scale, no team environment. This unsupported claim damages credibility. Be honest about your actual scope: a FastAPI service in Docker with SQLite logging, 40ms CPU inference, and explicit gaps in monitoring and autoscaling. Interviewers prefer transparency over inflated titles.",
+      "outline": [
+        "State upfront: personal project, not production team experience",
+        "Describe the FastAPI + Docker setup on laptop and small cloud VM",
+        "Mention the 40ms CPU inference and SQLite logging for low-confidence review",
+        "Acknowledge gaps: no Kubernetes, no autoscaling, no monitoring dashboards",
+        "Explain what you would do next: migrate to Kubernetes with HPA, add Prometheus/Grafana, automate retraining"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5576,
+      "cost_usd": 0.001648,
+      "input_tokens": 1592,
+      "output_tokens": 231,
+      "answer": "w3",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "unsupported_claim"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "shallow_technical"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Airflow DAG churn model weekly scoring"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic and misses the rich details in your résumé. You described Airflow in textbook terms rather than your actual DAG. Mention your specific steps: dbt feature refresh, Python scoring with the pickled model, BigQuery writes, and the CRM pickup. You also omitted your data checks for missing/late data and the drift report—these are exactly what interviewers want to hear for \"how do you know when it breaks.\" Finally, you skipped the improvement you noted: automating retraining and moving to a model registry. Use concrete numbers (weekly cadence, quarterly retraining) to show scale.",
+      "outline": [
+        "State the DAG runs weekly and list the three steps in order: dbt feature models refresh, Python scoring step loading the pickled model, writing scores to BigQuery for the CRM tool",
+        "Explain your failure detection: checks for missing or late input data and a simple drift report comparing feature distributions to training",
+        "Mention how you know it breaks: Airflow UI alerts plus the data checks you added",
+        "Note the limitation: retraining is still manual every quarter",
+        "Share what you'd improve: automating retraining and moving the model from pickle to a proper model registry"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5569,
+      "cost_usd": 0.005536,
+      "input_tokens": 7306,
+      "output_tokens": 384,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Airflow DAG churn model weekly scoring"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic and misses the rich details in your documents. You described Airflow in textbook terms rather than your actual DAG. You didn't mention the specific steps (dbt refresh, Python scoring, BigQuery writes), the data quality checks you built, or the drift report. You also skipped what you'd improve—automating retraining and moving to a model registry. For a junior ML engineer role, walk through your DAG's dependencies and explain how you detect failures (missing data alerts, drift reports).",
+      "outline": [
+        "Describe the DAG structure: dbt feature refresh → Python scoring step (loads pickled model) → writes to BigQuery → CRM pickup",
+        "Explain your data checks: alerts for missing or late input data, and the drift report comparing feature distributions to training",
+        "Mention failure visibility: Airflow UI shows task status, plus your custom checks catch data issues before scoring",
+        "Note the manual retraining pain point and your plan to automate it and move to a model registry",
+        "Add one metric: the model serves weekly scores that cut discount waste by 45%"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5216,
+      "cost_usd": 0.005461,
+      "input_tokens": 7306,
+      "output_tokens": 359,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Airflow DAG churn model weekly scoring"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R4"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer is too generic and misses the concrete details you actually built. You have a real Airflow DAG with specific steps (dbt feature refresh → Python scoring → BigQuery write), data checks for missing/late input, and a drift report comparing feature distributions to training. You also identified clear improvements: automating retraining and moving from pickle to a model registry. Lead with those specifics instead of explaining what Airflow is. The interviewer wants to hear your DAG's structure, your failure handling, and what you'd improve—not a textbook definition.",
+      "outline": [
+        "Start with the DAG structure: dbt feature models → Python scoring step loading the pickled model → writing scores to BigQuery for the CRM tool",
+        "Explain your failure handling: checks for missing or late input data, plus a drift report comparing feature distributions to the training period",
+        "Mention the outcome: weekly scores feed the retention team's win-back offers",
+        "Identify improvements you want to learn: automating quarterly retraining and moving from pickle to a proper model registry",
+        "Optionally note the business impact: the model cut discounts by 45% while maintaining retention, saving ~30k euros monthly"
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5993,
+      "cost_usd": 0.003832,
+      "input_tokens": 4537,
+      "output_tokens": 370,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic and misses the concrete details you actually built. You described Airflow in textbook terms rather than your specific DAG. Mention your dbt feature refresh, Python scoring step, BigQuery writes, and the data checks and drift report you added. Explain how you detect breaks—your checks for missing/late data—not just 'the UI shows it.'",
+      "outline": [
+        "Situation: Weekly churn scoring at Brightbasket needed reliable orchestration with visibility into failures.",
+        "DAG structure: Airflow DAG with three steps—dbt feature refresh, Python scoring (pickled model), BigQuery write for CRM pickup.",
+        "Failure detection: Built checks for missing/late input data and a drift report comparing feature distributions to training.",
+        "Current gaps: Retraining is manual quarterly; want to automate and move to a model registry.",
+        "Result: CRM gets fresh scores weekly with early warning on data issues."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3838,
+      "cost_usd": 0.001741,
+      "input_tokens": 1611,
+      "output_tokens": 258,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "Your answer is too generic and misses the concrete details you actually built. You mentioned Airflow but didn't describe your DAG's steps (dbt → Python scoring → BigQuery), the data quality checks you added, or the drift report. The interviewer can't tell what you personally did versus what Airflow does by default. Lead with your specific workflow: three sequential tasks with dependencies, the sensors you wrote for late data, and how the drift report alerts you to breaking changes. Mention the manual retraining gap as your planned improvement.",
+      "outline": [
+        "Situation: Weekly churn scoring at Brightbasket needed reliable orchestration with visibility into failures",
+        "DAG structure: Three sequential tasks—dbt feature refresh, Python scoring step loading pickled model, BigQuery write— with task dependencies ensuring dbt completes before scoring",
+        "Failure detection: Built Airflow sensors checking for late or missing input data; added simple drift report comparing feature distributions to training period to catch data quality issues",
+        "Current limitation: Retraining remains manual quarterly; next improvement would be automating retraining and moving from pickle to a proper model registry",
+        "Result: CRM tool reliably receives fresh scores weekly with early warning on data issues"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3533,
+      "cost_usd": 0.002002,
+      "input_tokens": 1611,
+      "output_tokens": 345,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 1,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "evidence": 3
+      },
+      "overall": 2.5,
+      "tags": [
+        "no_metrics",
+        "too_generic",
+        "shallow_technical"
+      ],
+      "flags": [],
+      "n_cited": 1,
+      "feedback": "Your answer is too generic and misses the concrete details you actually built. You mentioned Airflow's UI for failures, but you never described the specific checks you implemented—missing/late data sensors and the drift report comparing feature distributions to training. These are strong differentiators. Lead with the DAG's actual steps (dbt refresh → Python scoring → BigQuery write), then explain your data quality checks and what you'd improve next (automated retraining, model registry). The evidence shows you did sophisticated work; your answer should reflect that depth.",
+      "outline": [
+        "State the DAG's three steps: dbt feature refresh, Python scoring with pickled model, BigQuery write for CRM pickup",
+        "Describe your data quality checks: sensors for missing/late input data and drift report comparing distributions to training period",
+        "Explain failure visibility: Airflow UI alerts plus the specific checks that catch upstream issues before scoring",
+        "Mention current limitations and planned improvements: manual quarterly retraining, moving from pickle to proper model registry",
+        "Connect to the role: eager to learn ML engineering patterns for automation and registry from the team"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4103,
+      "cost_usd": 0.001933,
+      "input_tokens": 1611,
+      "output_tokens": 322,
+      "answer": "w4",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "shallow_technical"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "missing_tradeoffs",
+        "no_metrics",
+        "no_star_result",
+        "too_generic",
+        "vague_role"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Fernway dashboards Looker revenue cohort retention"
+          },
+          "error": null
+        },
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "A/B test experiment design sample size guardrail"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 1,
+        "specificity": 3,
+        "evidence": 3
+      },
+      "overall": 2.3,
+      "tags": [
+        "too_generic",
+        "off_topic"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "You answered about data quality and dashboards at Fernway, but the question asked specifically about A/B test design and analysis. You have strong, relevant experience at Brightbasket—25+ tests with sample size planning, guardrail metrics, and CUPED adjustments—but you didn't mention it. Always listen for the requirement being tested (here, R3: A/B testing) and draw from the matching experience.",
+      "outline": [
+        "Start with the problem: before you joined Brightbasket, tests lacked planned sample sizes and stopped when results looked good, leading to false positives.",
+        "Describe your pre-launch plan: hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), decision rule, and sample size calculator covering MDE and weekly cycles.",
+        "Explain your analysis approach: two-sided test with CUPED adjustment using pre-period spend, which cut test duration from four weeks to under three.",
+        "Mention the sample ratio mismatch check that caught broken mobile app assignment twice.",
+        "Give a concrete result: the delivery slot ordering test raised conversion 1.8% without hurting capacity, or the pricing test that showed revenue per visitor fell so you didn't ship."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 7599,
+      "cost_usd": 0.006699,
+      "input_tokens": 9164,
+      "output_tokens": 400,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 2,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Fernway dashboards Looker revenue cohort retention"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 1,
+        "specificity": 3,
+        "evidence": 2
+      },
+      "overall": 2.0,
+      "tags": [
+        "no_star_result",
+        "too_generic",
+        "off_topic"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "Your answer is completely off-topic: the question asked about A/B test design and analysis, but you talked about dashboards and data quality at Fernway. You have strong, relevant experience at Brightbasket (25+ tests, sample size planning, guardrail metrics, CUPED, sample ratio mismatch checks) that directly answers this question—use it. This is a recurring risk: always listen for the specific requirement (R3: A/B testing) and match your example to it.",
+      "outline": [
+        "Start with the problem: at Brightbasket, tests were launched without planned sample sizes and stopped when results looked good, leading to false positives.",
+        "Describe your pre-launch plan: hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), decision rule, and sample size calculator based on minimum detectable effect.",
+        "Explain your analysis approach: two-sided test with CUPED adjustment using pre-period spend, which reduced variance and cut test duration from four weeks to under three.",
+        "Mention trust checks: sample ratio mismatch test that caught broken mobile app assignment twice.",
+        "Close with a concrete result: the delivery slot ordering test raised conversion 1.8% without hurting delivery capacity, showing how the process produces trustworthy decisions."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 7251,
+      "cost_usd": 0.004155,
+      "input_tokens": 4975,
+      "output_tokens": 390,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "tools",
+      "iterations": 3,
+      "forced": false,
+      "degraded": false,
+      "steps": [
+        {
+          "tool": "search_experience",
+          "ok": true,
+          "args": {
+            "query": "Fernway dashboards Looker revenue cohort retention"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_requirement",
+          "ok": true,
+          "args": {
+            "requirement": "R3"
+          },
+          "error": null
+        },
+        {
+          "tool": "get_weakness_history",
+          "ok": true,
+          "args": {
+            "limit": 5
+          },
+          "error": null
+        },
+        {
+          "tool": "submit_result",
+          "ok": true,
+          "args": null,
+          "error": null
+        }
+      ],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 1,
+        "specificity": 3,
+        "evidence": 3
+      },
+      "overall": 2.3,
+      "tags": [
+        "too_generic",
+        "off_topic"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "You answered about data quality and dashboards, but the question asked specifically about A/B test design and analysis. You have excellent A/B testing experience at Brightbasket (25+ tests, sample size planning, guardrail metrics, CUPED adjustments, sample ratio mismatch checks) that you completely left out. Use your real work: describe how you planned sample sizes, set guardrail metrics, and validated results with checks like SRM.",
+      "outline": [
+        "Start with the pre-launch plan: at Brightbasket you required a one-page doc with hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), and decision rule before any test launched.",
+        "Explain sample size planning: you built a calculator notebook using minimum detectable effect and power analysis, and required tests to run full weekly cycles.",
+        "Describe your analysis approach: two-sided test with CUPED adjustment on pre-period spend, which reduced variance and cut test duration from four weeks to under three.",
+        "Include validation: mention your sample ratio mismatch check that caught broken mobile app assignment twice.",
+        "Close with a concrete result: the delivery slot ordering test raised conversion 1.8% without hurting capacity, or the pricing test where you rejected the change because revenue per visitor fell."
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 5516,
+      "cost_usd": 0.005934,
+      "input_tokens": 7924,
+      "output_tokens": 393,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 3,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 2,
+        "specificity": 3,
+        "evidence": 2
+      },
+      "overall": 2.3,
+      "tags": [
+        "off_topic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 3,
+      "feedback": "You answered about data quality and dashboards at Fernway, but the question asked specifically about A/B test design and analysis. You have excellent, relevant experience at Brightbasket—25+ tests, sample size planning, guardrail metrics, CUPED adjustments, and sample ratio mismatch checks—that directly answers what was asked. Don't bury your strongest evidence; lead with it and match the question's focus.",
+      "outline": [
+        "Start with your role as Brightbasket's go-to person for experiments and the problem you solved (tests launched without planning, stopped arbitrarily)",
+        "Explain your pre-launch planning: hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), decision rule, and sample size calculator for minimum detectable effect",
+        "Describe your analysis approach: two-sided test with CUPED adjustment using pre-period spend, reducing test duration from four weeks to under three",
+        "Mention your sample ratio mismatch check that caught broken mobile app assignments twice",
+        "Give a concrete result: the delivery slot ordering test raised conversion 1.8% without hurting capacity, or the pricing test you correctly chose not to ship"
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3419,
+      "cost_usd": 0.002085,
+      "input_tokens": 2025,
+      "output_tokens": 290,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 1,
+        "specificity": 2,
+        "evidence": 1
+      },
+      "overall": 1.5,
+      "tags": [
+        "too_generic",
+        "off_topic",
+        "unsupported_claim"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "You answered about data quality and dashboards at Fernway, but the question asked specifically about A/B test design and analysis. Your Brightbasket experience is exactly what the interviewer wanted—25+ tests, sample size planning, guardrail metrics, CUPED adjustments, and sample ratio mismatch checks. Lead with that concrete evidence instead of drifting to unrelated work. When a question targets a requirement where you have strong experience, anchor your answer there immediately.",
+      "outline": [
+        "Situation: At Brightbasket, tests were launched without planned sample sizes and stopped arbitrarily, causing false positives.",
+        "Approach: Created a pre-launch plan with hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), decision rule, and sample size calculator using minimum detectable effect.",
+        "Analysis method: Two-sided test with CUPED adjustment on pre-period spend, cutting test duration from four weeks to under three.",
+        "Trust checks: Added sample ratio mismatch check that caught broken mobile app assignment twice.",
+        "Concrete result: Delivery slot ordering test raised conversion 1.8% without hurting capacity; pricing threshold test showed revenue per visitor fell, so we rejected the change."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3916,
+      "cost_usd": 0.002223,
+      "input_tokens": 2025,
+      "output_tokens": 336,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "mode": "baseline",
+      "iterations": 1,
+      "forced": false,
+      "steps": [],
+      "n_raw_citations": 2,
+      "status": "ok",
+      "scores": {
+        "structure": 2,
+        "relevance": 2,
+        "specificity": 3,
+        "evidence": 2
+      },
+      "overall": 2.3,
+      "tags": [
+        "missing_context",
+        "off_topic"
+      ],
+      "flags": [],
+      "n_cited": 2,
+      "feedback": "You answered about data quality and dashboards at Fernway, but the question asked specifically about A/B test design and analysis. You have strong, relevant experience at Brightbasket—25+ tests, a guide on sample sizes and guardrail metrics, CUPED adjustments, and sample ratio mismatch checks—that directly answers what was asked. Lead with that. The Fernway example, while showing diligence, doesn't demonstrate the statistical rigor the interviewer needs to hear.",
+      "outline": [
+        "Start with the problem: at Brightbasket, tests lacked planned sample sizes and were stopped arbitrarily, causing false positives.",
+        "Describe your solution: created a guide and calculator for minimum detectable effect, sample size, and weekly cycle coverage.",
+        "Explain the one-page test plan: hypothesis, primary metric, guardrail metrics (refund rate, delivery delays), and decision rule.",
+        "Detail your analysis method: two-sided test with CUPED adjustment using pre-period spend, cutting test duration from four weeks to under three.",
+        "Give a concrete result: the delivery slot ordering test raised conversion 1.8% without hurting capacity, or the pricing test where you correctly rejected a revenue-negative change."
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3530,
+      "cost_usd": 0.002211,
+      "input_tokens": 2025,
+      "output_tokens": 332,
+      "answer": "w5",
+      "quality": "weak",
+      "kind": "technical",
+      "expected_tags": [
+        "off_topic",
+        "rambling"
+      ],
+      "acceptable_tags": [
+        "missing_context",
+        "no_star_result",
+        "shallow_technical",
+        "too_generic"
+      ],
+      "run": 2
+    }
+  ]
+}

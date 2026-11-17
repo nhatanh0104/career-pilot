@@ -1,0 +1,256 @@
+{
+  "created_at": "2026-11-17T11:17:12+00:00",
+  "git_sha": "30d90d8",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "routes": {
+    "main": "us.amazon.nova-lite-v1:0",
+    "judge": "us.amazon.nova-lite-v1:0",
+    "interview": "moonshotai.kimi-k2.5",
+    "coach": "moonshotai.kimi-k2.5"
+  },
+  "runs": 3,
+  "fake": false,
+  "evals": {
+    "retrieval": {
+      "status": "ok",
+      "prompt_version": null,
+      "models": null,
+      "metrics": {
+        "vector": {
+          "recall@5": 0.7483,
+          "mrr": 0.8119,
+          "hit@5": 0.987
+        },
+        "keyword": {
+          "recall@5": 0.5634,
+          "mrr": 0.4974,
+          "hit@5": 0.7532
+        },
+        "hybrid": {
+          "recall@5": 0.7,
+          "mrr": 0.6695,
+          "hit@5": 0.9351
+        }
+      },
+      "targets": {
+        "hybrid.recall@5 >= 0.8": {
+          "value": 0.7,
+          "met": false
+        },
+        "hybrid.recall@5 >= max(vector, keyword)": {
+          "value": 0.7,
+          "best_single": 0.7483,
+          "met": false
+        }
+      },
+      "file": "results/data_v1/retrieval.json"
+    },
+    "extraction": {
+      "status": "ok",
+      "prompt_version": "extract_requirements.v1",
+      "models": [
+        "us.amazon.nova-lite-v1:0"
+      ],
+      "metrics": {
+        "us.amazon.nova-lite-v1:0": {
+          "schema_valid": 1.0,
+          "precision": 0.774,
+          "recall": 0.9532,
+          "f1": 0.8543,
+          "latency_ms_p50": 2160,
+          "latency_ms_p95": 3032,
+          "mean_cost_usd": 0.000193,
+          "total_cost_usd": 0.008689
+        }
+      },
+      "targets": {
+        "us.amazon.nova-lite-v1:0": {
+          "f1 >= 0.9": {
+            "value": 0.8543,
+            "met": false
+          }
+        }
+      },
+      "file": "results/data_v1/extraction_v1.json"
+    },
+    "fit": {
+      "status": "ok",
+      "prompt_version": "match_requirements.v3",
+      "models": [
+        "us.amazon.nova-lite-v1:0"
+      ],
+      "metrics": {
+        "us.amazon.nova-lite-v1:0": {
+          "schema_valid": 1.0,
+          "accuracy": 0.7796,
+          "macro_f1": 0.7603,
+          "gap_recall": 0.7879,
+          "score_mae": 6.33,
+          "latency_ms_p50": 3307,
+          "latency_ms_p95": 4214,
+          "mean_cost_usd": 0.000195,
+          "total_cost_usd": 0.008768
+        }
+      },
+      "targets": {
+        "us.amazon.nova-lite-v1:0": {
+          "macro_f1 >= 0.8": {
+            "value": 0.7603,
+            "met": false
+          },
+          "gap_recall >= 0.85": {
+            "value": 0.7879,
+            "met": false
+          }
+        }
+      },
+      "file": "results/data_v1/fit_v3.json"
+    },
+    "generation": {
+      "status": "ok",
+      "prompt_version": {
+        "cover_letter": "generate_cover_letter.v1",
+        "resume_suggestions": "suggest_resume_bullets.v1",
+        "verify": "verify_claims.v1"
+      },
+      "models": [
+        "us.amazon.nova-lite-v1:0"
+      ],
+      "metrics": {
+        "us.amazon.nova-lite-v1:0 cover_letter": {
+          "ok_rate": 0.9556,
+          "unsupported_rate": 0.4522,
+          "partial_rate": 0.0637,
+          "latency_ms_p50": 5768,
+          "latency_ms_p95": 10403,
+          "mean_cost_usd": 0.000432,
+          "total_cost_usd": 0.019435
+        },
+        "us.amazon.nova-lite-v1:0 resume_suggestions": {
+          "ok_rate": 1.0,
+          "unsupported_rate": 0.3249,
+          "partial_rate": 0.0336,
+          "latency_ms_p50": 4331,
+          "latency_ms_p95": 6874,
+          "mean_cost_usd": 0.000393,
+          "total_cost_usd": 0.017691
+        }
+      },
+      "file": "results/data_v1/generation_v1.json"
+    },
+    "grounding": {
+      "status": "ok",
+      "prompt_version": "verify_claims.v1",
+      "models": [
+        "us.amazon.nova-lite-v1:0"
+      ],
+      "metrics": {
+        "us.amazon.nova-lite-v1:0": {
+          "agreement": 0.7444,
+          "kappa": 0.6417,
+          "binary_agreement": 0.7556,
+          "binary_kappa": 0.5175,
+          "false_pass_rate": 0.3542,
+          "false_flag_rate": 0.119,
+          "unsupported_before_verifier": 0.64,
+          "unsupported_after_verifier": 0.4048,
+          "latency_ms_p50": 981,
+          "latency_ms_p95": 1401,
+          "mean_cost_usd": 8.6e-05,
+          "total_cost_usd": 0.003851
+        }
+      },
+      "targets": {
+        "us.amazon.nova-lite-v1:0": {
+          "binary_agreement >= 0.85": {
+            "value": 0.7556,
+            "met": false
+          },
+          "binary_kappa >= 0.6": {
+            "value": 0.5175,
+            "met": false
+          },
+          "false_pass_rate <= 0.1": {
+            "value": 0.3542,
+            "met": false
+          },
+          "unsupported_after_verifier <= 0.05": {
+            "value": 0.4048,
+            "met": false
+          }
+        }
+      },
+      "file": "results/data_v1/grounding_v1.json"
+    },
+    "interview": {
+      "status": "ok",
+      "prompt_version": "generate_interview_questions.v5",
+      "models": [
+        "moonshotai.kimi-k2.5"
+      ],
+      "metrics": {
+        "moonshotai.kimi-k2.5": {
+          "ok_rate": 1.0,
+          "coverage": 1.0,
+          "grounded_rate": 0.7644,
+          "gap_presupposes_rate": 0.0128,
+          "latency_ms_p50": 5489,
+          "latency_ms_p95": 7411,
+          "mean_cost_usd": 0.003134,
+          "total_cost_usd": 0.141009
+        }
+      },
+      "targets": {
+        "moonshotai.kimi-k2.5": {}
+      },
+      "file": "results/data_v1/interview_questions_v5.json"
+    },
+    "coach": {
+      "status": "ok",
+      "prompt_version": "evaluate_answer.v1",
+      "models": [
+        "moonshotai.kimi-k2.5"
+      ],
+      "metrics": {
+        "moonshotai.kimi-k2.5 [tools]": {
+          "ok_rate": 1.0,
+          "score_gap": 2.63,
+          "pairwise_accuracy": 1.0,
+          "tag_recall": 0.7143,
+          "tag_precision": 0.907,
+          "latency_ms_p50": 4776,
+          "latency_ms_p95": 7251,
+          "mean_cost_usd": 0.004676,
+          "total_cost_usd": 0.140267
+        },
+        "moonshotai.kimi-k2.5 [baseline]": {
+          "ok_rate": 1.0,
+          "score_gap": 2.58,
+          "pairwise_accuracy": 1.0,
+          "tag_recall": 0.619,
+          "tag_precision": 0.7949,
+          "latency_ms_p50": 3935,
+          "latency_ms_p95": 5818,
+          "mean_cost_usd": 0.001921,
+          "total_cost_usd": 0.057642
+        }
+      },
+      "targets": {
+        "moonshotai.kimi-k2.5 [tools]": {
+          "pairwise_accuracy >= 0.9": {
+            "value": 1.0,
+            "met": true
+          }
+        },
+        "moonshotai.kimi-k2.5 [baseline]": {
+          "pairwise_accuracy >= 0.9": {
+            "value": 1.0,
+            "met": true
+          }
+        }
+      },
+      "file": "results/data_v1/coach_v1.json"
+    }
+  }
+}

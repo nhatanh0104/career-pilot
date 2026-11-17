@@ -189,6 +189,14 @@ citation validator → score. Query embeddings are cached, so every model sees t
 - **score MAE**: |app score − the same formula on gold levels| per job.
 - schema-valid (first try and after the retry), p50/p95 latency, tokens, cost per call.
 
+Ablations and stability (D17): `--retrieval vector|keyword` swaps the retrieval mode and
+`--retrieval full` is the no-RAG baseline (every profile chunk shown for every requirement,
+no "search first" lists; prompt version gets `+full`), written to `fit_<version>_<mode>.json`.
+With `--runs N` > 1 each model's results add `agreement` (share of pairs with the same level
+in every run, modal agreement, score range per job, the flipped pairs); `--vote K` adds a
+`voted` row: runs grouped K at a time, majority level per requirement (ties → partial), score
+recomputed. `cache_hit_rate` = cache reads / (uncached input + cache reads).
+
 ### Model decision rule (set 2026-10-28, before the first run)
 
 Same shape as the extraction rule, on the harder task:
@@ -326,12 +334,190 @@ Set 2026-11-06, before any run on data v1. Reported as measured, including misse
 | Grounding | unsupported rate after the verifier ≤ 0.05 (PLAN §4) |
 | Coach | pairwise accuracy ≥ 0.9 (same 10 answers as coach_v1) |
 
+### D17 ablation targets
+
+Set 2026-11-17, before any ablation run. Reported as measured, including misses.
+
+| Question | Rule |
+|---|---|
+| A. Full context (no RAG) vs D. hybrid, on the fit eval | RAG is worth keeping if macro-F1(D) ≥ macro-F1(A) − 0.05 **and** D sends fewer input tokens per call. Citation precision vs gold is reported for both. |
+| B. vector / C. keyword vs D. hybrid | Retrieval: the v1 targets above (hybrid ≥ max(vector, keyword)). Fit macro-F1 is reported per retrieval mode. |
+| Run-to-run agreement (fit, same model, `--runs 5`) | ≥ 0.95 of pairs get the same level in every run; mean score range per job ≤ 5 points. Below either → test a 3-call majority vote. |
+| Majority vote (only if run) | Adopt in production only if it reaches the agreement target **and** doesn't lower macro-F1 or gap recall by more than 0.02. |
+| F. other model per route | A cheaper model replaces the route's model only within the route's existing margin (extraction: 0.05 F1; judge: meets the judge targets) at lower cost. A pricier judge is adopted only if it meets the judge targets and Nova Lite doesn't. |
+| E. reranker | Cut (PLAN §7, first on the cut list); not run. |
+| Failure-mode fixes | Judge: the v1 judge targets (false pass ≤ 0.10, binary κ ≥ 0.6). Others: the metric the fix targets improves, nothing else drops by more than 0.05. |
+
 ## Results log
+
+### D17 baseline: every eval on data v1 (`run_all --runs 3`)
+
+2026-11-17, git `30d90d8` + working tree, production routes (Nova Lite main/judge, Kimi K2.5
+interview/coach), `persona_sam` only (no private profile in `data/private/profiles/`), 15 JDs,
+3 runs. Results: `results/data_v1/*.json` + `summary.json`. Whole run ≈ $0.40.
+
+| Eval | Headline | Target | |
+|---|---|---|---|
+| Retrieval (77 pairs with gold) | recall@5 hybrid 0.70 · vector **0.75** · keyword 0.56; MRR 0.67 / 0.81 / 0.50 | hybrid ≥ 0.80, ≥ max | **not met** (both) |
+| Extraction (15 JDs × 3) | P 0.77 · R 0.95 · F1 0.85 | F1 ≥ 0.90 | **not met** |
+| Fit (121 pairs × 3) | acc 0.78 · macro-F1 0.76 · gap recall 0.79 · score MAE 6.3 | ≥ 0.80 / ≥ 0.85 | **not met** (both) |
+| Generation (cover letter / résumé, × 3) | unsupported rate 0.45 / 0.33 (verifier verdicts); 2/45 letters failed (`ModelErrorException` ×4 on jd04) | – | |
+| Grounding (judge, 30 claims × 3) | binary agreement 0.76 · κ 0.52 · false pass 0.35 · unsupported after verifier 0.40 | ≥ 0.85 / ≥ 0.6 / ≤ 0.10 / ≤ 0.05 | **not met** (all) |
+| Interview questions (Kimi, × 3) | coverage 1.00 · grounded 0.76 · gap questions presupposing experience 0.01 | – | |
+| Coach (10 answers × 3) | pairwise 1.00 · tag recall 0.71 · tag precision 0.91 (no-tools baseline: 1.00 / 0.62 / 0.80) | pairwise ≥ 0.9 | **met** |
+
+Failure modes read from the per-call data:
+
+1. **Fit: `partial` for gaps.** 25 of 132 gold-`none` ratings came back `partial` (74/396
+   over 9 runs), usually with a rationale that admits it: "has experience in the fintech
+   industry, but it is not explicitly stated", work-style requirements ("fast-paced, bias
+   toward action") inferred from ordinary project work. The reverse also happens (22 gold
+   `partial` → `none`): one met part of a combined ask or a related degree isn't credited.
+   The matcher also over-cites (147 matches hit the 3-citation cut; precision vs gold 0.38).
+2. **Judge: partial claims pass as supported** (14 of 18 human-`partial` verdicts, Nova Lite),
+   plus c15's invented "two years of ML experience".
+3. **Fit: skipped requirements.** In 1 of 9 runs on jd10 the model assessed only 3 of 9
+   requirements; the validator turned the rest into `not_assessed` gaps and the score fell
+   from 67 to 33. Not fixed here (D18 candidate: a schema retry when requirements are missing).
+4. **Retrieval: hybrid < vector** again (v0 pattern 1, keyword noise from boilerplate words);
+   end to end it doesn't hurt fit (see the ablations). Not fixed.
+5. **Extraction precision on real postings:** duties extracted as requirements (jd08, jd12,
+   jd15: "Design, build, and deploy…", "Participate in on-call rotations") and combined asks
+   split differently from gold ("strong working knowledge of SQL / Python / data modeling").
+   The 5 synthetic JDs have no extra items. Not fixed.
+
+Fixes 1 and 2 were attempted below (the two that make the app present something false as
+fact). They were written after reading these same errors and there is no held-out set, so
+any gain is an upper bound.
+
+### D17 ablations A–D (fit eval, retrieval mode)
+
+Same data, Nova Lite, `match_requirements.v3`, 3 runs each. Files `fit_v3.json` (D),
+`fit_v3_full.json` (A), `fit_v3_vector.json` (B), `fit_v3_keyword.json` (C). Prompt tokens =
+uncached input + cache reads.
+
+| Config | acc | macro-F1 | gap recall | cit. prec. vs gold | cites / match | prompt tokens | cache-read share | $/call | p50 ms |
+|---|---|---|---|---|---|---|---|---|---|
+| A. full context, no RAG | 0.75 | 0.73 | **0.85** | **0.57** | 2.0 | 3,036 | 0.79 | 0.00019 | 3037 |
+| B. vector only | 0.76 | 0.74 | 0.75 | 0.37 | 2.5 | 1,635 | 0.43 | 0.00019 | 3150 |
+| C. keyword only | 0.71 | 0.68 | 0.77 | 0.37 | 2.5 | 1,559 | 0.43 | 0.00019 | 3218 |
+| **D. hybrid (production)** | **0.78** | **0.76** | 0.79 | 0.38 | 2.7 | 1,791 | 0.49 | 0.00020 | 3307 |
+
+- **A vs D, by the rule set beforehand: RAG stays.** D is within 0.05 macro-F1 of A
+  (it's 0.03 *higher*) and sends 41% fewer prompt tokens.
+- **The baseline wins on two things that matter:** gap recall (0.85 vs 0.79) and citation
+  precision (0.57 vs 0.38). With the whole profile and no "search first" lists, Nova Lite
+  cites less and more precisely; the hint lists are what drive over-citation (see fit_v1/v3).
+- **Why full context is so cheap here:** persona_sam has 24 chunks (~2.6k tokens), and 79%
+  of A's prompt is cache reads, so it costs the same as RAG. RAG's cost and focus advantage
+  only appears with a larger profile, which this data can't show.
+- **Hybrid is best end to end** even though vector-only has the better recall@5: fit
+  macro-F1 0.76 vs 0.74 (vector) vs 0.68 (keyword). Differences under ~0.05 are within the
+  run-to-run spread below.
+- E (reranker) was cut (PLAN §7, first on the cut list) and not run.
+
+### D17 run-to-run agreement and the 3-call vote (`fit_v3_agreement.json`)
+
+Hybrid, v3, **9 runs** per job; `--vote 3` groups them into 3 majority votes per job.
+
+| | unanimous (same level in every run) | modal agreement | mean / max score range per job | macro-F1 | gap recall | $/analysis |
+|---|---|---|---|---|---|---|
+| single call | 0.86 | 0.97 | 6.3 / **34** | 0.76 | 0.79 | 0.00020 |
+| 3-call vote | 0.94 | 0.98 | 2.5 / 11 | 0.77 | 0.78 | 0.00060 |
+
+- 17 of 121 pairs flip across 9 runs, mostly partial ↔ none and strong ↔ partial.
+- The 34-point range is jd10: one run skipped 6 of 9 requirements (failure mode 3).
+- **Vote: not adopted.** It stabilizes the score (range 6.3 → 2.5) at the same F1, but
+  misses the ≥ 0.95 agreement target set beforehand (0.94), and triples the cost. Fixing
+  skipped requirements (mode 3) removes the worst swing more cheaply.
+
+### D17 ablation F: other models per route
+
+**Extraction** (`extraction_v1_models.json`, 15 JDs × 3):
+
+| Model | P | R | F1 | p50 ms | $/call |
+|---|---|---|---|---|---|
+| Nova Micro | 0.82 | 0.79 | 0.81 | 1234 | 0.000096 |
+| Nova Lite (production) | 0.76 | 0.95 | 0.84 | 2105 | 0.000194 |
+
+By the D6 rule (within 0.05 F1 → cheapest) Nova Micro qualifies. **Not switched**: its recall
+drops 0.95 → 0.79 (missed requirements are invisible to the user, extra ones aren't), it
+saves $0.0001 per job, and extraction shares `MODEL_MAIN` (a switch needs its own route
+setting). Recorded in `docs/DECISIONS.md`.
+
+**Judge** (`grounding_v1_models.json`, `verify_claims.v1`, 30 claims × 3): see the judge
+table below.
+
+### D17 fixes: judge prompt v2/v3, match prompt v4
+
+**Judge** (30 frozen claims × 3 runs; files `grounding_v1_models.json`, `grounding_v2.json`,
+`grounding_v3.json`):
+
+| Prompt · judge | 4-way agr / κ | binary agr | binary κ | false pass | false flag | unsupported after verifier | p50 ms | $/call |
+|---|---|---|---|---|---|---|---|---|
+| v1 · Nova Micro | 0.47 / 0.26 | 0.63 | 0.26 | 0.19 | 0.43 | 0.43 | 693 | 0.000051 |
+| **v1 · Nova Lite (production)** | 0.74 / 0.64 | 0.76 | 0.52 | 0.35 | 0.12 | 0.40 | 889 | 0.000086 |
+| v1 · Haiku 4.5 | 0.73 / 0.63 | 0.80 | 0.61 | 0.25 | 0.00 | 0.29 | 3307 | 0.002173 |
+| v1 · Kimi K2.5 | 0.72 / 0.62 | 0.72 | 0.46 | 0.33 | 0.00 | 0.37 | 1484 | 0.000689 |
+| v2 · Nova Lite | 0.60 / 0.45 | 0.63 | 0.28 | 0.44 | 0.21 | 0.50 | 1063 | 0.000106 |
+| v2 · Haiku 4.5 | 0.60 / 0.47 | 0.67 | 0.36 | 0.19 | 0.00 | 0.23 | 3531 | 0.003090 |
+| v2 · Kimi K2.5 | 0.72 / 0.63 | 0.78 | 0.57 | 0.23 | 0.00 | 0.30 | 2008 | 0.000876 |
+| v3 · Nova Lite | 0.64 / 0.50 | 0.71 | 0.42 | 0.31 | 0.26 | 0.41 | 904 | 0.000092 |
+| v3 · Haiku 4.5 | **0.77 / 0.68** | **0.83** | **0.67** | **0.19** | 0.00 | **0.23** | 3183 | 0.002287 |
+| v3 · Kimi K2.5 | 0.68 / 0.57 | 0.77 | 0.55 | 0.25 | 0.00 | 0.33 | 1332 | 0.000738 |
+| *target* | | ≥ 0.85 | ≥ 0.6 | ≤ 0.10 | | ≤ 0.05 | | |
+
+Unsupported rate before the verifier: 0.64 (the human labels of the writer's factual claims).
+
+- **v2** rewrote the verdict rules: split each statement into details, "one unbacked detail
+  → partial", years/counts must be in the excerpts, quote from the excerpt, ties toward
+  "partial". **Worse on every judge.** Nova Lite still passed partial claims (15/18) and now
+  also flagged supported ones; Haiku and Kimi started calling claims with **no cited
+  excerpts** "no_claim" ("this claim cannot be verified": Haiku 21 of 30 human-unsupported
+  verdicts), plus "excited to apply…where I can leverage my extensive experience" (c11) and
+  "I have not yet worked with GStreamer" (c27).
+- **v3** = v1 plus three narrow rules: mixed interest/experience sentences and "haven't done
+  X" sentences are claims, and a claim with no cited excerpts is "unsupported", never
+  "no_claim"; one unbacked detail is enough for "partial"; the quote must be copied from the
+  excerpt. Haiku improves on every metric and meets the κ target; Nova Lite gets worse
+  (binary κ 0.52 → 0.42, false flags 0.12 → 0.26).
+- **App rule gap found:** `apply_verdicts` only downgrades `supported`/`partial` without a
+  valid citation; an uncited claim the judge calls `no_claim` reaches the user unflagged.
+  Even on v1, Haiku and Kimi did this for c11 and c27 in every run (6 of their 30
+  human-unsupported verdicts each; Nova Lite 0, Nova Micro 6). D18 candidate: flag an
+  uncited `no_claim` when the writer tied the sentence to a requirement (to be checked
+  against the labels first).
+- **Decision (rules set beforehand): no change.** No judge meets the targets, so the pricier
+  ones aren't adopted; v3 lowers Nova Lite's κ by more than 0.05, so production stays on
+  `verify_claims.v1` + Nova Lite. Best measured option, for a later decision: v3 + Haiku
+  4.5 (false pass 0.35 → 0.19, unsupported after verifier 0.40 → 0.23, false flags 0) at
+  $0.0023 per letter (vs $0.00009) and ~3.2 s p50 (vs 0.9 s). Prompt texts of v2/v3 aren't
+  kept in the code (results files record the version only); the bullets above list their
+  changes.
+- Caveat: n = 30 claims, the same 30 the prompts were tuned on, 3 runs; κ is noisy.
+
+**Match prompt v4** (`fit_v4.json`, 9 runs + vote). v4 told the model that a rationale saying
+"not explicitly stated / implied" means `none`, that work-style requirements need an excerpt
+describing the behavior, that one alternative of "A or B" is enough, and that a related
+degree or part of a combined ask is `partial`.
+
+| | acc | macro-F1 | gap recall | score MAE | unanimous | mean score range |
+|---|---|---|---|---|---|---|
+| v3 (9 runs) | 0.78 | 0.76 | **0.79** | 7.0 | 0.86 | 6.3 |
+| v4 (9 runs) | **0.80** | **0.78** | 0.75 | **5.8** | **0.88** | **4.6** |
+
+**Rejected, reverted to v3**: the rule was "the targeted metric improves, nothing else drops
+by more than 0.05", and the targeted metric (gap recall) got worse. Gold `none` → `partial`
+went from 74 to 95 of 396: Nova Lite still writes "…but it is not explicitly stated" and
+answers `partial`, and the "related degree → partial" line made it credit a BSc for
+"Master's required". The other gains (strong recall, MAE, stability) are real but not what
+v4 was for; a future prompt should take the alternatives wording and drop the degree line.
 
 ### grounding_v1 (data v1, judge = Nova Lite, `verify_claims.v1`)
 
 2026-11-17, git `baed8d7` + working tree, 30 claims in 15 letters, 1 run, all calls ok.
-Results: `results/data_v1/grounding_v1.json`.
+Results: `results/data_v1/grounding_v1.json` as committed in `c3ea202`; the D17 baseline
+(3 runs) replaced that file (binary κ 0.52, false pass 0.35: same picture).
 
 | | value | target |
 |---|---|---|
