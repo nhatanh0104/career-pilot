@@ -3,6 +3,7 @@
 Pure functions, no database or network."""
 
 import math
+from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
@@ -223,3 +224,36 @@ def cohen_kappa(pairs: Sequence[tuple[str, str]], labels: Sequence[str]) -> floa
     if expected >= 1.0:
         return None
     return (observed - expected) / (1 - expected)
+
+
+# ---------------------------------------------------------------------------- run-to-run
+
+
+@dataclass(frozen=True)
+class Agreement:
+    # Items seen in at least two runs (the only ones agreement is defined for).
+    n_items: int
+    # Share of items with the same label in every run.
+    unanimous: float | None
+    # Mean share of runs that agree with the item's most common label.
+    modal: float | None
+
+
+def run_agreement(labels_per_item: Sequence[Sequence[str]]) -> Agreement:
+    """How often repeated runs of the same input give the same label."""
+    items = [labels for labels in labels_per_item if len(labels) >= 2]
+    if not items:
+        return Agreement(0, None, None)
+    unanimous = sum(len(set(labels)) == 1 for labels in items) / len(items)
+    modal = sum(Counter(labels).most_common(1)[0][1] / len(labels) for labels in items) / len(items)
+    return Agreement(len(items), unanimous, modal)
+
+
+def majority_level(levels: Sequence[str]) -> str:
+    """The most common fit level; a tie for most common goes to "partial" (the level between
+    the tied ones, or one of them)."""
+    if not levels:
+        raise ValueError("no levels to vote on")
+    counts = Counter(levels).most_common()
+    top = [level for level, n in counts if n == counts[0][1]]
+    return top[0] if len(top) == 1 else "partial"

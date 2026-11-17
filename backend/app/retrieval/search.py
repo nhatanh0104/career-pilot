@@ -96,24 +96,29 @@ def search_many(
     user_id: uuid.UUID,
     queries: Sequence[str],
     top_k: int = TOP_K,
+    mode: SearchMode = "hybrid",
 ) -> tuple[list[list[SearchHit]], bool]:
-    """Hybrid search for each query, embedding all of them in one batch.
+    """Search for each query (hybrid by default), embedding all of them in one batch.
 
     Returns the hits per query (same order) and whether retrieval was degraded to
-    keyword-only because the queries couldn't be embedded.
+    keyword-only because the queries couldn't be embedded. As in `search`, only hybrid
+    degrades; vector mode raises `EmbeddingError`. The single-list modes are for the evals.
     """
     vectors: list[list[float]] | list[None] = [None] * len(queries)
     degraded = False
-    try:
-        if embedder is None:
-            raise EmbeddingNotConfigured("VOYAGE_API_KEY is not set.")
-        vectors = embedder.embed_queries(queries)
-    except EmbeddingError as exc:
-        logger.warning("query embedding failed, keyword-only search: %s", exc)
-        degraded = True
+    if mode in ("vector", "hybrid"):
+        try:
+            if embedder is None:
+                raise EmbeddingNotConfigured("VOYAGE_API_KEY is not set.")
+            vectors = embedder.embed_queries(queries)
+        except EmbeddingError as exc:
+            if mode == "vector":
+                raise
+            logger.warning("query embedding failed, keyword-only search: %s", exc)
+            degraded = True
 
     hits = [
-        _retrieve(session, user_id, q, vec, keyword=True, top_k=top_k)
+        _retrieve(session, user_id, q, vec, keyword=mode != "vector", top_k=top_k)
         for q, vec in zip(queries, vectors, strict=True)
     ]
     return hits, degraded

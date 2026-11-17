@@ -11,11 +11,13 @@ from evals.metrics import (
     greedy_match,
     hit_at_k,
     macro_f1,
+    majority_level,
     per_class_prf,
     percentile,
     precision_recall_f1,
     recall_at_k,
     reciprocal_rank,
+    run_agreement,
     score_direction,
     score_query,
     tag_scores,
@@ -205,3 +207,31 @@ def test_kappa_worked_example():
 def test_kappa_undefined_without_pairs_or_variation():
     assert cohen_kappa([], ["a", "b"]) is None
     assert cohen_kappa([("a", "a"), ("a", "a")], ["a", "b"]) is None
+
+
+def test_run_agreement_counts_unanimous_and_modal_share():
+    result = run_agreement([["strong"] * 3, ["strong", "partial", "strong"], ["none"]])
+    # The single-run item is ignored.
+    assert result.n_items == 2
+    assert result.unanimous == pytest.approx(0.5)
+    assert result.modal == pytest.approx((1 + 2 / 3) / 2)
+
+
+def test_run_agreement_is_undefined_without_repeats():
+    assert run_agreement([["strong"], []]).unanimous is None
+
+
+def test_majority_level_picks_most_common():
+    assert majority_level(["strong", "partial", "strong"]) == "strong"
+
+
+@pytest.mark.parametrize(
+    "levels", [["strong", "partial", "none"], ["strong", "none"], ["partial", "none"]]
+)
+def test_majority_level_ties_go_to_partial(levels):
+    assert majority_level(levels) == "partial"
+
+
+def test_majority_level_needs_levels():
+    with pytest.raises(ValueError):
+        majority_level([])

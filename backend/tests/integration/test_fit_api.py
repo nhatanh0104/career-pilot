@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.llm.prompts import match_requirements as prompt
 from app.models import Chunk, FitAnalysis, Job, LlmCall, Requirement, RequirementMatch
+from app.pipelines.fit_analysis import analyze_job
+from app.retrieval.search import search_many
 from tests.integration.helpers import NOTES, RESUME, FakeEmbedder, make_client, upload
 from tests.llm_fakes import (
     FakeConverseClient,
@@ -370,3 +372,34 @@ def test_deleting_a_job_deletes_its_analyses(
         )
         == 0
     )
+
+
+def test_injected_retriever_and_no_hints_for_the_eval_baseline(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    """The eval's full-context ablation: a custom retriever's hits are the evidence, and
+    `hints=False` drops the per-requirement lists and tags the prompt version."""
+    _profile(engine, user_id)
+    job = db.get(Job, _job(db, user_id))
+    every_chunk = sorted(_user_chunk_ids(db, user_id))
+    queries_seen: list[list[str]] = []
+
+    def retrieve(session, embedder, uid, queries):
+        assert uid == user_id
+        queries_seen.append(queries)
+        hits = search_many(session, embedder, uid, ["python"])[0][0][:1]
+        everything = [hits[0].model_copy(update={"chunk_id": cid}) for cid in every_chunk]
+        return [everything for _ in queries], False
+
+    client = FakeConverseClient(remap_citations(match_response()))
+    llm, _ = make_llm(client, sessionmaker(engine, expire_on_commit=False))
+
+    run = analyze_job(db, llm, FakeEmbedder(), user_id, job, retrieve=retrieve, hints=False)
+
+    assert queries_seen == [[r[0] for r in REQUIREMENTS]]
+    assert run.shown_chunk_ids == frozenset(every_chunk)
+    assert set(shown_chunk_ids(client.requests[0])) == set(every_chunk)
+    request_text = str(client.requests[0]["messages"])
+    assert "search first" not in request_text
+    assert run.analysis.prompt_version == prompt.VERSION + prompt.FULL_CONTEXT_SUFFIX
+    db.rollback()

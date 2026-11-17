@@ -8,6 +8,11 @@ measured without extraction errors. The job then goes through
 `app.pipelines.fit_analysis.analyze_job` (the code `POST /jobs/{id}/analyze` runs). Query
 embeddings are cached, so every model and run sees the same retrieved chunks. `llm_calls`
 rows go to a throwaway `<db>_eval` database, and the per-attempt statuses come from there.
+
+Ablations (PLAN §4): `--retrieval vector|keyword` swaps the retrieval mode; `--retrieval full`
+is the no-RAG baseline (every profile chunk shown for every requirement, no "search first"
+lists). With `--runs N` > 1 each model's results add run-to-run agreement; `--vote K` also
+scores a K-call majority vote per job (runs grouped in order, K at a time).
 """
 
 import argparse
@@ -29,9 +34,11 @@ from app.llm import LLM, LLMError
 from app.llm.bedrock_converse import ConverseBackend, converse_client
 from app.llm.pricing import is_priced
 from app.llm.prompts import match_requirements as match_prompt
-from app.models import Job, LlmCall
+from app.models import Chunk, Document, Job, LlmCall
 from app.models import Requirement as RequirementRow
-from app.pipelines.fit_analysis import LEVEL_POINTS, PRIORITY_WEIGHTS, analyze_job
+from app.pipelines.fit_analysis import LEVEL_POINTS, PRIORITY_WEIGHTS, Retriever, analyze_job
+from app.retrieval.search import search_many
+from app.schemas.search import SearchHit
 from evals.common import (
     DATA_VERSION,
     LEVELS,
@@ -51,11 +58,23 @@ from evals.common import (
     load_requirements,
     results_path,
 )
-from evals.metrics import accuracy, confusion, macro_f1, per_class_prf, percentile
+from evals.metrics import (
+    accuracy,
+    confusion,
+    macro_f1,
+    majority_level,
+    per_class_prf,
+    percentile,
+    run_agreement,
+)
 
 # Decision rule, set before the first run (D7); see evals/README.md.
 F1_TIE_MARGIN = 0.05
 _LABEL = re.compile(r"^C(\d+)$")
+RETRIEVAL_MODES = ("hybrid", "vector", "keyword", "full")
+# D17 targets (evals/README.md): below either, test a majority vote.
+AGREEMENT_TARGET = 0.95
+SCORE_RANGE_TARGET = 5.0
 
 
 def main() -> None:
@@ -66,7 +85,16 @@ def main() -> None:
     parser.add_argument("--jds", nargs="*", help="JD ids (default: every JD with gold levels)")
     parser.add_argument("--profiles", nargs="*", help="profile names (default: all present)")
     parser.add_argument("--runs", type=int, default=1, help="calls per (model, profile, JD)")
-    parser.add_argument("--out", type=Path, default=results_path("fit_v3.json"))
+    parser.add_argument("--out", type=Path, help="default: fit_<prompt version>[_<mode>].json")
+    parser.add_argument(
+        "--retrieval",
+        choices=RETRIEVAL_MODES,
+        default="hybrid",
+        help="ablation: retrieval mode, or 'full' = whole profile, no RAG (default: hybrid)",
+    )
+    parser.add_argument(
+        "--vote", type=int, help="also score a majority vote over this many runs (needs --runs)"
+    )
     parser.add_argument(
         "--record",
         type=Path,
@@ -88,6 +116,11 @@ def main() -> None:
     models = args.models or [m for m in [get_settings().model_main] if m]
     if not models:
         parser.error("pass --models, or set MODEL_MAIN in backend/.env")
+    if args.vote is not None and not 2 <= args.vote <= args.runs:
+        parser.error("--vote K needs 2 <= K <= --runs")
+    out = args.out or results_path(
+        default_out_name() if args.retrieval == "hybrid" else default_out_name(args.retrieval)
+    )
 
     try:
         report = run(
@@ -98,6 +131,8 @@ def main() -> None:
             args.fake_llm,
             args.record,
             args.voyage_rpm,
+            retrieval=args.retrieval,
+            vote=args.vote,
         )
     except EvalDataError as exc:
         raise SystemExit(f"eval data error: {exc}") from exc
@@ -106,9 +141,9 @@ def main() -> None:
     if args.fake_llm:
         print("\n--fake-llm: dry run, nothing written.")
         return
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
-    print(f"\nWrote {args.out}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(f"\nWrote {out}")
 
 
 def run(
@@ -119,7 +154,10 @@ def run(
     fake: bool,
     record_dir: Path | None = None,
     voyage_rpm: float | None = None,
+    retrieval: str = "hybrid",
+    vote: int | None = None,
 ) -> dict:
+    retrieve = _retriever(retrieval)
     jds = load_jds()
     requirements = load_requirements(jds)
     gold = load_gold(requirements)
@@ -175,7 +213,16 @@ def run(
                         if record_dir:
                             client.start(f"match-{profile}-{jd_id}", run_index)
                         call = _run_one(
-                            session, llm, embedder, make_session, model, item, job, rows
+                            session,
+                            llm,
+                            embedder,
+                            make_session,
+                            model,
+                            item,
+                            job,
+                            rows,
+                            retrieve,
+                            hints=retrieval != "full",
                         )
                         calls.append(call | {"profile": profile, "jd_id": jd_id, "run": run_index})
                         print(f"  {model} {profile} {jd_id} run {run_index}: {call['status']}")
@@ -185,6 +232,12 @@ def run(
             close()
 
     per_model = {model: _summarize([c for c in calls if c["model"] == model]) for model in models}
+    voted = {}
+    if vote:
+        for model in models:
+            voted[f"{model} vote{vote}"] = _summarize(
+                _vote([c for c in calls if c["model"] == model], vote)
+            )
     return {
         "eval": "fit",
         "version": "v1",
@@ -192,7 +245,8 @@ def run(
         "git_sha": git_sha(),
         "data_hash": data_hash(),
         "data_version": DATA_VERSION,
-        "prompt_version": match_prompt.VERSION,
+        "prompt_version": match_prompt.VERSION
+        + (match_prompt.FULL_CONTEXT_SUFFIX if retrieval == "full" else ""),
         "profiles": {
             name: {"chunks": len(item.chunks), "private": item.profile.private}
             for name, item in ingested.items()
@@ -202,6 +256,8 @@ def run(
             "models": models,
             "cases": [f"{p}/{j}" for p, j in cases],
             "runs": runs,
+            "retrieval": retrieval,
+            "vote": vote,
             "requirements": "gold (extraction not measured here)",
             "embedding_model": "fake-bag-of-words" if fake else settings.voyage_model,
             "region": settings.aws_region,
@@ -211,6 +267,9 @@ def run(
         "gold_levels": dict(Counter(r.level for r in gold)),
         "decision": _decide(per_model),
         "results": per_model,
+        # Majority-vote rows: same metrics, each "call" = `vote` runs (cost summed, latency =
+        # the slowest, as if the calls ran in parallel).
+        "voted": voted,
         "per_call": calls,
     }
 
@@ -250,12 +309,16 @@ def _run_one(
     item: IngestedProfile,
     job: Job,
     rows: list[GoldRow],
+    retrieve: Retriever | None = None,
+    hints: bool = True,
 ) -> dict[str, Any]:
     with make_session() as log_session:
         last_id = log_session.scalar(select(LlmCall.id).order_by(LlmCall.id.desc()).limit(1)) or 0
     call: dict[str, Any] = {"model": model}
     try:
-        fit_run = analyze_job(session, llm, embedder, item.user_id, job, model=model)
+        fit_run = analyze_job(
+            session, llm, embedder, item.user_id, job, model=model, retrieve=retrieve, hints=hints
+        )
     except LLMError as exc:
         call |= {"status": exc.kind, "error": str(exc), "pairs": []}
     else:
@@ -325,11 +388,148 @@ def _shown(label: str, shown: frozenset[int]) -> bool:
     return bool(m) and int(m.group(1)) in shown
 
 
-def _gold_score(pairs: list[dict]) -> int:
-    """The app's score formula applied to the gold levels."""
+def _gold_score(pairs: list[dict], key: str = "gold") -> int:
+    """The app's score formula applied to the gold levels (or another level field)."""
     total = sum(PRIORITY_WEIGHTS[p["priority"]] for p in pairs)
-    earned = sum(PRIORITY_WEIGHTS[p["priority"]] * LEVEL_POINTS[p["gold"]] for p in pairs)
+    earned = sum(PRIORITY_WEIGHTS[p["priority"]] * LEVEL_POINTS[p[key]] for p in pairs)
     return round(100 * earned / total) if total else 0
+
+
+def default_out_name(retrieval: str | None = None) -> str:
+    """`fit_v4.json` for `match_requirements.v4`; ablations add `_<mode>`."""
+    version = match_prompt.VERSION.rsplit(".", 1)[1]
+    return f"fit_{version}{f'_{retrieval}' if retrieval else ''}.json"
+
+
+def _retriever(mode: str) -> Retriever:
+    if mode == "full":
+        return _full_context
+    if mode not in RETRIEVAL_MODES:
+        raise ValueError(f"unknown retrieval mode {mode!r}")
+
+    def retrieve(session, embedder, user_id, queries):
+        return search_many(session, embedder, user_id, queries, mode=mode)
+
+    return retrieve
+
+
+def _full_context(session: Session, embedder, user_id, queries: list[str]):
+    """The no-RAG baseline: every chunk of the profile, in document order, for every query."""
+    rows = session.execute(
+        select(Chunk, Document.filename, Document.kind)
+        .join(Document)
+        .where(Chunk.user_id == user_id)
+        .order_by(Chunk.document_id, Chunk.id)
+    ).all()
+    hits = [
+        SearchHit(
+            chunk_id=chunk.id,
+            document_id=chunk.document_id,
+            filename=filename,
+            kind=kind,
+            section=chunk.section,
+            text=chunk.text,
+            score=0.0,
+            vector_rank=None,
+            keyword_rank=None,
+        )
+        for chunk, filename, kind in rows
+    ]
+    return [hits for _ in queries], False
+
+
+def _agreement(calls: list[dict]) -> dict[str, Any] | None:
+    """Run-to-run agreement over the ok calls of one model: same level per pair across runs,
+    and the spread of the job score. None when no job ran more than once."""
+    by_case: dict[tuple[str, str], list[dict]] = {}
+    for c in calls:
+        if c["status"] == "ok":
+            by_case.setdefault((c["profile"], c["jd_id"]), []).append(c)
+    if not any(len(runs) >= 2 for runs in by_case.values()):
+        return None
+    levels: dict[tuple[str, str, str], list[str]] = {}
+    ranges = []
+    for (profile, jd_id), runs in by_case.items():
+        for c in runs:
+            for p in c["pairs"]:
+                levels.setdefault((profile, jd_id, p["req_id"]), []).append(p["predicted"])
+        if len(runs) >= 2:
+            scores = [c["score"] for c in runs]
+            ranges.append({"case": f"{profile}/{jd_id}", "min": min(scores), "max": max(scores)})
+    agreement = run_agreement(list(levels.values()))
+    spreads = [r["max"] - r["min"] for r in ranges]
+    flips = [
+        {"pair": "/".join(key), "levels": dict(Counter(seen))}
+        for key, seen in levels.items()
+        if len(set(seen)) > 1
+    ]
+    return {
+        "n_pairs": agreement.n_items,
+        "unanimous_rate": _round(agreement.unanimous),
+        "modal_agreement": _round(agreement.modal),
+        "mean_score_range": _round(statistics.mean(spreads), 2),
+        "max_score_range": max(spreads),
+        "target_met": agreement.unanimous is not None
+        and agreement.unanimous >= AGREEMENT_TARGET
+        and statistics.mean(spreads) <= SCORE_RANGE_TARGET,
+        "score_ranges": ranges,
+        "flips": flips,
+    }
+
+
+def _vote(calls: list[dict], k: int) -> list[dict]:
+    """Majority-vote "calls": per job, ok runs in order, grouped k at a time (a short last
+    group is dropped). Each pair takes the majority level (ties → partial) and the citations
+    of the first run that gave that level (else the union, cut to 3); the score is recomputed
+    with the app's formula."""
+    by_case: dict[tuple[str, str], list[dict]] = {}
+    for c in sorted(calls, key=lambda c: c["run"]):
+        if c["status"] == "ok":
+            by_case.setdefault((c["profile"], c["jd_id"]), []).append(c)
+    voted = []
+    for (profile, jd_id), runs in by_case.items():
+        for g in range(len(runs) // k):
+            group = runs[g * k : (g + 1) * k]
+            pairs = []
+            for i, base in enumerate(group[0]["pairs"]):
+                members = [c["pairs"][i] for c in group]
+                level = majority_level([m["predicted"] for m in members])
+                source = next((m for m in members if m["predicted"] == level), None)
+                cited = (
+                    source["cited"]
+                    if source
+                    else list(dict.fromkeys(k_ for m in members for k_ in m["cited"]))[:3]
+                )
+                raw = [m["raw_level"] or "none" for m in members]
+                pairs.append(
+                    (source or base)
+                    | {
+                        "predicted": level,
+                        "raw_level": majority_level(raw),
+                        "cited": cited if level != "none" else [],
+                        "flags": [] if source else ["vote_tie"],
+                    }
+                )
+            voted.append(
+                {
+                    "model": group[0]["model"],
+                    "status": "ok",
+                    "profile": profile,
+                    "jd_id": jd_id,
+                    "run": g,
+                    "score": _gold_score(pairs, key="predicted"),
+                    "gold_score": group[0]["gold_score"],
+                    "pairs": pairs,
+                    "attempt_statuses": [s for c in group for s in c["attempt_statuses"]],
+                    "latency_ms": max(c["latency_ms"] for c in group),
+                    **{
+                        key: sum(c[key] for c in group)
+                        for key in ("input_tokens", "output_tokens", "cache_read_tokens")
+                    },
+                    "cost_usd": sum(c["cost_usd"] for c in group),
+                }
+            )
+    return voted
 
 
 def _summarize(calls: list[dict]) -> dict[str, Any]:
@@ -407,6 +607,11 @@ def _summarize(calls: list[dict]) -> dict[str, Any]:
         "mean_output_tokens": _round(statistics.mean(c["output_tokens"] for c in calls)),
         "mean_cost_usd": _round(statistics.mean(c["cost_usd"] for c in calls), 6),
         "total_cost_usd": _round(sum(c["cost_usd"] for c in calls), 6),
+        "cache_hit_rate": _round(
+            sum(c["cache_read_tokens"] for c in calls)
+            / (sum(c["input_tokens"] + c["cache_read_tokens"] for c in calls) or 1)
+        ),
+        "agreement": _agreement(calls),
     }
 
 
@@ -509,8 +714,9 @@ class _GoldClient:
 def print_report(report: dict) -> None:
     cfg = report["config"]
     print(
-        f"\nprompt {report['prompt_version']} · {len(cfg['cases'])} cases · "
-        f"{report['n_pairs']} pairs {report['gold_levels']} · runs {cfg['runs']}\n"
+        f"\nprompt {report['prompt_version']} · retrieval {cfg.get('retrieval', 'hybrid')} · "
+        f"{len(cfg['cases'])} cases · {report['n_pairs']} pairs {report['gold_levels']} · "
+        f"runs {cfg['runs']}\n"
     )
     header = (
         f"{'model':<48} {'valid':>5} {'acc':>5} {'mF1':>5} {'gapR':>5} {'raw':>5} "
@@ -518,7 +724,7 @@ def print_report(report: dict) -> None:
         f"{'p50ms':>6} {'in':>6} {'out':>5} {'$/call':>9}"
     )
     print(header)
-    for model, r in report["results"].items():
+    for model, r in (report["results"] | report.get("voted", {})).items():
         print(
             f"{model:<48} {_fmt(r['schema_valid'])} {_fmt(r['accuracy'])} "
             f"{_fmt(r['macro_f1'])} {_fmt(r['gap_recall'])} {_fmt(r['raw_accuracy'])} "
@@ -533,6 +739,12 @@ def print_report(report: dict) -> None:
             print(f"{'':<48} errors: {r['errors']}")
         if r["flags"]:
             print(f"{'':<48} validator flags: {r['flags']}")
+        if a := r.get("agreement"):
+            print(
+                f"{'':<48} agreement: unanimous {a['unanimous_rate']} over {a['n_pairs']} pairs, "
+                f"modal {a['modal_agreement']}, score range mean {a['mean_score_range']} / "
+                f"max {a['max_score_range']} → target {'met' if a['target_met'] else 'NOT met'}"
+            )
     decision = report["decision"]
     print(
         f"\ndecision rule → {decision.get('choice')} (within margin: "

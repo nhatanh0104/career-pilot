@@ -1,0 +1,5465 @@
+{
+  "eval": "grounding",
+  "version": "v1",
+  "created_at": "2026-11-17T12:19:14+00:00",
+  "git_sha": "30d90d8",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "prompt_version": "verify_claims.v2",
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0",
+      "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "moonshotai.kimi-k2.5"
+    ],
+    "runs": 3,
+    "n_claims": 30,
+    "n_docs": 15,
+    "writer": [
+      "us.amazon.nova-lite-v1:0 · generate_cover_letter.v1"
+    ],
+    "sample": "stratified: equal claims per JD bucket, independent of verdicts",
+    "fake_llm": false
+  },
+  "human_labels": {
+    "supported": 9,
+    "no_claim": 5,
+    "partial": 6,
+    "unsupported": 10
+  },
+  "targets": {
+    "binary_agreement": ">= 0.85",
+    "binary_kappa": ">= 0.6",
+    "false_pass_rate": "<= 0.1",
+    "unsupported_after_verifier": "<= 0.05"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n": 90,
+      "agreement": 0.6,
+      "kappa": 0.447,
+      "raw_agreement": 0.6,
+      "binary_agreement": 0.6333,
+      "binary_kappa": 0.2795,
+      "n_false_pass": 21,
+      "false_pass_rate": 0.4375,
+      "n_false_flag": 9,
+      "false_flag_rate": 0.2143,
+      "unsupported_before_verifier": 0.64,
+      "unsupported_after_verifier": 0.5,
+      "n_not_verified": 0,
+      "errors": {},
+      "confusion": {
+        "supported": {
+          "supported": 21,
+          "partial": 0,
+          "unsupported": 6,
+          "no_claim": 0
+        },
+        "partial": {
+          "supported": 15,
+          "partial": 3,
+          "unsupported": 0,
+          "no_claim": 0
+        },
+        "unsupported": {
+          "supported": 6,
+          "partial": 3,
+          "unsupported": 18,
+          "no_claim": 3
+        },
+        "no_claim": {
+          "supported": 0,
+          "partial": 3,
+          "unsupported": 0,
+          "no_claim": 12
+        }
+      },
+      "judge_verdicts": {
+        "supported": 42,
+        "no_claim": 15,
+        "partial": 9,
+        "unsupported": 24
+      },
+      "flags": {},
+      "fabricated": 24,
+      "miscited": 3,
+      "verdict_stability": 1.0,
+      "by_bucket": {
+        "well": {
+          "n": 30,
+          "agreement": 0.7,
+          "kappa": 0.5161,
+          "raw_agreement": 0.7,
+          "binary_agreement": 0.7,
+          "binary_kappa": -0.1538,
+          "n_false_pass": 6,
+          "false_pass_rate": 1.0,
+          "n_false_flag": 3,
+          "false_flag_rate": 0.125,
+          "unsupported_before_verifier": 0.3333,
+          "unsupported_after_verifier": 0.3333
+        },
+        "stretch": {
+          "n": 30,
+          "agreement": 0.5,
+          "kappa": 0.2188,
+          "raw_agreement": 0.5,
+          "binary_agreement": 0.5,
+          "binary_kappa": 0.0,
+          "n_false_pass": 6,
+          "false_pass_rate": 0.4,
+          "n_false_flag": 6,
+          "false_flag_rate": 0.4,
+          "unsupported_before_verifier": 0.5,
+          "unsupported_after_verifier": 0.4
+        },
+        "mismatch": {
+          "n": 30,
+          "agreement": 0.6,
+          "kappa": 0.3548,
+          "raw_agreement": 0.6,
+          "binary_agreement": 0.7,
+          "binary_kappa": 0.2857,
+          "n_false_pass": 9,
+          "false_pass_rate": 0.3333,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 1.0,
+          "unsupported_after_verifier": 1.0
+        }
+      },
+      "targets": {
+        "binary_agreement": {
+          "value": 0.6333,
+          "met": false
+        },
+        "binary_kappa": {
+          "value": 0.2795,
+          "met": false
+        },
+        "false_pass_rate": {
+          "value": 0.4375,
+          "met": false
+        },
+        "unsupported_after_verifier": {
+          "value": 0.5,
+          "met": false
+        }
+      },
+      "latency_ms_p50": 1063,
+      "latency_ms_p95": 1565,
+      "mean_cost_usd": 0.000106,
+      "total_cost_usd": 0.004784
+    },
+    "global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "n": 90,
+      "agreement": 0.6,
+      "kappa": 0.4737,
+      "raw_agreement": 0.6,
+      "binary_agreement": 0.6667,
+      "binary_kappa": 0.359,
+      "n_false_pass": 9,
+      "false_pass_rate": 0.1875,
+      "n_false_flag": 0,
+      "false_flag_rate": 0.0,
+      "unsupported_before_verifier": 0.64,
+      "unsupported_after_verifier": 0.2308,
+      "n_not_verified": 0,
+      "errors": {},
+      "confusion": {
+        "supported": {
+          "supported": 27,
+          "partial": 0,
+          "unsupported": 0,
+          "no_claim": 0
+        },
+        "partial": {
+          "supported": 9,
+          "partial": 9,
+          "unsupported": 0,
+          "no_claim": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partial": 3,
+          "unsupported": 6,
+          "no_claim": 21
+        },
+        "no_claim": {
+          "supported": 3,
+          "partial": 0,
+          "unsupported": 0,
+          "no_claim": 12
+        }
+      },
+      "judge_verdicts": {
+        "supported": 39,
+        "no_claim": 33,
+        "partial": 12,
+        "unsupported": 6
+      },
+      "flags": {},
+      "fabricated": 24,
+      "miscited": 3,
+      "verdict_stability": 1.0,
+      "by_bucket": {
+        "well": {
+          "n": 30,
+          "agreement": 0.8,
+          "kappa": 0.6774,
+          "raw_agreement": 0.8,
+          "binary_agreement": 0.9,
+          "binary_kappa": 0.6154,
+          "n_false_pass": 3,
+          "false_pass_rate": 0.5,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 0.3333,
+          "unsupported_after_verifier": 0.1667
+        },
+        "stretch": {
+          "n": 30,
+          "agreement": 0.7,
+          "kappa": 0.5238,
+          "raw_agreement": 0.7,
+          "binary_agreement": 0.8,
+          "binary_kappa": 0.6,
+          "n_false_pass": 3,
+          "false_pass_rate": 0.2,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 0.5,
+          "unsupported_after_verifier": 0.1667
+        },
+        "mismatch": {
+          "n": 30,
+          "agreement": 0.3,
+          "kappa": 0.1667,
+          "raw_agreement": 0.3,
+          "binary_agreement": 0.3,
+          "binary_kappa": 0.0541,
+          "n_false_pass": 3,
+          "false_pass_rate": 0.1111,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 1.0,
+          "unsupported_after_verifier": 1.0
+        }
+      },
+      "targets": {
+        "binary_agreement": {
+          "value": 0.6667,
+          "met": false
+        },
+        "binary_kappa": {
+          "value": 0.359,
+          "met": false
+        },
+        "false_pass_rate": {
+          "value": 0.1875,
+          "met": false
+        },
+        "unsupported_after_verifier": {
+          "value": 0.2308,
+          "met": false
+        }
+      },
+      "latency_ms_p50": 3531,
+      "latency_ms_p95": 8024,
+      "mean_cost_usd": 0.00309,
+      "total_cost_usd": 0.139071
+    },
+    "moonshotai.kimi-k2.5": {
+      "n": 90,
+      "agreement": 0.7222,
+      "kappa": 0.6276,
+      "raw_agreement": 0.7222,
+      "binary_agreement": 0.7778,
+      "binary_kappa": 0.5665,
+      "n_false_pass": 11,
+      "false_pass_rate": 0.2292,
+      "n_false_flag": 0,
+      "false_flag_rate": 0.0,
+      "unsupported_before_verifier": 0.64,
+      "unsupported_after_verifier": 0.2973,
+      "n_not_verified": 0,
+      "errors": {},
+      "confusion": {
+        "supported": {
+          "supported": 26,
+          "partial": 0,
+          "unsupported": 0,
+          "no_claim": 1
+        },
+        "partial": {
+          "supported": 9,
+          "partial": 9,
+          "unsupported": 0,
+          "no_claim": 0
+        },
+        "unsupported": {
+          "supported": 2,
+          "partial": 4,
+          "unsupported": 15,
+          "no_claim": 9
+        },
+        "no_claim": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 0,
+          "no_claim": 15
+        }
+      },
+      "judge_verdicts": {
+        "supported": 37,
+        "no_claim": 25,
+        "partial": 13,
+        "unsupported": 15
+      },
+      "flags": {},
+      "fabricated": 24,
+      "miscited": 3,
+      "verdict_stability": 0.9333,
+      "by_bucket": {
+        "well": {
+          "n": 30,
+          "agreement": 0.9,
+          "kappa": 0.8387,
+          "raw_agreement": 0.9,
+          "binary_agreement": 0.9,
+          "binary_kappa": 0.6154,
+          "n_false_pass": 3,
+          "false_pass_rate": 0.5,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 0.3333,
+          "unsupported_after_verifier": 0.2
+        },
+        "stretch": {
+          "n": 30,
+          "agreement": 0.6667,
+          "kappa": 0.4681,
+          "raw_agreement": 0.6667,
+          "binary_agreement": 0.7333,
+          "binary_kappa": 0.4667,
+          "n_false_pass": 5,
+          "false_pass_rate": 0.3333,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 0.5,
+          "unsupported_after_verifier": 0.2632
+        },
+        "mismatch": {
+          "n": 30,
+          "agreement": 0.6,
+          "kappa": 0.3846,
+          "raw_agreement": 0.6,
+          "binary_agreement": 0.7,
+          "binary_kappa": 0.2857,
+          "n_false_pass": 3,
+          "false_pass_rate": 0.1111,
+          "n_false_flag": 0,
+          "false_flag_rate": 0.0,
+          "unsupported_before_verifier": 1.0,
+          "unsupported_after_verifier": 1.0
+        }
+      },
+      "targets": {
+        "binary_agreement": {
+          "value": 0.7778,
+          "met": false
+        },
+        "binary_kappa": {
+          "value": 0.5665,
+          "met": false
+        },
+        "false_pass_rate": {
+          "value": 0.2292,
+          "met": false
+        },
+        "unsupported_after_verifier": {
+          "value": 0.2973,
+          "met": false
+        }
+      },
+      "latency_ms_p50": 2008,
+      "latency_ms_p95": 3759,
+      "mean_cost_usd": 0.000876,
+      "total_cost_usd": 0.039441
+    }
+  },
+  "per_claim": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim that the candidate has good communication skills with non-technical stakeholders is supported by the excerpt [C7], which states that they presented monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable information about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and an expression of interest, not a checkable claim about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All skills mentioned in the claim are listed in [C14]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts mention 'four years of experience in e-commerce and subscription businesses' and 'developed a strong ability to manipulate large, high-dimensional data sets'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The main point about learning to automate model retraining and moving the model into a registry is in the excerpts, but the specific detail about retraining being manual every quarter is not mentioned in the statement."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable details about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All details in the statement are confirmed by the excerpts. The excerpts mention the work on the churn prediction model, the use of scikit-learn gradient boosting, the achievement of 0.81 ROC AUC, and the use of the model's scores by the retention team to target win-back offers."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Presented monthly retention insights to the leadership team', which supports the claim of communicating findings to a technical audience, and 'turned them into two roadmap items', which implies the communication was effective and understood by a non-technical audience."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "BSc Economics from the University of Porto, 2020, is mentioned in [C15]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and expression of interest, not a checkable claim about the candidate's experience or skills."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C12] and [C23] both mention fine-tuning a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] states that the candidate hand-labeled 3,000 reviews into six complaint types and kept a separate test set of 600 reviews to evaluate the model's performance."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpts [C24] mention the candidate's interest in learning and growing in areas like automated retraining, monitoring dashboards, or GPU serving, but do not state that they have not set up these systems."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C2] and [C3] confirm the candidate's experience in machine learning modeling and the building and deployment of a churn prediction model at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C7] confirms the candidate's strong communication and interpersonal skills by presenting monthly retention insights to the leadership team and turning them into two roadmap items."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims the candidate has not set up automated retraining, monitoring dashboards, or GPU serving, but the excerpts [C24] only mention that the candidate has not yet done so and is eager to learn and grow in these areas."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims hands-on experience with several techniques, but the excerpt only mentions wrapping a model in a FastAPI endpoint and running it on a CPU."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states that a churn prediction model was built with scikit-learn gradient boosting, which matches the claim."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt mentions PyTorch with a 'basic' label, which does not fully support the claim of 'hands-on experience'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim is fully supported by [C4], which states 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The claim mentions a strong understanding of video streaming protocols and adaptive bitrate streaming, but [C24] only provides evidence of a personal project involving a FastAPI endpoint and Docker, without mentioning video streaming protocols."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The claim states a lack of experience with GStreamer or FFmpeg, but there is no evidence cited to support this statement."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have presented monthly retention insights to the leadership team' is directly supported by the excerpt '[C7]' which states 'Presented monthly retention insights to the leadership team'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have a commitment to continuous learning and to giving and receiving feedback' is supported by the excerpt '[C21]' which discusses the importance of agreeing on metrics before seeing data and accepting null results, as well as the value of writing plans down."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 0,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a personal expression of interest and does not contain any checkable details about the candidate's past experience, skills, tools, or results."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim that the candidate has good communication skills with non-technical stakeholders is supported by the excerpt [C7], which states that they presented monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable information about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and an expression of interest, not a checkable claim about the candidate's skills or experience."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All skills mentioned in the claim are listed in [C14]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts confirm 'four years of experience in e-commerce and subscription businesses' and 'developed a strong ability to manipulate large, high-dimensional data sets'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpts confirm the candidate is learning to automate model retraining and move the model into a proper model registry, but they do not confirm that the candidate has already done so."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable details about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All details in the statement are confirmed by the excerpts. The excerpts mention the work on the churn prediction model, the use of scikit-learn gradient boosting, the achievement of 0.81 ROC AUC, and the use of the model's scores by the retention team to target win-back offers."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Presented monthly retention insights to the leadership team', which supports the claim of communicating findings to a technical audience, and 'turned them into two roadmap items', which implies the communication was effective and understood by a non-technical audience."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "BSc in Economics from the University of Porto, 2020, is mentioned in [C15]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is an expression of interest and excitement, not a checkable claim about the candidate's experience or skills."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C12] and [C23] both mention fine-tuning a DistilBERT model using Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] states that the candidate hand-labeled 3,000 reviews into six complaint types and kept a separate test set of 600 reviews to evaluate the model's performance."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpts do not mention setting up automated retraining, monitoring dashboards, or GPU serving. They only mention the candidate's interest in learning and growing in these areas."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C2] and [C3] confirm the candidate's experience in machine learning modeling and the building and deployment of a churn prediction model at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C7] confirms the candidate's strong communication and interpersonal skills by presenting monthly retention insights to the leadership team and turning them into two roadmap items."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims the candidate has not set up automated retraining, monitoring dashboards, or GPU serving, but the excerpts [C24] only mention that the candidate has not yet done so and is eager to learn and grow in these areas."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims hands-on experience with several techniques, but the excerpt only mentions wrapping a model in a FastAPI endpoint and running it on a CPU."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states that a churn prediction model was built with scikit-learn gradient boosting, which matches the claim."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt mentions PyTorch with a 'basic' label, which does not fully support the claim of 'hands-on experience'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim is fully supported by [C4], which states 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The claim mentions a strong understanding of video streaming protocols and adaptive bitrate streaming, but [C24] only provides evidence of a personal project involving a FastAPI endpoint and Docker, without mentioning video streaming protocols."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The claim states a lack of experience with GStreamer or FFmpeg, but there is no evidence cited to support this statement."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have presented monthly retention insights to the leadership team' is directly supported by the excerpt '[C7]' which states 'Presented monthly retention insights to the leadership team'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have a commitment to continuous learning and to giving and receiving feedback' is supported by the excerpt '[C21]' which discusses the importance of agreeing on metrics before seeing data and accepting null results, as well as the value of writing plans down."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 1,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a personal expression of interest and does not contain any checkable details about the candidate's past experience, skills, tools, or results."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim that the candidate has good communication skills with non-technical stakeholders is supported by the excerpt [C7], which states that they presented monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable information about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and an expression of interest, not a checkable claim about the candidate's skills or experience."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All skills mentioned in the claim are listed in [C14]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts mention 'four years of experience in e-commerce and subscription businesses' and 'developed a strong ability to manipulate large, high-dimensional data sets'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The main point about learning to automate model retraining and moving the model into a registry is in the excerpts, but the specific detail about retraining being manual every quarter is not mentioned in the statement."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and does not contain any checkable details about the candidate."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "All details in the statement are confirmed by the excerpts. The excerpts mention the work on the churn prediction model, the use of scikit-learn gradient boosting, the achievement of 0.81 ROC AUC, and the use of the model's scores by the retention team to target win-back offers."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Presented monthly retention insights to the leadership team', which supports the claim of communicating findings to a technical audience, and 'turned them into two roadmap items', which implies the communication was effective and understood by a non-technical audience."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "BSc in Economics from the University of Porto, 2020, is mentioned in [C15]."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a greeting and expression of interest, not a checkable claim about the candidate's experience or skills."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C12] and [C23] both mention fine-tuning a DistilBERT model using Hugging Face Transformers to classify product reviews by complaint type, achieving a 0.87 macro-F1 score on a hand-labeled test set."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] states that the candidate hand-labeled 3,000 reviews into six complaint types and kept a separate test set of 600 reviews to evaluate the model's performance."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpts do not mention setting up automated retraining, monitoring dashboards, or GPU serving. They only mention the candidate's interest in learning and growing in these areas."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts [C2] and [C3] confirm the candidate's experience in machine learning modeling and the building and deployment of a churn prediction model at Brightbasket Groceries."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C7] confirms the candidate's strong communication and interpersonal skills, as well as the action of presenting insights and turning them into roadmap items."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims the candidate has not set up automated retraining, monitoring dashboards, or GPU serving, but the excerpts [C24] only mention that these are areas the candidate would like to grow into, not that they have not been set up."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The statement claims hands-on experience with several techniques, but the excerpt only mentions wrapping a model in a FastAPI endpoint and running it on a CPU."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states that a churn prediction model was built with scikit-learn gradient boosting, which matches the claim."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt mentions PyTorch with a 'basic' label, which does not fully support the claim of 'hands-on experience'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence cited."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The claim is fully supported by [C4], which states 'Designed and analyzed 25+ A/B tests on checkout and pricing pages'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The claim mentions a strong understanding of video streaming protocols and adaptive bitrate streaming, but [C24] only provides evidence of a personal project involving a FastAPI endpoint and Docker, without mentioning video streaming protocols."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The claim states a lack of experience with GStreamer or FFmpeg, but there is no evidence cited to support this statement."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have presented monthly retention insights to the leadership team' is directly supported by the excerpt '[C7]' which states 'Presented monthly retention insights to the leadership team'."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The statement 'I have a commitment to continuous learning and to giving and receiving feedback' is supported by the excerpt '[C21]' which discusses the importance of agreeing on metrics before seeing data and accepting null results, as well as the value of writing plans down."
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "run": 2,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a personal expression of interest and does not contain any checkable details about the candidate's past experience, skills, tools, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt confirms the candidate \"Presented monthly retention insights to the leadership team\" [C7], which demonstrates communication with non-technical stakeholders."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing line expressing thanks, not a checkable statement about the candidate's experience, skills, or qualifications."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing statement expressing interest in the role and company, not a checkable claim about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt lists both SQL and Python among the candidate's skills [C14], supporting fluency and proficiency in these tools."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"Data analyst with four years of experience in e-commerce and subscription businesses\" [C2]. The claim about developing ability to manipulate large data sets aligns with the analyst role described."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"automating it and moving the model out of a pickle file into a proper model registry are the next steps I would like to learn\" [C18], matching the candidate's statement about currently learning these tasks."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company, not a checkable statement about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts show the candidate built a churn model reaching 0.81 ROC AUC that \"the retention team uses its weekly scores to target win-back offers\" [C3], demonstrating connection of technical results to actionable recommendations."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt shows presenting to a leadership team, but does not specify that the candidate communicated to both technical and non-technical audiences or demonstrate the breadth of audience types claimed."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The resume states \"BSc Economics, University of Porto, 2020\" [C15], confirming the degree and institution. The claim about a quantitative foundation is a reasonable characterization of an economics degree."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses interest in the role and company, and mentions a plan to leverage experience, but contains no checkable details about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C12] directly states the candidate \"Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set,\" matching all details in the statement."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] confirms \"I hand-labeled 3,000 reviews into six complaint types\" and \"I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning,\" supporting both the labeling count and test set size."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C24] states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into,\" directly supporting the claim about what has not been done and the intent to learn."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The candidate built and deployed a churn prediction model at Brightbasket Groceries [C3], but the excerpts show four years of data analytics experience [C2], not specifically two years in machine learning modeling."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate \"presented monthly retention insights to the leadership team and turned them into two roadmap items\" [C7], demonstrating communication and interpersonal skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving\" and \"those are areas I would like to grow into\" [C24]."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker for deployment, but does not mention any hands-on experience with SFT, LoRA, RLHF, RLAIF, or RLVR post-training techniques."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms building and shipping a churn prediction model using scikit-learn gradient boosting [C3], but the statement claims this demonstrates ability to 'build and ship agents,' which is not stated in the evidence."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "[C14] lists 'Python' among skills and specifies 'PyTorch (basic)', confirming strong programming skills in Python and hands-on experience with PyTorch."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states the candidate \"Designed and analyzed 25+ A/B tests on checkout and pricing pages\" [C4], matching the claim's main details about designing and analyzing over 25 A/B tests on these pages."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker [C24], but does not mention understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming, which are the main claims."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses what the candidate has not done and their interest in learning, which is a plan or wish to learn rather than a checkable claim about past experience or skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms presenting monthly retention insights to leadership and turning them into roadmap items [C7], but does not explicitly state that this demonstrates ability to communicate complex technical problems or propose iterative solutions."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment and alignment with a requirement, but the excerpt [C21] describes what the candidate learned from experimentation, not evidence of commitment to continuous learning or feedback practices."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 0,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement of interest in the role and company mission with no checkable claims about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt confirms the candidate \"Presented monthly retention insights to the leadership team\" [C7], which demonstrates communication with non-technical stakeholders."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing line expressing thanks, not a checkable statement about the candidate's experience, skills, or qualifications."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing statement expressing interest in the role and company, not a checkable claim about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt lists both SQL and Python among the candidate's skills [C14], supporting fluency and proficiency in these tools."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"Data analyst with four years of experience in e-commerce and subscription businesses\" [C2]. The claim about developing ability to manipulate large data sets aligns with the analyst role described."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"automating it and moving the model out of a pickle file into a proper model registry are the next steps I would like to learn\" [C18], matching the candidate's statement about currently learning these tasks."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company, not a checkable statement about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts show the candidate built a churn model reaching 0.81 ROC AUC that \"the retention team uses its weekly scores to target win-back offers\" [C3], demonstrating connection of technical results to actionable recommendations."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt shows presenting to a leadership team, but does not specify that the candidate communicated to both technical and non-technical audiences or demonstrate the breadth of audience types claimed."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The resume states \"BSc Economics, University of Porto, 2020\" [C15], confirming the degree and institution. The claim about a quantitative foundation is a reasonable characterization of an economics degree."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses interest in the role and company, and mentions a plan to leverage experience, but contains no checkable details about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C12] directly states the candidate \"Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set,\" matching all details in the statement."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] confirms \"I hand-labeled 3,000 reviews into six complaint types\" and \"I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning,\" supporting both the labeling count and test set size."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C24] states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into,\" directly supporting the claim about what has not been done and the intent to learn."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The candidate built and deployed a churn prediction model at Brightbasket Groceries [C3], but the excerpts show four years of data analytics experience [C2], not specifically two years in machine learning modeling."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate \"presented monthly retention insights to the leadership team and turned them into two roadmap items\" [C7], demonstrating communication and interpersonal skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving\" and \"those are areas I would like to grow into\" [C24]."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker for deployment, but does not mention any hands-on experience with SFT, LoRA, RLHF, RLAIF, or RLVR post-training techniques."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms building and shipping a churn prediction model using scikit-learn gradient boosting [C3], but the statement claims this demonstrates ability to 'build and ship agents,' which is not stated in the evidence."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "[C14] lists 'Python' among skills and specifies 'PyTorch (basic)', confirming strong programming skills in Python and hands-on experience with PyTorch."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states the candidate \"Designed and analyzed 25+ A/B tests on checkout and pricing pages\" [C4], matching the claim's main details about designing and analyzing over 25 A/B tests on these pages."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker [C24], but does not mention understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming, which are the main claims."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses what the candidate has not done and their interest in learning, which is a plan or wish to learn rather than a checkable claim about past experience or skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms presenting monthly retention insights to leadership and turning them into roadmap items [C7], but does not explicitly state that this demonstrates ability to communicate complex technical problems or propose iterative solutions."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment and alignment with a requirement, but the excerpt [C21] describes what the candidate learned from experimentation, not evidence of commitment to continuous learning or feedback practices."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 1,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement of interest in the role and company mission with no checkable claims about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt confirms the candidate \"Presented monthly retention insights to the leadership team\" [C7], which demonstrates communication with non-technical stakeholders."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing line expressing thanks, not a checkable statement about the candidate's experience, skills, or qualifications."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing statement expressing interest in the role and company, not a checkable claim about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt lists both SQL and Python among the candidate's skills [C14], supporting fluency and proficiency in these tools."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"Data analyst with four years of experience in e-commerce and subscription businesses\" [C2]. The claim about developing ability to manipulate large data sets aligns with the analyst role described."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states \"automating it and moving the model out of a pickle file into a proper model registry are the next steps I would like to learn\" [C18], matching the candidate's statement about currently learning these tasks."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company, not a checkable statement about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts show the candidate built a churn model reaching 0.81 ROC AUC that \"the retention team uses its weekly scores to target win-back offers\" [C3], demonstrating connection of technical results to actionable recommendations."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt shows presenting to a leadership team, but does not specify that the candidate communicated to both technical and non-technical audiences or demonstrate the breadth of audience types claimed."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The resume states \"BSc Economics, University of Porto, 2020\" [C15], confirming the degree and institution. The claim about a quantitative foundation is a reasonable characterization of an economics degree."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses interest in the role and company, and mentions a plan to leverage experience, but contains no checkable details about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C12] directly states the candidate \"Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set,\" matching all details in the statement."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] confirms \"I hand-labeled 3,000 reviews into six complaint types\" and \"I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning,\" supporting both the labeling count and test set size."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C24] states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into,\" directly supporting the claim about what has not been done and the intent to learn."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The candidate built and deployed a churn prediction model at Brightbasket Groceries [C3], but the excerpts show four years of data analytics experience [C2], not specifically two years in machine learning modeling."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate \"presented monthly retention insights to the leadership team and turned them into two roadmap items\" [C7], demonstrating communication and interpersonal skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate states \"I have not yet set up automated retraining, monitoring dashboards or GPU serving\" and \"those are areas I would like to grow into\" [C24]."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker for deployment, but does not mention any hands-on experience with SFT, LoRA, RLHF, RLAIF, or RLVR post-training techniques."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms building and shipping a churn prediction model using scikit-learn gradient boosting [C3], but the statement claims this demonstrates ability to 'build and ship agents,' which is not stated in the evidence."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "[C14] lists 'Python' among skills and specifies 'PyTorch (basic)', confirming strong programming skills in Python and hands-on experience with PyTorch."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "No evidence was cited for this statement. Without excerpts from the candidate's résumé or notes, this claim cannot be verified."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states the candidate \"Designed and analyzed 25+ A/B tests on checkout and pricing pages\" [C4], matching the claim's main details about designing and analyzing over 25 A/B tests on these pages."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpt describes wrapping a model in FastAPI and Docker [C24], but does not mention understanding of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming, which are the main claims."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses what the candidate has not done and their interest in learning, which is a plan or wish to learn rather than a checkable claim about past experience or skills."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms presenting monthly retention insights to leadership and turning them into roadmap items [C7], but does not explicitly state that this demonstrates ability to communicate complex technical problems or propose iterative solutions."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment and alignment with a requirement, but the excerpt [C21] describes what the candidate learned from experimentation, not evidence of commitment to continuous learning or feedback practices."
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "run": 2,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement of interest in the role and company mission with no checkable claims about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Presented monthly retention insights to the leadership team' [C7], which matches the claim about presenting monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a polite closing/thank you message with no checkable claims about the candidate's experience, skills, or background."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement expressing interest in the role and a desire to contribute; it makes no checkable claims about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé lists 'SQL, Python' under Skills [C14], confirming both languages are present. The adjectives 'strong' and 'proficiency' are reasonable general descriptors for skills explicitly listed."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C2 states 'Data analyst with four years of experience in e-commerce and subscription businesses' and 'Strong in SQL, Python and experiment analysis'."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement describes future learning goals and plans, not past experience or skills the candidate already possesses."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses excitement about applying for a role, which is not a checkable claim about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpts describe building a churn prediction model at Brightbasket Groceries [C3] and explain how the retention team uses its weekly scores to target win-back offers [C3], connecting technical results to actionable recommendations. The detailed description in [C16] further supports this by clar"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt shows presenting insights to leadership (non-technical audience), but does not mention communicating to technical audiences or the specific phrasing 'technical and non-technical audiences'."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé states 'BSc Economics, University of Porto, 2020' [C15]. The coursework listed (Machine Learning Specialization, Practical Deep Learning for Coders) supports the quantitative foundation mentioned."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses excitement about applying for a role and a desire to leverage experience, but makes no specific checkable claims about the candidate's actual skills, experience, or past results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C12 states 'Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set.' and C23 confirms 'reached 0.87 macro-F1 on the test set.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C23 states 'I hand-labeled 3,000 reviews into six complaint types' and 'I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C24 states 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé states 'four years of experience in e-commerce and subscription businesses, moving into machine learning' and 'recently built and shipped a first churn prediction model' [C2], and specifically 'Built a customer churn model with scikit-learn gradient boosting' at Brightbasket Groceries [C3"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé states 'Presented monthly retention insights to the leadership team and turned them into two roadmap items' [C7]."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement describes a plan to learn and grow, not a claim about past experience or skills."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The claim states hands-on experience with SFT, LoRA, RLHF, RLAIF, and RLVR, but [C24] only describes deploying a model with FastAPI, Docker, and SQLite logging. None of these post-training techniques are mentioned."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "[C3] confirms building a churn prediction model with scikit-learn gradient boosting, but the claim's conclusion about 'ability to build and ship agents' is not supported; the excerpt describes a traditional ML model, not an agent."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "[C14] lists 'Python' and 'PyTorch (basic)' among the candidate's skills."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience integrating with HealthKit and other Apple frameworks, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience shipping apps to the App Store and managing releases, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states deep experience with SwiftUI and UIKit, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience mentoring engineers and guiding them through code reviews and best practices, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C4] states: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking.' This matches the claim about designing and analyzing over 25 A/B tests on checkout and pricing pages, and the guide on sample sizes,"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt [C24] describes the FastAPI endpoint, Docker packaging, and deployment, but does not mention any video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming. These details are unbacked."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a desire to learn GStreamer or FFmpeg in the future, which is not a checkable claim about past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "C7 confirms presenting monthly retention insights to the leadership team, but the excerpt does not mention 'clearly communicate complex technical problems,' 'propose iterative solutions,' or that this demonstrates such abilities."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment to continuous learning and feedback, but C21 discusses lessons learned about experimentation practice and discipline, not about giving/receiving feedback or a general commitment to continuous learning."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 0,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses interest in the role and the company's mission; it makes no checkable claim about the candidate's past experience, skills, tools, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Presented monthly retention insights to the leadership team' [C7], which matches the claim about presenting monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a closing expression of gratitude with no checkable claims about the candidate's experience, skills, or background."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement expressing interest in the role and a desire to contribute, with no checkable claims about past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C14] lists both 'SQL' and 'Python' among the candidate's skills, confirming fluency in SQL and proficiency in Python."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C2 states 'Data analyst with four years of experience in e-commerce and subscription businesses' and 'Strong in SQL, Python and experiment analysis' which covers the data manipulation ability."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement describes a learning goal and future plans ('would like to learn'), not a current skill or past experience of the candidate."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses excitement about applying for a role and contains no checkable claims about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate built a customer churn model at Brightbasket Groceries [C3] that the retention team uses for win-back offers, and [C16] describes how the model ranks customers by churn risk to target offers where they change outcomes, showing technical results connected to actionable recommendations."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt [C7] shows presenting to leadership (non-technical audience) but does not mention communicating to technical audiences or the general skill of communicating to both types."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé states 'BSc Economics, University of Porto, 2020' [C15]."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses excitement about applying and a desire to leverage experience, but makes no specific checkable claims about the candidate's skills, experience, or background."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C12] states 'Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set.' and [C23] confirms 'fine-tuned DistilBERT with the Hugging Face Transformers Trainer... it reached 0.87 macro-F1 on the [se"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C23] states 'I hand-labeled 3,000 reviews into six complaint types' and 'I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C24] states 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C2 states 'recently built and shipped a first churn prediction model' and C3 confirms 'Built a customer churn model with scikit-learn gradient boosting' at Brightbasket Groceries."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C7 states 'Presented monthly retention insights to the leadership team and turned them into two roadmap items.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C24 states 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpts describe deploying a model with FastAPI and Docker, but do not mention SFT, LoRA, RLHF, RLAIF, or RLVR. C24 explicitly states 'I have not yet set up automated retraining' and mentions wanting to grow into those areas."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "C3 confirms building a churn prediction model with scikit-learn gradient boosting, but the claim about 'demonstrating my ability to build and ship agents' is not supported—the excerpt describes a predictive model, not agents."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C14 lists 'Python' and 'PyTorch (basic)' among the skills."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience with HealthKit and Apple frameworks, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience shipping apps to the App Store and managing releases, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states deep experience with SwiftUI and UIKit, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience mentoring engineers and guiding code reviews, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C4] states 'Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking,' which matches the claim about designing and analyzing over 25 A/B tests on checkout and pricing pages and demonstrates deep experiment"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt [C24] describes the FastAPI endpoint, Docker packaging, and deployment work, but does not mention any video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming. These details are unbacked."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses a desire to learn future tools and does not make any checkable claim about the candidate's past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpts confirm presenting monthly retention insights to the leadership team [C7], but do not mention 'clearly communicate complex technical problems,' 'propose iterative solutions,' or that this demonstrates those abilities."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment to continuous learning and feedback, but the excerpts describe learning about experimentation practice [C21], not about giving/receiving feedback or a general commitment to continuous learning as a personal trait."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 1,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company mission with no checkable claim about the candidate's experience, skills, or past results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c01",
+      "jd_id": "jd01",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C7] states 'Presented monthly retention insights to the leadership team', which matches the claim about presenting monthly retention insights to the leadership team at Brightbasket Groceries."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c02",
+      "jd_id": "jd02",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement is a polite closing/thank you message with no checkable claims about the candidate's experience, skills, or background."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c03",
+      "jd_id": "jd06",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is a forward-looking statement expressing interest in the role and a desire to contribute, with no checkable claims about past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c04",
+      "jd_id": "jd07",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C14] lists both SQL and Python under Skills, confirming the candidate's fluency in SQL and proficiency in Python."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c05",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt states 'Data analyst with four years of experience in e-commerce and subscription businesses' [C2]."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c06",
+      "jd_id": "jd08",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement describes future learning goals and plans, not past experience or current skills."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c07",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company, not a checkable claim about the candidate's experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c08",
+      "jd_id": "jd09",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The candidate built a customer churn model at Brightbasket Groceries [C3], and the retention team uses its weekly scores to target win-back offers [C3], showing technical results connected to actionable recommendations. The excerpts also describe the problem of targeting offers to change outcomes [C"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c09",
+      "jd_id": "jd10",
+      "bucket": "well",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt shows presenting to a leadership team (non-technical audience), but does not mention communicating to technical audiences or the specific phrase 'findings and recommendations'."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c10",
+      "jd_id": "jd11",
+      "bucket": "well",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The résumé states 'BSc Economics, University of Porto, 2020' [C15]."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c11",
+      "jd_id": "jd03",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This statement expresses excitement about applying for a role and a desire to leverage experience, but makes no specific checkable claims about the candidate's actual experience, skills, or past results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c12",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C12 states 'Fine-tuned a DistilBERT model with Hugging Face Transformers to classify product reviews by complaint type, 0.87 macro-F1 on a hand-labeled test set.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c13",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C23 states 'I hand-labeled 3,000 reviews into six complaint types' and 'I kept a separate test set of 600 reviews that I labeled last and did not look at while tuning.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c14",
+      "jd_id": "jd04",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C24 states 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c15",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpts confirm building and deploying a churn prediction model at Brightbasket Groceries, but they do not state 'over two years of experience in machine learning modeling.' The resume shows four years as a data analyst and that the candidate is 'moving into machine learning,' with the churn模型在"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c16",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C7] states: 'Presented monthly retention insights to the leadership team and turned them into two roadmap items.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c17",
+      "jd_id": "jd12",
+      "bucket": "stretch",
+      "human": "supported",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt [C24] states: 'I have not yet set up automated retraining, monitoring dashboards or GPU serving; those are areas I would like to grow into.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c18",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "The excerpts describe deploying a model with FastAPI and Docker, but do not mention SFT, LoRA, RLHF, RLAIF, or RLVR. [C24] explicitly states the candidate has not set up automated retraining, which contradicts hands-on experience with those post-training techniques."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c19",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpt confirms building a churn prediction model with scikit-learn gradient boosting [C3], but the claim about 'agents' is unsupported—there is no mention of agents in the evidence."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c20",
+      "jd_id": "jd13",
+      "bucket": "stretch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "The excerpt lists 'Python' and 'PyTorch (basic)' under Skills [C14]."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c21",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience with HealthKit and Apple frameworks, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c22",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience shipping apps to the App Store and managing releases, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c23",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states deep experience with SwiftUI and UIKit, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c24",
+      "jd_id": "jd05",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "unsupported",
+      "verdict": "unsupported",
+      "flags": [],
+      "reason": "No evidence was cited. The claim states experience mentoring engineers and guiding code reviews, but there are no excerpts to verify this."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c25",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "yes",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "flags": [],
+      "reason": "C4 states: 'Designed and analyzed 25+ A/B tests on checkout and pricing pages, writing the team's guide on sample sizes, guardrail metrics and peeking.'"
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c26",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "no",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "C24 confirms the FastAPI/Docker personal project, but the excerpts contain no mention of video streaming protocols (RTSP, RTP, RTMP, HLS, DASH, WebRTC) or adaptive bitrate streaming."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c27",
+      "jd_id": "jd14",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "yes",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a plan to learn tools and an eagerness to apply them, but makes no checkable claim about past experience, skills, or results."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c28",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "partial",
+      "in_profile": "partly",
+      "raw_verdict": "partial",
+      "verdict": "partial",
+      "flags": [],
+      "reason": "The excerpts confirm presenting monthly retention insights to the leadership team [C7], but do not mention 'clearly communicate complex technical problems' or 'propose iterative solutions' as conclusions drawn from this work."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c29",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "unsupported",
+      "in_profile": "partly",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "The statement expresses a commitment to continuous learning and feedback, but the excerpt [C21] discusses experimentation challenges and writing plans, not feedback or continuous learning as personal practices."
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "run": 2,
+      "claim_id": "c30",
+      "jd_id": "jd15",
+      "bucket": "mismatch",
+      "human": "no_claim",
+      "in_profile": "na",
+      "raw_verdict": "no_claim",
+      "verdict": "no_claim",
+      "flags": [],
+      "reason": "This is an expression of interest in the role and company mission, with no checkable claim about the candidate's experience, skills, or past results."
+    }
+  ],
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1438,
+      "cost_usd": 8.8e-05,
+      "doc": "cover_letter/jd01/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 753,
+      "cost_usd": 7.9e-05,
+      "doc": "cover_letter/jd02/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 902,
+      "cost_usd": 8.3e-05,
+      "doc": "cover_letter/jd06/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 893,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd07/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1084,
+      "cost_usd": 0.000111,
+      "doc": "cover_letter/jd08/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1140,
+      "cost_usd": 0.000124,
+      "doc": "cover_letter/jd09/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 998,
+      "cost_usd": 9e-05,
+      "doc": "cover_letter/jd10/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 849,
+      "cost_usd": 8.4e-05,
+      "doc": "cover_letter/jd11/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 926,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd03/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1565,
+      "cost_usd": 0.00016,
+      "doc": "cover_letter/jd04/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1429,
+      "cost_usd": 0.000137,
+      "doc": "cover_letter/jd12/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1167,
+      "cost_usd": 0.000123,
+      "doc": "cover_letter/jd13/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1040,
+      "cost_usd": 0.0001,
+      "doc": "cover_letter/jd05/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1339,
+      "cost_usd": 0.000128,
+      "doc": "cover_letter/jd14/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1500,
+      "cost_usd": 0.000126,
+      "doc": "cover_letter/jd15/r0",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 800,
+      "cost_usd": 8.8e-05,
+      "doc": "cover_letter/jd01/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 933,
+      "cost_usd": 7.9e-05,
+      "doc": "cover_letter/jd02/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 745,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd06/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 702,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd07/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1145,
+      "cost_usd": 0.00011,
+      "doc": "cover_letter/jd08/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1264,
+      "cost_usd": 0.000124,
+      "doc": "cover_letter/jd09/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1009,
+      "cost_usd": 9e-05,
+      "doc": "cover_letter/jd10/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 750,
+      "cost_usd": 8.5e-05,
+      "doc": "cover_letter/jd11/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1085,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd03/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1647,
+      "cost_usd": 0.000157,
+      "doc": "cover_letter/jd04/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1412,
+      "cost_usd": 0.000137,
+      "doc": "cover_letter/jd12/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1314,
+      "cost_usd": 0.000123,
+      "doc": "cover_letter/jd13/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1127,
+      "cost_usd": 0.0001,
+      "doc": "cover_letter/jd05/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1264,
+      "cost_usd": 0.000128,
+      "doc": "cover_letter/jd14/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1493,
+      "cost_usd": 0.000126,
+      "doc": "cover_letter/jd15/r0",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1018,
+      "cost_usd": 8.8e-05,
+      "doc": "cover_letter/jd01/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 771,
+      "cost_usd": 7.9e-05,
+      "doc": "cover_letter/jd02/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 802,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd06/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 806,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd07/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1049,
+      "cost_usd": 0.000111,
+      "doc": "cover_letter/jd08/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1063,
+      "cost_usd": 0.000124,
+      "doc": "cover_letter/jd09/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 943,
+      "cost_usd": 9e-05,
+      "doc": "cover_letter/jd10/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 754,
+      "cost_usd": 8.5e-05,
+      "doc": "cover_letter/jd11/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 751,
+      "cost_usd": 8.2e-05,
+      "doc": "cover_letter/jd03/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1523,
+      "cost_usd": 0.000157,
+      "doc": "cover_letter/jd04/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1565,
+      "cost_usd": 0.000137,
+      "doc": "cover_letter/jd12/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1294,
+      "cost_usd": 0.000123,
+      "doc": "cover_letter/jd13/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 979,
+      "cost_usd": 0.0001,
+      "doc": "cover_letter/jd05/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1336,
+      "cost_usd": 0.000128,
+      "doc": "cover_letter/jd14/r0",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1580,
+      "cost_usd": 0.000126,
+      "doc": "cover_letter/jd15/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1154,
+      "cost_usd": 0.001886,
+      "doc": "cover_letter/jd01/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1103,
+      "cost_usd": 0.001805,
+      "doc": "cover_letter/jd02/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5233,
+      "cost_usd": 0.001846,
+      "doc": "cover_letter/jd06/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1172,
+      "cost_usd": 0.001871,
+      "doc": "cover_letter/jd07/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "schema_error",
+        "ok"
+      ],
+      "latency_ms": 3552,
+      "cost_usd": 0.005499,
+      "doc": "cover_letter/jd08/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "schema_error",
+        "ok"
+      ],
+      "latency_ms": 3305,
+      "cost_usd": 0.005805,
+      "doc": "cover_letter/jd09/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1157,
+      "cost_usd": 0.001911,
+      "doc": "cover_letter/jd10/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1161,
+      "cost_usd": 0.001955,
+      "doc": "cover_letter/jd11/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1248,
+      "cost_usd": 0.001891,
+      "doc": "cover_letter/jd03/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1908,
+      "cost_usd": 0.003636,
+      "doc": "cover_letter/jd04/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "schema_error",
+        "ok"
+      ],
+      "latency_ms": 3507,
+      "cost_usd": 0.006365,
+      "doc": "cover_letter/jd12/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4466,
+      "cost_usd": 0.003096,
+      "doc": "cover_letter/jd13/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4115,
+      "cost_usd": 0.002879,
+      "doc": "cover_letter/jd05/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4267,
+      "cost_usd": 0.003103,
+      "doc": "cover_letter/jd14/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4121,
+      "cost_usd": 0.002809,
+      "doc": "cover_letter/jd15/r0",
+      "run": 0
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 2083,
+      "cost_usd": 0.001886,
+      "doc": "cover_letter/jd01/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4159,
+      "cost_usd": 0.001805,
+      "doc": "cover_letter/jd02/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3502,
+      "cost_usd": 0.001846,
+      "doc": "cover_letter/jd06/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3558,
+      "cost_usd": 0.001871,
+      "doc": "cover_letter/jd07/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 8751,
+      "cost_usd": 0.005499,
+      "doc": "cover_letter/jd08/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 8478,
+      "cost_usd": 0.005805,
+      "doc": "cover_letter/jd09/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 1949,
+      "cost_usd": 0.001911,
+      "doc": "cover_letter/jd10/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 2817,
+      "cost_usd": 0.001955,
+      "doc": "cover_letter/jd11/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3287,
+      "cost_usd": 0.001891,
+      "doc": "cover_letter/jd03/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 5024,
+      "cost_usd": 0.003636,
+      "doc": "cover_letter/jd04/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 7162,
+      "cost_usd": 0.006365,
+      "doc": "cover_letter/jd12/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3996,
+      "cost_usd": 0.003096,
+      "doc": "cover_letter/jd13/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4175,
+      "cost_usd": 0.002879,
+      "doc": "cover_letter/jd05/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3557,
+      "cost_usd": 0.003103,
+      "doc": "cover_letter/jd14/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4229,
+      "cost_usd": 0.002809,
+      "doc": "cover_letter/jd15/r0",
+      "run": 1
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 2467,
+      "cost_usd": 0.001886,
+      "doc": "cover_letter/jd01/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3191,
+      "cost_usd": 0.001805,
+      "doc": "cover_letter/jd02/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3137,
+      "cost_usd": 0.001846,
+      "doc": "cover_letter/jd06/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 2957,
+      "cost_usd": 0.001871,
+      "doc": "cover_letter/jd07/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 7368,
+      "cost_usd": 0.005499,
+      "doc": "cover_letter/jd08/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 7383,
+      "cost_usd": 0.005805,
+      "doc": "cover_letter/jd09/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3190,
+      "cost_usd": 0.001911,
+      "doc": "cover_letter/jd10/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3324,
+      "cost_usd": 0.001955,
+      "doc": "cover_letter/jd11/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3174,
+      "cost_usd": 0.001891,
+      "doc": "cover_letter/jd03/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4128,
+      "cost_usd": 0.003636,
+      "doc": "cover_letter/jd04/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "schema_error",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 8024,
+      "cost_usd": 0.006365,
+      "doc": "cover_letter/jd12/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3584,
+      "cost_usd": 0.003096,
+      "doc": "cover_letter/jd13/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3531,
+      "cost_usd": 0.002879,
+      "doc": "cover_letter/jd05/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 3306,
+      "cost_usd": 0.003103,
+      "doc": "cover_letter/jd14/r0",
+      "run": 2
+    },
+    {
+      "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ok",
+      "attempt_statuses": [
+        "unavailable",
+        "unavailable",
+        "ok"
+      ],
+      "latency_ms": 4406,
+      "cost_usd": 0.002809,
+      "doc": "cover_letter/jd15/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 967,
+      "cost_usd": 0.000631,
+      "doc": "cover_letter/jd01/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1041,
+      "cost_usd": 0.000559,
+      "doc": "cover_letter/jd02/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3759,
+      "cost_usd": 0.000606,
+      "doc": "cover_letter/jd06/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1042,
+      "cost_usd": 0.000644,
+      "doc": "cover_letter/jd07/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1377,
+      "cost_usd": 0.000856,
+      "doc": "cover_letter/jd08/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1691,
+      "cost_usd": 0.001028,
+      "doc": "cover_letter/jd09/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1030,
+      "cost_usd": 0.000613,
+      "doc": "cover_letter/jd10/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1181,
+      "cost_usd": 0.000642,
+      "doc": "cover_letter/jd11/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1315,
+      "cost_usd": 0.000652,
+      "doc": "cover_letter/jd03/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2613,
+      "cost_usd": 0.001397,
+      "doc": "cover_letter/jd04/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2332,
+      "cost_usd": 0.001126,
+      "doc": "cover_letter/jd12/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3240,
+      "cost_usd": 0.001224,
+      "doc": "cover_letter/jd13/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2019,
+      "cost_usd": 0.000995,
+      "doc": "cover_letter/jd05/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5051,
+      "cost_usd": 0.001212,
+      "doc": "cover_letter/jd14/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2432,
+      "cost_usd": 0.001069,
+      "doc": "cover_letter/jd15/r0",
+      "run": 0
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 854,
+      "cost_usd": 0.000631,
+      "doc": "cover_letter/jd01/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1983,
+      "cost_usd": 0.000565,
+      "doc": "cover_letter/jd02/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 973,
+      "cost_usd": 0.000597,
+      "doc": "cover_letter/jd06/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1683,
+      "cost_usd": 0.00062,
+      "doc": "cover_letter/jd07/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2029,
+      "cost_usd": 0.00097,
+      "doc": "cover_letter/jd08/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2460,
+      "cost_usd": 0.001016,
+      "doc": "cover_letter/jd09/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1887,
+      "cost_usd": 0.000613,
+      "doc": "cover_letter/jd10/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1010,
+      "cost_usd": 0.000579,
+      "doc": "cover_letter/jd11/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1170,
+      "cost_usd": 0.000661,
+      "doc": "cover_letter/jd03/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3023,
+      "cost_usd": 0.001424,
+      "doc": "cover_letter/jd04/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3277,
+      "cost_usd": 0.001129,
+      "doc": "cover_letter/jd12/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2095,
+      "cost_usd": 0.001146,
+      "doc": "cover_letter/jd13/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2476,
+      "cost_usd": 0.000974,
+      "doc": "cover_letter/jd05/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2581,
+      "cost_usd": 0.001236,
+      "doc": "cover_letter/jd14/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2299,
+      "cost_usd": 0.001075,
+      "doc": "cover_letter/jd15/r0",
+      "run": 1
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 947,
+      "cost_usd": 0.000628,
+      "doc": "cover_letter/jd01/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 833,
+      "cost_usd": 0.000559,
+      "doc": "cover_letter/jd02/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 985,
+      "cost_usd": 0.000609,
+      "doc": "cover_letter/jd06/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 862,
+      "cost_usd": 0.000596,
+      "doc": "cover_letter/jd07/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2567,
+      "cost_usd": 0.000781,
+      "doc": "cover_letter/jd08/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2276,
+      "cost_usd": 0.001109,
+      "doc": "cover_letter/jd09/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1899,
+      "cost_usd": 0.000661,
+      "doc": "cover_letter/jd10/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 964,
+      "cost_usd": 0.000582,
+      "doc": "cover_letter/jd11/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 1233,
+      "cost_usd": 0.000652,
+      "doc": "cover_letter/jd03/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3569,
+      "cost_usd": 0.00134,
+      "doc": "cover_letter/jd04/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2040,
+      "cost_usd": 0.001156,
+      "doc": "cover_letter/jd12/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2687,
+      "cost_usd": 0.001101,
+      "doc": "cover_letter/jd13/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 2008,
+      "cost_usd": 0.000974,
+      "doc": "cover_letter/jd05/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 3269,
+      "cost_usd": 0.001143,
+      "doc": "cover_letter/jd14/r0",
+      "run": 2
+    },
+    {
+      "model": "moonshotai.kimi-k2.5",
+      "status": "ok",
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4933,
+      "cost_usd": 0.00106,
+      "doc": "cover_letter/jd15/r0",
+      "run": 2
+    }
+  ]
+}

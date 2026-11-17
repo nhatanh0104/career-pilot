@@ -5,8 +5,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
+from app.embeddings.voyage import EmbeddingError
 from app.ingestion.embed import embed_pending
 from app.models import Chunk
+from app.retrieval.search import search, search_many
 from tests.integration.helpers import (
     NOTES,
     RESUME,
@@ -166,3 +168,31 @@ def test_bad_queries_are_rejected(api: TestClient, params: dict) -> None:
 
 def test_stopword_only_query_returns_nothing(api: TestClient) -> None:
     assert _search(api, "the and of", mode="keyword")["hits"] == []
+
+
+@pytest.mark.parametrize("mode", ["hybrid", "vector", "keyword"])
+def test_search_many_matches_single_search_per_mode(
+    api: TestClient, db: Session, user_id: uuid.UUID, embedder: FakeEmbedder, mode: str
+) -> None:
+    queries = ["kubernetes", "python data pipelines"]
+
+    hits, degraded = search_many(db, embedder, user_id, queries, mode=mode)
+
+    assert degraded is False
+    assert [[h.chunk_id for h in q_hits] for q_hits in hits] == [
+        [h.chunk_id for h in search(db, embedder, user_id, q, mode=mode).hits] for q in queries
+    ]
+    if mode == "keyword":
+        assert all(h.vector_rank is None for q_hits in hits for h in q_hits)
+    if mode == "vector":
+        assert all(h.keyword_rank is None for q_hits in hits for h in q_hits)
+
+
+def test_search_many_vector_mode_raises_instead_of_degrading(
+    api: TestClient, db: Session, user_id: uuid.UUID
+) -> None:
+    with pytest.raises(EmbeddingError):
+        search_many(db, FailingEmbedder(), user_id, ["kubernetes"], mode="vector")
+    hits, degraded = search_many(db, FailingEmbedder(), user_id, ["kubernetes"])
+    assert degraded is True
+    assert hits[0]

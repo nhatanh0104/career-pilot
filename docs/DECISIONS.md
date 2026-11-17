@@ -2,6 +2,43 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-17 · D17 evals: keep hybrid RAG and the current prompts/models; no vote, no reranker
+
+Data: `docs/EVALUATION.md`, `evals/README.md` (D17 entries). Rules were written down before
+the runs ("D17 ablation targets" in `evals/README.md`) and applied as written.
+
+**Kept: hybrid RAG** over the full-context baseline. Fit macro-F1 0.76 vs 0.73 with 41% fewer
+prompt tokens. The baseline wins on gap recall (0.85 vs 0.79) and citation precision (0.57 vs
+0.38), and on a 24-chunk profile costs the same thanks to caching. Revisit with a real,
+larger profile; a cheap experiment is hybrid evidence *without* the "search first" lists,
+which drive the over-citation.
+
+**Not adopted: 3-call majority vote** for fit. Same F1, score range 6.3 → 2.5 points, but
+agreement 0.94 < 0.95 target and 3× cost. The biggest swing (34 points) came from one run
+that skipped 6 of 9 requirements; retrying such runs (D18) is the cheaper fix.
+
+**Rejected: `match_requirements.v4`** (targeted gaps rated `partial`). Macro-F1 +0.02, MAE
+7.0 → 5.8, but gap recall fell 0.79 → 0.75; the rule required the targeted metric to improve.
+Production stays on v3.
+
+**Judge: stays `verify_claims.v1` on Nova Lite.** v2 was worse on every judge; v3 improved
+Haiku 4.5 (false pass 0.19, binary κ 0.67) but lowered Nova Lite's κ (0.52 → 0.42). No
+judge meets the targets, so the pricier ones aren't adopted. **Open decision for the
+owner:** v3 + Haiku 4.5 is the best measured judge (shown-as-fact unsupported claims 0.40 →
+0.23) at ~$0.002 more per letter and ~2.3 s more latency; it needs `MODEL_JUDGE` set and
+the v3 prompt restored (its changes are listed in `evals/README.md`).
+
+**Extraction stays on Nova Lite.** Nova Micro is within the F1 margin (0.81 vs 0.84) and
+half the price, so the D6 rule alone would switch, but its recall drops 0.95 → 0.79 (missed
+requirements are invisible to the user), the saving is $0.0001 per job, and extraction
+shares `MODEL_MAIN`.
+
+**Cut: reranker (ablation E)**, first on the PLAN §7 cut list; not built or run.
+
+**Found, for D18:** uncited claims the judge calls `no_claim` reach the user unflagged
+(`apply_verdicts` only downgrades `supported`/`partial`); fit runs that skip requirements
+are scored as gaps instead of retried.
+
 ## 2026-11-17 · Eval data v1: real anonymized postings, blind claim labels, a hash freeze
 
 **Decision.** The eval set is frozen as v1 (`evals/common.DATA_VERSION`, `FROZEN_DATA_HASH`;

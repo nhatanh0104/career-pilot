@@ -57,7 +57,7 @@ def _evals(routes: dict[str, str], runs: int, fake: bool) -> dict[str, tuple[str
             "extraction_v1.json",
             lambda: extraction.run([routes["main"]], None, runs, extraction.THRESHOLD, fake),
         ),
-        "fit": ("fit_v3.json", lambda: fit.run([routes["main"]], None, None, runs, fake)),
+        "fit": (fit.default_out_name(), lambda: fit.run([routes["main"]], None, None, runs, fake)),
         "generation": (
             "generation_v1.json",
             lambda: generation.run(
@@ -186,6 +186,13 @@ def _headline(name: str, report: dict) -> dict:
         "coach": ("ok_rate", "score_gap", "pairwise_accuracy", "tag_recall", "tag_precision"),
     }[name]
     out["metrics"] = {model: _pick(r, (*keys, *_OPS)) for model, r in results.items()}
+    if name == "fit":
+        for model, r in results.items():
+            if agreement := r.get("agreement"):
+                out["metrics"][model] |= {
+                    "unanimous_rate": agreement["unanimous_rate"],
+                    "mean_score_range": agreement["mean_score_range"],
+                }
     out["targets"] = {
         model: (
             {f"{k} {report['targets'][k]}": v for k, v in r["targets"].items()}
