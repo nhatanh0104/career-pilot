@@ -1,0 +1,2947 @@
+{
+  "eval": "fit",
+  "version": "v1",
+  "created_at": "2026-11-25T07:04:07+00:00",
+  "git_sha": "e5ad544",
+  "data_hash": "ba18eb8ccc781ca3",
+  "data_version": "v1",
+  "prompt_version": "match_requirements.v3",
+  "profiles": {
+    "persona_sam": {
+      "chunks": 24,
+      "private": false
+    }
+  },
+  "profiles_skipped": [],
+  "config": {
+    "models": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "cases": [
+      "persona_sam/jd10"
+    ],
+    "runs": 9,
+    "retrieval": "hybrid",
+    "vote": null,
+    "requirements": "gold (extraction not measured here)",
+    "embedding_model": "voyage-3.5",
+    "region": "us-east-1",
+    "fake_llm": false
+  },
+  "n_pairs": 9,
+  "gold_levels": {
+    "strong": 5,
+    "partial": 2,
+    "none": 2
+  },
+  "decision": {
+    "passed_gate": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "best_macro_f1": 0.6114,
+    "within_margin": [
+      "us.amazon.nova-lite-v1:0"
+    ],
+    "choice": "us.amazon.nova-lite-v1:0"
+  },
+  "results": {
+    "us.amazon.nova-lite-v1:0": {
+      "n_calls": 9,
+      "n_pairs": 81,
+      "schema_valid": 1.0,
+      "schema_valid_first_try": 1.0,
+      "errors": {},
+      "accuracy": 0.6914,
+      "macro_f1": 0.6114,
+      "gap_recall": 0.5,
+      "gap_precision": 0.5,
+      "per_level": {
+        "strong": {
+          "precision": 1.0,
+          "recall": 0.8444
+        },
+        "partial": {
+          "precision": 0.36,
+          "recall": 0.5
+        },
+        "none": {
+          "precision": 0.5,
+          "recall": 0.5
+        }
+      },
+      "confusion": {
+        "strong": {
+          "strong": 38,
+          "partial": 7,
+          "none": 0
+        },
+        "partial": {
+          "strong": 0,
+          "partial": 9,
+          "none": 9
+        },
+        "none": {
+          "strong": 0,
+          "partial": 9,
+          "none": 9
+        }
+      },
+      "raw_accuracy": 0.6914,
+      "raw_citation_validity": 1.0,
+      "citation_precision_vs_gold": 0.2541,
+      "citation_recall_vs_gold": 0.7111,
+      "mean_citations_per_match": 2.87,
+      "candidate_copy_rate": 0.0952,
+      "cites_all_candidates_rate": 0.7302,
+      "flags": {
+        "too_many_citations": 56
+      },
+      "score_mae": 4.33,
+      "latency_ms_p50": 4881,
+      "latency_ms_p95": 9908,
+      "mean_input_tokens": 1095,
+      "mean_output_tokens": 788.8889,
+      "mean_cost_usd": 0.000276,
+      "total_cost_usd": 0.002481,
+      "cache_hit_rate": 0.5567,
+      "agreement": {
+        "n_pairs": 9,
+        "unanimous_rate": 0.7778,
+        "modal_agreement": 0.9136,
+        "mean_score_range": 11,
+        "max_score_range": 11,
+        "target_met": false,
+        "score_ranges": [
+          {
+            "case": "persona_sam/jd10",
+            "min": 56,
+            "max": 67
+          }
+        ],
+        "flips": [
+          {
+            "pair": "persona_sam/jd10/r07",
+            "levels": {
+              "strong": 6,
+              "partial": 3
+            }
+          },
+          {
+            "pair": "persona_sam/jd10/r09",
+            "levels": {
+              "strong": 5,
+              "partial": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "voted": {},
+  "per_call": [
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 67,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years. This is evidenced by their current role as a Senior Data Analyst at Brightbasket Groceries and their previous role at Fernway Subscriptions."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization. They have built and shipped a churn prediction model, moved recurring reports to dbt models, and presented insights to the leadership team. This is evidenced by their current role at Brightbasket Groceries."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate does not have hands-on experience with BI tools (Sigma, Looker, Tableau), Databricks, and cloud data warehouses (Snowflake). The evidence provided does not mention these tools."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has an understanding of data foundations for reliable AI, as evidenced by their work on data quality, feature engineering, and model evaluation. However, the evidence does not explicitly mention semantic layers, metadata, evals, metric definitions, and data quality."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has integrated AI tools into their day-to-day analytics engineering workflows, as evidenced by their work on a churn prediction model and a product review classifier. However, the evidence does not explicitly mention integrating AI tools into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate does not have familiarity with Salesforce and supporting commercial areas of the business. The evidence provided does not mention Salesforce."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products by building a churn prediction model and moving recurring reports from spreadsheets to dbt models."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward impactful solutions, as evidenced by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences by presenting monthly retention insights to the leadership team and writing a guide on A/B testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "latency_ms": 9908,
+      "input_tokens": 1863,
+      "output_tokens": 1304,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000425,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 0
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 56,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling and data visualization, as evidenced by their experience with dbt models, BigQuery, Airflow, and Looker."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with Sigma, Looker, Tableau, Databricks, or cloud data warehouses like Snowflake."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has experience with data modeling and data visualization, but there is no direct evidence of understanding data foundations for reliable AI."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with integrating AI tools into their workflows, but there is no direct evidence of integrating AI tools into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has experience with translating user needs into data products, but there is no direct evidence of translating user needs into robust, scalable data products."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has experience with breaking ambiguous problems down into tangible steps and working toward an impactful solution, as evidenced by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has experience with communicating findings and recommendations, but there is no direct evidence of communicating to both technical and non-technical audiences."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4166,
+      "input_tokens": 999,
+      "output_tokens": 640,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.00024,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 1
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 56,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling and data visualization, as evidenced by their experience with dbt models, BigQuery, Airflow, and Looker."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with Sigma, Looker, Tableau, Databricks, or cloud data warehouses like Snowflake."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has experience with data modeling and data visualization, but there is no direct evidence of understanding data foundations for reliable AI."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with integrating AI tools into their workflows, but there is no direct evidence of integrating AI tools into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has experience with translating user needs into data products, but there is no direct evidence of translating user needs into robust, scalable data products."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has experience breaking ambiguous problems down into tangible steps and working toward an impactful solution, as evidenced by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has experience communicating findings and recommendations, but there is no direct evidence of communicating findings and recommendations to technical and non-technical audiences."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4144,
+      "input_tokens": 999,
+      "output_tokens": 635,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000239,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 2
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 56,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 3,
+          "n_raw_valid": 3,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling and data visualization, as evidenced by their experience with dbt models, BigQuery, Airflow, and Looker."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with Sigma, Looker, Tableau, Databricks, or cloud data warehouses like Snowflake."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has experience with data modeling and data visualization, but there is no direct evidence of understanding data foundations for reliable AI."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience with integrating AI tools into analytics workflows, but there is no direct evidence of integrating AI tools into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has experience with translating user needs into data products, but there is no direct evidence of translating user needs into robust, scalable data products."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken down ambiguous problems into tangible steps and worked toward impactful solutions, as evidenced by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has experience communicating findings and recommendations, but there is no direct evidence of communicating findings and recommendations to both technical and non-technical audiences."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4614,
+      "input_tokens": 999,
+      "output_tokens": 634,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000239,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 3
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 67,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [],
+          "n_raw_citations": 1,
+          "n_raw_valid": 1,
+          "cited": [
+            "ddda83260954"
+          ],
+          "raw_cited": [
+            "ddda83260954"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization, as evidenced by their experience with dbt models, Python for churn prediction, and presenting insights to leadership."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with BI tools (Sigma, Looker, Tableau), Databricks, or cloud data warehouses (Snowflake)."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has an understanding of data foundations for reliable AI, as shown by their work on data quality and feature leakage in the churn model, but they have not explicitly mentioned semantic layers, metadata, evals, or metric definitions."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has experience integrating AI tools into their workflows, as shown by their work on a churn prediction model, but they have not explicitly mentioned integrating AI tools into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products, as evidenced by their work on the churn prediction model and the move of recurring reports to dbt models."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward impactful solutions, as shown by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences, as evidenced by their presentations to leadership and the creation of a guide for A/B testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4987,
+      "input_tokens": 999,
+      "output_tokens": 691,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000252,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 4
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 61,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years. They have held a Senior Data Analyst role at Brightbasket Groceries since 2023, indicating continuous experience in analytics engineering or business intelligence."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization. They have built and shipped a churn prediction model, moved recurring reports to dbt models, and designed and analyzed A/B tests, all of which demonstrate their skills in these areas."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate's experience does not mention any hands-on experience with BI tools like Sigma, Looker, or Tableau, nor with Databricks or cloud data warehouses like Snowflake."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has an understanding of data foundations for reliable AI, as evidenced by their work on data quality, feature engineering, and model evaluation. However, the specific mention of semantic layers, metadata, evals, metric definitions, and data quality is not explicitly detailed in the provided excerpts."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has integrated AI tools into their workflows by building a churn prediction model and scheduling its daily feature refresh. However, the integration of AI tools into day-to-day analytics engineering workflows is not explicitly detailed in the provided excerpts."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's experience does not mention any familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products by building a churn prediction model and moving recurring reports to dbt models. They have also designed and analyzed A/B tests, which demonstrates their ability to break ambiguous problems down into tangible steps and work toward an impactful solution."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward an impactful solution by building a churn prediction model, moving recurring reports to dbt models, and designing and analyzing A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences by presenting monthly retention insights to the leadership team. However, the specific mention of communicating findings and recommendations is not explicitly detailed in the provided excerpts."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 5080,
+      "input_tokens": 999,
+      "output_tokens": 817,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000283,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 5
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 67,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years. They have held a Senior Data Analyst role at Brightbasket Groceries since 2023, indicating continuous experience in analytics engineering or business intelligence."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 6,
+          "n_raw_valid": 6,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization. They have built and shipped a churn prediction model, moved recurring reports to dbt models, and designed and analyzed A/B tests, all of which demonstrate their skills in these areas."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with BI tools (Sigma, Looker, Tableau), Databricks, or cloud data warehouses (Snowflake). The only BI tool mentioned is Looker, but it is not clear if it was used in a professional capacity."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 6,
+          "n_raw_valid": 6,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "a8649d695266"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has some understanding of data foundations for reliable AI, as evidenced by their work on data quality checks and feature leakage prevention in their churn prediction model. However, they have not explicitly mentioned semantic layers, metadata, evals, or metric definitions."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has integrated AI tools into their workflows by building a churn prediction model and designing A/B tests. However, they have not mentioned integrating AI tools into day-to-day analytics engineering workflows in a broader sense."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products by building a churn prediction model and moving recurring reports to dbt models."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward impactful solutions by building a churn prediction model and designing A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences by presenting monthly retention insights to the leadership team and writing a guide on sample sizes, guardrail metrics, and peeking for A/B tests."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4781,
+      "input_tokens": 999,
+      "output_tokens": 789,
+      "cache_read_tokens": 0,
+      "cost_usd": 0.000249,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 6
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 67,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years. They have held a Senior Data Analyst role at Brightbasket Groceries since 2023, indicating continuous experience in analytics engineering or business intelligence."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization. They have built and shipped a churn prediction model, moved recurring reports to dbt models, and designed and analyzed A/B tests, all of which demonstrate their skills in these areas."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate has not mentioned experience with BI tools (Sigma, Looker, Tableau), Databricks, or cloud data warehouses (Snowflake). The only BI tool mentioned is Looker, which was used at a previous company, Fernway Subscriptions."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has some understanding of data foundations for reliable AI, as evidenced by their work on data quality, feature engineering, and experimentation practices. However, they have not explicitly mentioned semantic layers, metadata, evals, or metric definitions."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has integrated AI tools into their workflows by building a churn prediction model and a product review classifier. However, they have not mentioned integrating AI tools into day-to-day analytics engineering workflows in a broader sense."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has not mentioned familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products by building a churn prediction model and a product review classifier. They have also moved recurring reports to dbt models, which indicates their ability to create scalable data products."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward impactful solutions, as evidenced by their work on the churn prediction model and the product review classifier. They have also presented monthly retention insights to the leadership team and turned them into roadmap items."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences, as evidenced by their presentations to the leadership team and their work on the product review classifier, which was done to help the support team at work."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4881,
+      "input_tokens": 999,
+      "output_tokens": 820,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000283,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 7
+    },
+    {
+      "model": "us.amazon.nova-lite-v1:0",
+      "status": "ok",
+      "score": 67,
+      "gold_score": 67,
+      "pairs": [
+        {
+          "req_id": "r01",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "91ff75861b63",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "gold_keys": [
+            "ddda83260954",
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has 4 years of experience in e-commerce and subscription businesses, which is more than the required 3 years. They have held a Senior Data Analyst role at Brightbasket Groceries since 2023, indicating continuous experience in analytics engineering or business intelligence."
+        },
+        {
+          "req_id": "r02",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 4,
+          "n_raw_valid": 4,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "7df18caafa55",
+            "35752931da0c",
+            "f290d53a5e37",
+            "9c5641be7fb0"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "1067330f8fdc",
+            "35752931da0c",
+            "a8649d695266"
+          ],
+          "rationale": "The candidate has strong working knowledge of SQL, dbt, Python, data modeling, and data visualization. They have built and shipped a churn prediction model, moved recurring reports to dbt models, and designed and analyzed A/B tests, all of which demonstrate their skills in these areas."
+        },
+        {
+          "req_id": "r03",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9c5641be7fb0",
+            "7df18caafa55",
+            "91ff75861b63"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55",
+            "35752931da0c"
+          ],
+          "rationale": "The candidate's experience does not mention any hands-on experience with BI tools like Sigma, Looker, or Tableau, nor with Databricks or cloud data warehouses like Snowflake."
+        },
+        {
+          "req_id": "r04",
+          "priority": "must",
+          "gold": "partial",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "79ccb3c1250b",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7"
+          ],
+          "candidates": [
+            "ddda83260954",
+            "0e032204c913",
+            "7df18caafa55",
+            "4c5bd46d45c7",
+            "79ccb3c1250b"
+          ],
+          "gold_keys": [
+            "7df18caafa55",
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has an understanding of data foundations for reliable AI, as evidenced by their work on data quality, feature engineering, and model evaluation. However, the evidence is more focused on practical application rather than a deep understanding of semantic layers, metadata, and metric definitions."
+        },
+        {
+          "req_id": "r05",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "partial",
+          "raw_level": "partial",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "9c5641be7fb0",
+            "35752931da0c",
+            "a8649d695266",
+            "f290d53a5e37"
+          ],
+          "candidates": [
+            "f290d53a5e37",
+            "ddda83260954",
+            "a8649d695266",
+            "9c5641be7fb0",
+            "35752931da0c"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate has integrated AI tools into their workflows by building a churn prediction model and analyzing A/B tests. However, the integration is more on the data analysis side rather than a full integration into day-to-day analytics engineering workflows."
+        },
+        {
+          "req_id": "r06",
+          "priority": "must",
+          "gold": "none",
+          "predicted": "none",
+          "raw_level": "none",
+          "flags": [],
+          "n_raw_citations": 0,
+          "n_raw_valid": 0,
+          "cited": [],
+          "raw_cited": [],
+          "candidates": [
+            "1067330f8fdc",
+            "ddda83260954",
+            "9ec4ff1dd1c1",
+            "a8649d695266",
+            "7c07e9be5dae"
+          ],
+          "gold_keys": [],
+          "rationale": "The candidate's experience does not mention any familiarity with Salesforce or supporting commercial areas of the business."
+        },
+        {
+          "req_id": "r07",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0"
+          ],
+          "raw_cited": [
+            "ddda83260954",
+            "7df18caafa55",
+            "9c5641be7fb0",
+            "a8649d695266",
+            "c92f23979edf"
+          ],
+          "candidates": [
+            "9c5641be7fb0",
+            "c92f23979edf",
+            "a8649d695266",
+            "7df18caafa55",
+            "ddda83260954"
+          ],
+          "gold_keys": [
+            "1067330f8fdc",
+            "7df18caafa55"
+          ],
+          "rationale": "The candidate has translated user needs into robust, scalable data products by building a churn prediction model and moving recurring reports to dbt models."
+        },
+        {
+          "req_id": "r08",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "raw_cited": [
+            "a8649d695266",
+            "f290d53a5e37",
+            "4c5bd46d45c7",
+            "c92f23979edf",
+            "378cfdb8f71a"
+          ],
+          "candidates": [
+            "c92f23979edf",
+            "a8649d695266",
+            "378cfdb8f71a",
+            "f290d53a5e37",
+            "4c5bd46d45c7"
+          ],
+          "gold_keys": [
+            "a8649d695266",
+            "fefc0709bbaa"
+          ],
+          "rationale": "The candidate has broken ambiguous problems down into tangible steps and worked toward impactful solutions, as evidenced by their work on the churn prediction model and A/B tests."
+        },
+        {
+          "req_id": "r09",
+          "priority": "must",
+          "gold": "strong",
+          "predicted": "strong",
+          "raw_level": "strong",
+          "flags": [
+            "too_many_citations"
+          ],
+          "n_raw_citations": 5,
+          "n_raw_valid": 5,
+          "cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "raw_cited": [
+            "ae6399a86d09",
+            "9ec4ff1dd1c1",
+            "35752931da0c",
+            "4c5bd46d45c7",
+            "7c07e9be5dae"
+          ],
+          "candidates": [
+            "ae6399a86d09",
+            "4c5bd46d45c7",
+            "7c07e9be5dae",
+            "9ec4ff1dd1c1",
+            "35752931da0c"
+          ],
+          "gold_keys": [
+            "91ff75861b63"
+          ],
+          "rationale": "The candidate has communicated findings and recommendations to technical and non-technical audiences, as evidenced by their presentations to the leadership team and the creation of a team guide on A/B testing."
+        }
+      ],
+      "attempt_statuses": [
+        "ok"
+      ],
+      "latency_ms": 4906,
+      "input_tokens": 999,
+      "output_tokens": 770,
+      "cache_read_tokens": 1768,
+      "cost_usd": 0.000271,
+      "profile": "persona_sam",
+      "jd_id": "jd10",
+      "run": 8
+    }
+  ]
+}

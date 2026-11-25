@@ -25,7 +25,6 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.config import get_settings
 from app.llm import LLM, LLMError
 from app.llm.bedrock_converse import ConverseBackend, converse_client
 from app.llm.pricing import is_priced
@@ -48,6 +47,7 @@ from evals.common import (
     GoldClaim,
     data_hash,
     eval_database,
+    eval_settings,
     find_profiles,
     git_sha,
     ingest_profile,
@@ -85,7 +85,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING)
-    settings = get_settings()
+    settings = eval_settings()
     models = args.models or [m for m in [settings.model_judge or settings.model_main] if m]
     if not models:
         parser.error("pass --models, or set MODEL_JUDGE / MODEL_MAIN in backend/.env")
@@ -110,7 +110,7 @@ def run(models: list[str], runs: int, fake: bool) -> dict:
         raise EvalDataError("no labeled claims in data/gold/claims.csv (evals.labeling claims)")
     if not fake and (unpriced := [m for m in models if not is_priced(m)]):
         raise SystemExit(f"no price in app/llm/pricing.py for {unpriced}; add it first")
-    settings = get_settings()
+    settings = eval_settings()
     docs: dict[str, list[GoldClaim]] = defaultdict(list)
     for claim in claims:
         docs[claim.doc].append(claim)

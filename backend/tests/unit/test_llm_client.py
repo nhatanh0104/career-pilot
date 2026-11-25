@@ -40,7 +40,7 @@ def rows(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     """`llm_calls` rows the client writes, captured instead of hitting the database."""
     captured: list[dict[str, Any]] = []
     monkeypatch.setattr(llm_client, "record_call", lambda _factory, **row: captured.append(row))
-    monkeypatch.setattr(llm_client, "check_cost_cap", lambda _factory, _cap: None)
+    monkeypatch.setattr(llm_client, "check_cost_cap", lambda _factory, _cap, **_: None)
     return captured
 
 
@@ -219,7 +219,7 @@ def test_no_model_configured(rows) -> None:
 
 
 def test_cost_cap_stops_the_call(monkeypatch: pytest.MonkeyPatch, rows) -> None:
-    def over_cap(_factory, _cap) -> None:
+    def over_cap(_factory, _cap, **_) -> None:
         raise CostCapExceeded("cap")
 
     monkeypatch.setattr(llm_client, "check_cost_cap", over_cap)

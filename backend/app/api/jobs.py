@@ -13,6 +13,7 @@ from app.deps import get_current_user_id
 from app.llm import LLM, LLMError, get_llm
 from app.models import FitAnalysis, Job, Requirement
 from app.pipelines.extraction import new_job
+from app.ratelimit import LLM_LIMIT
 from app.schemas.jobs import JobCreate, JobOut, JobSummary, JobUpdate, LatestAnalysis
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
@@ -21,7 +22,7 @@ DbSession = Annotated[Session, Depends(get_db)]
 UserId = Annotated[uuid.UUID, Depends(get_current_user_id)]
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_201_CREATED, dependencies=[Depends(LLM_LIMIT)])
 def create_job(
     body: JobCreate,
     session: DbSession,
@@ -41,6 +42,12 @@ def create_job(
         )
     if llm is None:
         raise no_llm()
+    jobs = session.scalar(select(func.count()).select_from(Job).where(Job.user_id == user_id))
+    if (jobs or 0) >= settings.max_jobs_per_user:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            f"You can track up to {settings.max_jobs_per_user} jobs. Delete one first.",
+        )
     try:
         job = new_job(
             llm,

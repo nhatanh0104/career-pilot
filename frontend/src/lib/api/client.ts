@@ -13,9 +13,19 @@ export class ApiError extends Error {
     message: string,
     // 0 when the API couldn't be reached at all.
     readonly status: number,
+    // Seconds, from a 429's `Retry-After` header.
+    readonly retryAfter: number | null = null,
+    // The backend's `X-Request-ID`, to quote when reporting a server error.
+    readonly requestId: string | null = null,
   ) {
     super(message);
     this.name = "ApiError";
+  }
+
+  /** Worth retrying as is: the server was unreachable (asleep on Render's free plan) or a
+   * model/upstream failed. Anything else (4xx) fails the same way again. */
+  get transient(): boolean {
+    return this.status === 0 || this.status >= 500;
   }
 }
 
@@ -51,7 +61,13 @@ export async function call<T>(
   const { data, error, response } = result;
   if (response.status === 401) void signOutExpired();
   if (error !== undefined || !response.ok) {
-    throw new ApiError(errorMessage(error, response.status), response.status);
+    const retryAfter = Number(response.headers.get("Retry-After"));
+    throw new ApiError(
+      errorMessage(error, response.status),
+      response.status,
+      Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : null,
+      response.headers.get("X-Request-ID"),
+    );
   }
   return { data: data as T, response };
 }
@@ -83,7 +99,8 @@ function errorMessage(error: unknown, status: number): string {
       })
       .join("; ");
   }
-  if (status >= 500) return `The server failed (${status}). Check the backend logs.`;
+  if (status === 413) return "That's too large to send.";
+  if (status >= 500) return `The server failed (${status}). Try again in a moment.`;
   return `Request failed (${status}).`;
 }
 

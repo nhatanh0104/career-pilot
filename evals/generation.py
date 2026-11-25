@@ -41,6 +41,7 @@ from evals.common import (
     RecordingClient,
     data_hash,
     eval_database,
+    eval_settings,
     find_profiles,
     git_sha,
     ingest_profile,
@@ -139,7 +140,7 @@ def run(
     checked = [*models, *([verifier] if verifier else [])]
     if not fake and (unpriced := [m for m in checked if not is_priced(m)]):
         raise SystemExit(f"no price in app/llm/pricing.py for {unpriced}; add it first")
-    settings = get_settings()
+    settings = eval_settings()
     inner = _make_embedder(fake)
     embedder = CachingEmbedder(inner, min_interval_s=60 / voyage_rpm if voyage_rpm else 0.0)
     calls: list[dict] = []

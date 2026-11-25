@@ -112,3 +112,18 @@ def test_repeated_and_unknown_labels_keep_the_first_verdict() -> None:
 
     assert claim.verdict == "partial"
     assert claim.flags == []
+
+
+def test_uncited_no_claim_tied_to_a_requirement_is_flagged() -> None:
+    claims = [
+        ValidatedClaim("I'm excited to bring my experience.", 0, 7, []),
+        ValidatedClaim("Thank you for your time.", 0, None, []),
+        ValidatedClaim("I enjoy dashboards.", 0, 7, [11]),
+    ]
+    apply_verdicts(claims, _verdicts(("K1", "no_claim"), ("K2", "no_claim"), ("K3", "no_claim")))
+
+    assert [(c.verdict, c.flags) for c in claims] == [
+        ("no_claim", ["uncited_no_claim"]),
+        ("no_claim", []),
+        ("no_claim", []),
+    ]

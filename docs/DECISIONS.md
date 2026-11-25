@@ -2,6 +2,101 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-25 · Claim verifier moves to GLM 4.7 (`MODEL_JUDGE=zai.glm-4.7`)
+
+Closes the open D17 decision. 21 judges compared on the 30 frozen claims, with
+`verify_claims.v1` and 3 runs each, by a rule written before the runs (`evals/README.md`,
+"D18 judge model comparison"). The field includes Chinese-vendor models (DeepSeek, Qwen3,
+MiniMax, GLM, Kimi), which now accept a forced toolChoice on Bedrock. DeepSeek R1 and
+Magistral run through a new `json_text` output mode (`app/llm/models.py`).
+
+- **Result:** GLM 4.7 has false pass 0.19 (Nova Lite 0.38), binary κ 0.63 (0.50) and binary
+  agreement 0.81 (0.74), with no failures. Each letter costs $0.0022 (writer + verifier;
+  was $0.0004), and the verifier adds about 2.5 s at p50 (letter p95 12.3 s vs 8.3 s).
+- **Targets still missed:** false pass ≤ 0.10 and agreement ≥ 0.85. So the UI line stays:
+  the checker misses some unsupported claims.
+- **Not picked, and why:**
+  - MiniMax M2.1 and GLM 5 had a lower false pass (0.15 / 0.17), but on real letters their
+    verifier p95 is 13.7 s / 10.4–13.9 s, over the 10 s limit. Only the grounding eval's
+    short calls met it. Using the real-letter latency is a reading of the rule made after
+    seeing the numbers; read literally, the rule picks M2.1.
+  - gpt-oss-120b has the best average (false pass 0.10, κ 0.75, agreement 0.88), but its
+    run-to-run spread (κ 0.60–0.87) is larger than its gain over Nova Lite.
+  - Haiku 4.5 is only mid-table (false pass 0.25), at the highest price among eligible
+    judges.
+- **Worth re-testing:** gpt-oss-120b with a vote or more runs. It is the cheapest strong
+  judge if its variance can be tamed.
+
+## 2026-11-25 · Hardening: per-user limits in the app, untrusted text escaped everywhere, Sentry without user text
+
+**Rate limits are a FastAPI dependency keyed on the user id** (`app/ratelimit.py`, the
+`limits` library with in-memory moving windows): LLM routes 10/min and 60/h, uploads and
+re-embedding 20/h, search 60/min; 429 with `Retry-After`. slowapi's decorator was not used:
+it keys on the client IP (every user behind one NAT shares it) and needs a `request`
+argument on every route. In-memory counters reset on a Render restart, which is fine for
+burst protection; **the spend limit that must survive restarts is the per-user daily cost
+cap** (`USER_DAILY_COST_CAP_USD`, $0.25, about 50 analyses), read from `llm_calls` like the
+global cap. Calls without a user (evals, seed) count only against the global cap.
+
+**Size limits:** JSON bodies 1 MB and uploads 5 MB in an ASGI middleware (`app/bodylimit.py`;
+`Content-Length` first, then counted bytes, so a chunked body can't bypass it), extracted
+text 100k chars and 300 chunks per document (422), 20 documents and 200 jobs per user
+(409). It sends the 413 itself instead of raising: FastAPI turns an error while it reads the
+body into a 400.
+
+**Prompt injection.** JD, résumé, answer and generated-claim text are untrusted data.
+1. Every data block is wrapped in a tag, and `prompts/common.escape_data` escapes **every
+   reserved tag** (`RESERVED_TAGS`), not only the block's own. Escaping only the own tag
+   let a JD close `<job>` and open a forged `<candidate_evidence>`.
+2. The coach's `get_requirement` result (requirement text and fit rationale, both derived
+   from the JD) is wrapped the same way.
+3. The prompts tell the model to treat tagged blocks as data.
+4. Most importantly, nothing the model returns is trusted:
+   - citations must be chunks it was shown;
+   - `R`/`K` labels must exist;
+   - scores are computed in code;
+   - tools are read-only.
+
+   A successful injection can make one answer wrong, but it can't reach other users' data,
+   forge evidence or change a score formula.
+
+`tests/unit/test_prompt_injection.py` builds every prompt with an attack string in every
+user-controlled field and checks that no reserved tag is added.
+
+**Sentry, backend only**, off without `SENTRY_DSN`. sentry-sdk 3 collects request bodies,
+query strings, stack-frame locals, SQL parameters and gen-AI inputs/outputs by default, and
+all of those can hold résumé or JD text. So `data_collection` turns each one off, and
+`before_send` drops what's left. Only 5xx are reported (429 and the other 4xx are expected).
+Every response carries `X-Request-ID`, which also appears in the JSON logs (non-local envs),
+in the Sentry tags and in the 500 message the UI shows. The request id middleware sits
+inside CORS and answers unhandled errors itself, so the browser can read a 500 instead of
+reporting a network error.
+
+**Frontend errors:** a shared `ErrorAlert` (heading per status, Retry, countdown on 429,
+reference id on 5xx). Queries retry only transient failures (unreachable or 5xx), for about
+50 s, to cover a Render cold start; 4xx never retry. Route-level `error.tsx`,
+`global-error.tsx`, `not-found.tsx`. A line under generated documents says the checker
+misses some unsupported claims.
+
+**eval-smoke** (`.github/workflows/eval-smoke.yml`, manual): 3 cases through extraction, fit
+and the cover letter on the production models read from `render.yaml`. Pass = every call
+valid, fit accuracy ≥ 0.5, jd05 scores below jd01. It needs a separate least-privilege IAM
+user (`EVAL_AWS_*` secrets).
+
+**Fit retries skipped requirements once.** If the match call leaves requirements out, one
+follow-up call lists only those, under their original `R` labels and with the same evidence
+prefix. The two answers are merged; cost and usage are summed. A failed retry keeps the
+first answer, with the rest `not_assessed`.
+jd10 × 9 runs (`fit_v3_jd10_retry.json`): one run skipped requirements again and the retry
+filled them (score 67 = gold, 2 calls, 9.9 s, $0.0004). The score range is now 56–67 (11
+points); D17's 9 runs spread 33–67 (34), because the skipping run scored 33. The rest of the
+spread is level flips on r07/r09 (strong ↔ partial), which a retry doesn't address.
+
+**Uncited `no_claim` tied to a requirement is flagged, not downgraded.** The stricter rule
+(→ `unsupported`) would catch c11 in the 30 gold claims but wrongly flag c07, an honest
+opener the writer linked to r01: net zero on the gold data. So it stays `no_claim` with the
+flag `uncited_no_claim` ("not checked" in the UI).
+
 ## 2026-11-17 · D17 evals: keep hybrid RAG and the current prompts/models; no vote, no reranker
 
 Data: `docs/EVALUATION.md`, `evals/README.md` (D17 entries). Rules were written down before
@@ -23,8 +118,7 @@ Production stays on v3.
 
 **Judge: stays `verify_claims.v1` on Nova Lite.** v2 was worse on every judge; v3 improved
 Haiku 4.5 (false pass 0.19, binary κ 0.67) but lowered Nova Lite's κ (0.52 → 0.42). No
-judge meets the targets, so the pricier ones aren't adopted. **Open decision for the
-owner:** v3 + Haiku 4.5 is the best measured judge (shown-as-fact unsupported claims 0.40 →
+judge meets the targets, so the pricier ones aren't adopted. **(Closed 2026-11-25: GLM 4.7, see above.)** v3 + Haiku 4.5 was the best measured judge (shown-as-fact unsupported claims 0.40 →
 0.23) at ~$0.002 more per letter and ~2.3 s more latency; it needs `MODEL_JUDGE` set and
 the v3 prompt restored (its changes are listed in `evals/README.md`).
 

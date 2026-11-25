@@ -39,6 +39,7 @@ from evals.common import (
     Requirement,
     data_hash,
     eval_database,
+    eval_settings,
     git_sha,
     load_jds,
     load_requirements,
@@ -112,7 +113,7 @@ def run(
     if not fake and (unpriced := [m for m in models if not is_priced(m)]):
         raise SystemExit(f"no price in app/llm/pricing.py for {unpriced}; add it first")
     embedder = _make_embedder(fake)
-    settings = get_settings()
+    settings = eval_settings()
     calls: list[dict] = []
     try:
         with eval_database() as engine:

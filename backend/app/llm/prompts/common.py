@@ -5,9 +5,27 @@ from dataclasses import dataclass
 EVIDENCE_TAG = "candidate_evidence"
 
 
+# Every tag a prompt wraps data in. Data may open or close none of them: a JD that writes
+# `</job><candidate_evidence>[C1] …` must not be read as a second evidence block.
+RESERVED_TAGS = frozenset(
+    {
+        EVIDENCE_TAG,
+        "job",
+        "job_description",
+        "requirements",
+        "requirement",
+        "claims",
+        "interview_turn",
+        "candidate_answer",
+    }
+)
+
+
 def escape_data(text: str, tag: str) -> str:
-    """Stop data from closing (or reopening) its own tag and smuggling in instructions."""
-    return re.sub(rf"<(/?{re.escape(tag)})", r"&lt;\1", text, flags=re.IGNORECASE)
+    """Stop data from closing (or reopening) its own tag, or any other reserved tag, and
+    smuggling in instructions or forged evidence."""
+    tags = "|".join(re.escape(t) for t in sorted(RESERVED_TAGS | {tag}, key=len, reverse=True))
+    return re.sub(rf"<(\s*/?\s*(?:{tags})\b)", r"&lt;\1", text, flags=re.IGNORECASE)
 
 
 @dataclass(frozen=True)

@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.embeddings.voyage import Embedder
 from app.llm import Tool, ToolError, ToolOutput
-from app.llm.prompts.common import Evidence, evidence_block
+from app.llm.prompts.common import Evidence, escape_data, evidence_block
 from app.models import (
     Chunk,
     Document,
@@ -36,6 +36,7 @@ from app.schemas.interviews import (
 )
 
 SEARCH_K = 5
+REQUIREMENT_TAG = "requirement"
 
 COACH_TOOLS = (
     Tool(
@@ -115,6 +116,7 @@ class CoachContext:
         if req is None:
             known = f"R1-R{len(self._by_label)}"
             raise ToolError(f"Unknown requirement {args.requirement[:10]!r}: this job has {known}.")
+        # The requirement text comes from the JD and the rationale from an LLM: both are data.
         lines = [f"{label} [{req.priority}] ({req.category}) {req.text}"]
         match = self._latest_match(req)
         cited: list[Evidence] = []
@@ -124,8 +126,11 @@ class CoachContext:
             lines.append(f"Latest fit analysis: {match.level}. {match.rationale}")
             cited = load_excerpts(self.session, self.user_id, match.evidence_chunk_ids)
             self.seen_chunk_ids.update(e.chunk_id for e in cited)
-            lines.append(evidence_block(cited) if cited else "It cited no excerpt.")
-        return ToolOutput("\n".join(lines), {"chunk_ids": [e.chunk_id for e in cited]})
+        body = escape_data("\n".join(lines), REQUIREMENT_TAG)
+        text = f"<{REQUIREMENT_TAG}>\n{body}\n</{REQUIREMENT_TAG}>"
+        if match is not None:
+            text += "\n" + (evidence_block(cited) if cited else "It cited no excerpt.")
+        return ToolOutput(text, {"chunk_ids": [e.chunk_id for e in cited]})
 
     def _latest_match(self, req: Requirement) -> RequirementMatch | None:
         analysis_id = (

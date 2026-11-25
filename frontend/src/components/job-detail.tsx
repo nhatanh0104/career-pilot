@@ -5,15 +5,15 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { ApplicationSection } from "@/components/application/application-section";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { FitAnalysisSection } from "@/components/fit/fit-analysis";
 import { InterviewSection } from "@/components/interview/interview-section";
 import { StatusSelect } from "@/components/jobs/status-select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ApiError, errorText } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/client";
 import { DELETE_JOB_DESCRIPTION } from "@/components/jobs-table";
 import { useDeleteJob, useJob } from "@/lib/api/queries";
 import { formatDate } from "@/lib/format";
@@ -22,7 +22,7 @@ export function JobDetail() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
   const router = useRouter();
-  const { data: job, error, isPending } = useJob(id);
+  const { data: job, error, isPending, refetch } = useJob(id);
   const deleteJob = useDeleteJob();
 
   if (!Number.isInteger(id) || id <= 0 || (error instanceof ApiError && error.status === 404)) {
@@ -30,9 +30,7 @@ export function JobDetail() {
   }
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={error} onRetry={() => void refetch()} />
     );
   }
   if (isPending) return <JobDetailSkeleton />;

@@ -10,6 +10,7 @@ const FLAG_LABELS: Record<string, string> = {
   uncited: "No valid evidence cited",
   not_verified: "Not checked by the verifier",
   unknown_requirement: "Unknown requirement label ignored",
+  uncited_no_claim: "Meant as evidence for a requirement, but cites none: not checked",
 };
 
 export function flagLabel(flag: string): string {

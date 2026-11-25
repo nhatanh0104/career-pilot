@@ -11,6 +11,7 @@ import { GapsPanel } from "@/components/fit/gaps-panel";
 import { MatchTable } from "@/components/fit/match-table";
 import { ScoreCard } from "@/components/fit/score-card";
 import { RequirementsCard } from "@/components/requirements-card";
+import { ErrorAlert } from "@/components/error-alert";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -63,7 +64,7 @@ export function FitAnalysisSection({ job }: { job: Schemas["JobOut"] }) {
   } else if (runs.error) {
     body = (
       <>
-        <ErrorAlert error={runs.error} />
+        <ErrorAlert error={runs.error} onRetry={() => void runs.refetch()} />
         <RequirementsCard requirements={job.requirements} />
       </>
     );
@@ -82,7 +83,7 @@ export function FitAnalysisSection({ job }: { job: Schemas["JobOut"] }) {
   } else if (current.isPending) {
     body = <Skeleton className="h-48 w-full" />;
   } else if (current.error) {
-    body = <ErrorAlert error={current.error} />;
+    body = <ErrorAlert error={current.error} onRetry={() => void current.refetch()} />;
   } else {
     body = (
       <div
@@ -140,14 +141,6 @@ function AnalyzeError({ error }: { error: Error }) {
           "Nothing was saved, so it's safe to try again."
         )}
       </AlertDescription>
-    </Alert>
-  );
-}
-
-function ErrorAlert({ error }: { error: Error }) {
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{errorText(error)}</AlertDescription>
     </Alert>
   );
 }

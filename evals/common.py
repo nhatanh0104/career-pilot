@@ -9,6 +9,7 @@ import hashlib
 import json
 import logging
 import math
+import os
 import re
 import subprocess
 import time
@@ -447,12 +448,14 @@ def ingest_profile(
 
 @contextmanager
 def eval_database() -> Iterator[Engine]:
-    """A fresh, migrated `<db>_eval` database next to DATABASE_URL; dropped afterwards.
+    """A fresh, migrated `<db>_eval_<pid>` database next to DATABASE_URL; dropped afterwards.
 
-    Same approach as the integration tests' `<db>_test`, so dev data is never touched.
+    Same approach as the integration tests' `<db>_test`, so dev data is never touched. The pid
+    keeps evals running side by side apart: with one shared name, a second eval's
+    `DROP ... WITH (FORCE)` killed the first one's connections mid-run.
     """
     base = make_url(get_settings().database_url)
-    url = base.set(database=f"{base.database}_eval")
+    url = base.set(database=f"{base.database}_eval_{os.getpid()}")
     admin = create_engine(base.set(database="postgres"), isolation_level="AUTOCOMMIT")
     drop = text(f'DROP DATABASE IF EXISTS "{url.database}" WITH (FORCE)')
     try:
@@ -543,3 +546,10 @@ class RecordingClient:
         self._out_dir.mkdir(parents=True, exist_ok=True)
         self._path.write_text(json.dumps(self._responses, indent=2, ensure_ascii=False) + "\n")
         return response
+
+
+def eval_settings():
+    """The app's settings without the per-user daily cost cap: an eval runs every call as one
+    profile's user, and a model comparison spends far more than a real user's $0.25 a day.
+    The global DAILY_COST_CAP_USD still applies."""
+    return get_settings().model_copy(update={"user_daily_cost_cap_usd": None})

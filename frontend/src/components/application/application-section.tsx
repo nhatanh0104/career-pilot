@@ -14,6 +14,7 @@ import {
 } from "@/components/application/resume-suggestions";
 import { VerdictSummary } from "@/components/application/verdicts";
 import { StagedProgress, type Stage } from "@/components/fit/analysis-progress";
+import { ErrorAlert } from "@/components/error-alert";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -166,7 +167,7 @@ function GeneratedPanel({
   if (runs.isPending) {
     body = <Skeleton className="h-48 w-full" />;
   } else if (runs.error) {
-    body = <ErrorAlert error={runs.error} />;
+    body = <ErrorAlert error={runs.error} onRetry={() => void runs.refetch()} />;
   } else if (!hasRuns) {
     body = !generate.isPending && (
       <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
@@ -176,7 +177,7 @@ function GeneratedPanel({
   } else if (current.isPending) {
     body = <Skeleton className="h-48 w-full" />;
   } else if (current.error) {
-    body = <ErrorAlert error={current.error} />;
+    body = <ErrorAlert error={current.error} onRetry={() => void current.refetch()} />;
   } else {
     const doc = current.data;
     const runItems = runs.data.map((r) => ({
@@ -239,6 +240,11 @@ function GeneratedPanel({
           </p>
         )}
         <VerdictSummary doc={doc} />
+        {/* docs/EVALUATION.md: the checker passes some partly supported claims as supported. */}
+        <p className="text-xs text-muted-foreground">
+          The checker misses some unsupported claims, so a &ldquo;supported&rdquo; mark isn&apos;t
+          proof. Read every sentence against your experience before you send it.
+        </p>
         {/* Keyed by run so switching runs clears the sentence picked in the previous one. */}
         {doc.kind === "cover_letter" ? (
           <CoverLetter key={doc.id} doc={doc} />
@@ -334,14 +340,6 @@ function GenerateError({ error }: { error: Error }) {
           "Nothing was saved, so it's safe to try again."
         )}
       </AlertDescription>
-    </Alert>
-  );
-}
-
-function ErrorAlert({ error }: { error: Error }) {
-  return (
-    <Alert variant="destructive">
-      <AlertDescription>{errorText(error)}</AlertDescription>
     </Alert>
   );
 }

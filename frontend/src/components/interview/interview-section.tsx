@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { StagedProgress, type Stage } from "@/components/fit/analysis-progress";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -72,9 +73,7 @@ export function InterviewSection({ job }: { job: Schemas["JobOut"] }) {
     body = <Skeleton className="h-24 w-full" />;
   } else if (sessions.error) {
     body = (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(sessions.error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={sessions.error} onRetry={() => void sessions.refetch()} />
     );
   } else if (sessions.data.length === 0) {
     body = !start.isPending && (

@@ -2,6 +2,7 @@
 
 import logging
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from sqlalchemy import func, select
@@ -12,7 +13,7 @@ from app.embeddings.voyage import Embedder, EmbeddingError
 from app.ingestion.chunker import chunk_document
 from app.ingestion.embed import embed_pending
 from app.ingestion.normalize import content_hash
-from app.ingestion.parsers import parse
+from app.ingestion.parsers import ParseError, parse
 from app.models import Chunk, Document
 from app.schemas.documents import DocumentKind, DocumentOut, UploadResult
 
@@ -22,6 +23,21 @@ logger = logging.getLogger(__name__)
 _COUNTS = (func.count(Chunk.id), func.count(Chunk.embedding))
 
 
+@dataclass(frozen=True)
+class IngestLimits:
+    max_chars: int
+    max_chunks: int
+    max_documents: int
+
+
+class DocumentTooLarge(ParseError):
+    pass
+
+
+class TooManyDocuments(Exception):
+    """The user already has the maximum number of documents; the message is displayable."""
+
+
 def ingest_document(
     session: Session,
     user_id: uuid.UUID,
@@ -29,6 +45,7 @@ def ingest_document(
     filename: str,
     data: bytes,
     embedder: Embedder | None = None,
+    limits: IngestLimits | None = None,
 ) -> UploadResult:
     """Parse, chunk, store and embed a file. Raises `ParseError` subclasses for bad input.
 
@@ -40,8 +57,16 @@ def ingest_document(
     Chunks are committed before embedding. Without an embedder, or if Voyage fails, the
     upload still succeeds with `embedded=False`: chunks are keyword-searchable straight away
     and `make embed` fills in the embeddings later.
+
+    `limits` (the API passes them; scripts and evals don't) cap the text, the chunks and the
+    user's document count: `DocumentTooLarge` / `TooManyDocuments`, nothing stored.
     """
     parsed = parse(filename, data)
+    if limits and len(parsed.text) > limits.max_chars:
+        raise DocumentTooLarge(
+            f"The document has more than {limits.max_chars:,} characters of text. "
+            "Split it or trim it to the parts about your experience."
+        )
     digest = content_hash(parsed.text)
 
     if existing := _find_by_hash(session, user_id, digest):
@@ -49,6 +74,11 @@ def ingest_document(
         return _upload_result(session, existing, created=False)
 
     drafts = chunk_document(parsed, kind, fallback_section=Path(filename).stem)
+    if limits and len(drafts) > limits.max_chunks:
+        raise DocumentTooLarge(
+            f"The document splits into {len(drafts)} sections, more than the "
+            f"{limits.max_chunks} allowed. Split it into smaller files."
+        )
 
     previous = session.scalars(
         select(Document).where(
@@ -56,6 +86,14 @@ def ingest_document(
         )
     ).all()
     replaced_ids = [old.id for old in previous]
+    if limits:
+        count = session.scalar(
+            select(func.count()).select_from(Document).where(Document.user_id == user_id)
+        )
+        if (count or 0) - len(previous) >= limits.max_documents:
+            raise TooManyDocuments(
+                f"You can keep up to {limits.max_documents} documents. Delete one first."
+            )
     for old in previous:
         session.delete(old)
 

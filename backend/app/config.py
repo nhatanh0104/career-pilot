@@ -39,10 +39,15 @@ class Settings(BaseSettings):
     # Answer evaluation (the coach's tool loop; empty → MODEL_INTERVIEW → MODEL_MAIN).
     model_coach: str = ""
     daily_cost_cap_usd: float = Field(default=5.0, ge=0)
+    # Per signed-in user, from `llm_calls` too (survives restarts, unlike the rate limits).
+    # None → no per-user cap (evals and scripts; the global cap still applies).
+    user_daily_cost_cap_usd: float | None = Field(default=0.25, ge=0)
     llm_timeout_s: float = Field(default=60.0, gt=0)
     llm_max_retries: int = Field(default=3, ge=0)
     llm_max_output_tokens: int = Field(default=4096, gt=0)
     max_jd_chars: int = Field(default=15_000, gt=0)
+    # Per-user request limits (`app/ratelimit.py`); in memory, so they reset on restart.
+    rate_limits_enabled: bool = True
 
     # Set → every request needs a Supabase access token, verified against the project's JWKS
     # (asymmetric signing keys, so no shared secret). Empty → `dev_user_id`, and only locally.
@@ -54,8 +59,16 @@ class Settings(BaseSettings):
     # Stand-in for the authenticated user when `supabase_url` is empty; local only.
     dev_user_id: uuid.UUID = uuid.UUID("f9f73651-efc5-4776-a79a-e461f493780c")
     max_upload_bytes: int = Field(default=5 * 1024 * 1024, gt=0)
+    # Limits for uploads through the API (scripts and evals don't apply them).
+    max_document_chars: int = Field(default=100_000, gt=0)
+    max_chunks_per_document: int = Field(default=300, gt=0)
+    max_documents_per_user: int = Field(default=20, gt=0)
+    max_jobs_per_user: int = Field(default=200, gt=0)
+    # JSON request bodies (uploads are checked against `max_upload_bytes` instead).
+    max_json_body_bytes: int = Field(default=1024 * 1024, gt=0)
 
     sentry_dsn: str = ""
+    sentry_traces_sample_rate: float = Field(default=0.1, ge=0, le=1)
     allowed_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
 
     @field_validator("allowed_origins", mode="before")

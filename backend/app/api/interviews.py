@@ -21,6 +21,7 @@ from app.pipelines.interview import (
     NoRequirementsError,
     start_interview,
 )
+from app.ratelimit import LLM_LIMIT
 from app.schemas.fit import EvidenceOut
 from app.schemas.interviews import (
     AnswerRequest,
@@ -40,7 +41,11 @@ DbSession = Annotated[Session, Depends(get_db)]
 UserId = Annotated[uuid.UUID, Depends(get_current_user_id)]
 
 
-@router.post("/jobs/{job_id}/interviews", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/jobs/{job_id}/interviews",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(LLM_LIMIT)],
+)
 def create_interview(
     job_id: int,
     body: StartInterviewRequest,
@@ -126,7 +131,7 @@ def answer_turn(
     return _turn_out(turn, load_evidence(session, user_id, _cited_ids([turn])))
 
 
-@router.post("/interviews/{session_id}/turns/{turn_id}/evaluate")
+@router.post("/interviews/{session_id}/turns/{turn_id}/evaluate", dependencies=[Depends(LLM_LIMIT)])
 def evaluate_answer(
     session_id: int,
     turn_id: int,

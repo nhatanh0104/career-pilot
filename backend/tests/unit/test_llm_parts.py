@@ -5,7 +5,13 @@ from pydantic import BaseModel
 
 from app.config import Settings
 from app.llm import LLMNotConfigured, build_llm
-from app.llm.bedrock_converse import merge_tool_inputs, parse_converse_response
+from app.llm.backend import StructuredRequest
+from app.llm.bedrock_converse import (
+    build_converse_request,
+    merge_tool_inputs,
+    parse_converse_response,
+)
+from app.llm.models import output_mode
 from app.llm.pricing import Usage, cost_usd
 from app.llm.prompts import extract_requirements
 from app.llm.schema import tool_schema
@@ -140,3 +146,117 @@ def test_jd_cannot_close_its_own_tag() -> None:
     assert prompt.user.endswith("\n</job_description>")
     assert "&lt;/JOB_DESCRIPTION>" in prompt.user
     assert "&lt;job_description>" in prompt.user
+
+
+# ---------------------------------------------------------------- output-mode fallbacks
+
+
+def _structured(model: str = "m") -> StructuredRequest:
+    return StructuredRequest(
+        model=model,
+        system="Judge the claims.",
+        user="<claims>K1: ...</claims>",
+        tool_name="submit_result",
+        tool_description="Submit the result.",
+        json_schema={"type": "object", "properties": {"ok": {"type": "boolean"}}},
+        max_tokens=100,
+    )
+
+
+def _text_response(*blocks: dict, stop: str = "end_turn") -> dict:
+    return {
+        "stopReason": stop,
+        "output": {"message": {"role": "assistant", "content": list(blocks)}},
+        "usage": {"inputTokens": 10, "outputTokens": 5},
+    }
+
+
+def test_forced_mode_names_the_tool() -> None:
+    kwargs = build_converse_request(_structured(), "forced")
+    assert kwargs["toolConfig"]["toolChoice"] == {"tool": {"name": "submit_result"}}
+
+
+def test_auto_mode_offers_the_tool_and_says_to_call_it() -> None:
+    kwargs = build_converse_request(_structured(), "auto")
+    assert kwargs["toolConfig"]["toolChoice"] == {"auto": {}}
+    assert "Answer only by calling the submit_result tool" in kwargs["system"][-1]["text"]
+
+
+def test_json_text_mode_sends_no_tools_and_puts_the_schema_in_the_system_prompt() -> None:
+    kwargs = build_converse_request(_structured(), "json_text")
+    assert "toolConfig" not in kwargs
+    assert '"properties": {"ok"' in kwargs["system"][-1]["text"]
+
+
+def test_unlisted_models_are_forced() -> None:
+    assert output_mode("us.amazon.nova-lite-v1:0") == "forced"
+    assert output_mode("us.deepseek.r1-v1:0") == "json_text"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '{"ok": true}',
+        'Here is the result:\n```json\n{"ok": true}\n```\nDone.',
+        'Sure. {"ok": true} Hope this helps.',
+    ],
+)
+def test_a_text_answer_is_parsed_in_fallback_modes(text: str) -> None:
+    raw = parse_converse_response(_text_response({"text": text}), "submit_result", "json_text")
+    assert raw.tool_input == {"ok": True}
+    assert raw.stop_reason == "tool_use"
+
+
+def test_reasoning_blocks_are_not_the_answer() -> None:
+    response = _text_response(
+        {"reasoningContent": {"reasoningText": {"text": '{"ok": false}'}}},
+        {"text": '{"ok": true}'},
+    )
+    assert parse_converse_response(response, "submit_result", "json_text").tool_input == {
+        "ok": True
+    }
+
+
+def test_unparseable_text_gives_no_output() -> None:
+    raw = parse_converse_response(
+        _text_response({"text": "I think K1 is supported {but"}), "submit_result", "auto"
+    )
+    assert raw.tool_input is None
+
+
+def test_text_is_ignored_in_forced_mode() -> None:
+    raw = parse_converse_response(_text_response({"text": '{"ok": true}'}), "submit_result")
+    assert raw.tool_input is None
+
+
+def test_a_tool_call_still_wins_in_auto_mode() -> None:
+    response = _text_response(
+        {"text": '{"ok": false}'},
+        {"toolUse": {"toolUseId": "t1", "name": "submit_result", "input": {"ok": True}}},
+        stop="tool_use",
+    )
+    assert parse_converse_response(response, "submit_result", "auto").tool_input == {"ok": True}
+
+
+def test_recorded_glm_judge_answer_parses() -> None:
+    # MODEL_JUDGE is GLM 4.7 since D18: a real verify_claims.v1 answer (persona_sam, jd01)
+    # must come through the forced-tool parser and the schema unchanged.
+    from app.llm.models import output_mode
+    from app.llm.pricing import supports_caching
+    from app.schemas.generation import ClaimVerdicts
+    from tests.llm_fakes import recorded
+
+    raw = parse_converse_response(recorded("glm-4.7__verify_cover_letter__jd01"), "submit_result")
+    verdicts = ClaimVerdicts.model_validate(raw.tool_input)
+
+    assert raw.stop_reason == "tool_use"
+    assert output_mode("zai.glm-4.7") == "forced"
+    assert not supports_caching("zai.glm-4.7")  # no cachePoint is sent
+    assert len(verdicts.verdicts) >= 3
+    assert {v.verdict for v in verdicts.verdicts} <= {
+        "supported",
+        "partial",
+        "unsupported",
+        "no_claim",
+    }
+    assert raw.usage.input_tokens > 0

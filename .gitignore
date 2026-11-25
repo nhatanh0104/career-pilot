@@ -35,3 +35,5 @@ PLAN.md
 evals/data/private/
 # Generated labeling sheets (evals/labeling.py), regenerable from committed files
 evals/data/labeling/
+# eval-smoke output (CI artifact)
+evals/results/smoke_summary.json

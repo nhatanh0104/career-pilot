@@ -1,0 +1,700 @@
+{
+  "created_at": "2026-11-25T06:28:59Z",
+  "region": "us-east-1",
+  "models": {
+    "us.deepseek.r1-v1:0": {
+      "forced": {
+        "ok": false,
+        "error": "ValidationException: This model doesn't support tool use."
+      },
+      "auto": {
+        "ok": false,
+        "error": "ValidationException: This model doesn't support tool use."
+      },
+      "json_text": {
+        "latency_ms": 2784,
+        "stop": "end_turn",
+        "input_tokens": 660,
+        "output_tokens": 431,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "deepseek.v3.2": {
+      "forced": {
+        "latency_ms": 2395,
+        "stop": "tool_use",
+        "input_tokens": 916,
+        "output_tokens": 121,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 20635,
+        "stop": "tool_use",
+        "input_tokens": 938,
+        "output_tokens": 168,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 3326,
+        "stop": "end_turn",
+        "input_tokens": 659,
+        "output_tokens": 150,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "qwen.qwen3-next-80b-a3b": {
+      "forced": {
+        "latency_ms": 3597,
+        "stop": "tool_use",
+        "input_tokens": 766,
+        "output_tokens": 142,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 2759,
+        "stop": "tool_use",
+        "input_tokens": 788,
+        "output_tokens": 128,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 2330,
+        "stop": "end_turn",
+        "input_tokens": 670,
+        "output_tokens": 138,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "qwen.qwen3-32b-v1:0": {
+      "forced": {
+        "latency_ms": 1811,
+        "stop": "tool_use",
+        "input_tokens": 770,
+        "output_tokens": 131,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1441,
+        "stop": "tool_use",
+        "input_tokens": 792,
+        "output_tokens": 139,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1270,
+        "stop": "end_turn",
+        "input_tokens": 674,
+        "output_tokens": 137,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "minimax.minimax-m2": {
+      "forced": {
+        "latency_ms": 8929,
+        "stop": "tool_use",
+        "input_tokens": 764,
+        "output_tokens": 522,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 5697,
+        "stop": "tool_use",
+        "input_tokens": 786,
+        "output_tokens": 358,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 10002,
+        "stop": "end_turn",
+        "input_tokens": 654,
+        "output_tokens": 660,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "minimax.minimax-m2.1": {
+      "forced": {
+        "latency_ms": 4662,
+        "stop": "tool_use",
+        "input_tokens": 764,
+        "output_tokens": 344,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 3114,
+        "stop": "tool_use",
+        "input_tokens": 786,
+        "output_tokens": 386,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 3561,
+        "stop": "end_turn",
+        "input_tokens": 654,
+        "output_tokens": 321,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "moonshot.kimi-k2-thinking": {
+      "forced": {
+        "latency_ms": 6216,
+        "stop": "tool_use",
+        "input_tokens": 625,
+        "output_tokens": 691,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 6075,
+        "stop": "tool_use",
+        "input_tokens": 647,
+        "output_tokens": 985,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 12303,
+        "stop": "max_tokens",
+        "input_tokens": 649,
+        "output_tokens": 2048,
+        "ok": false,
+        "error": "schema: 1 errors"
+      }
+    },
+    "moonshotai.kimi-k2.5": {
+      "forced": {
+        "latency_ms": 1538,
+        "stop": "tool_use",
+        "input_tokens": 593,
+        "output_tokens": 91,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1709,
+        "stop": "tool_use",
+        "input_tokens": 615,
+        "output_tokens": 105,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1759,
+        "stop": "end_turn",
+        "input_tokens": 651,
+        "output_tokens": 117,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "zai.glm-4.7": {
+      "forced": {
+        "latency_ms": 4098,
+        "stop": "tool_use",
+        "input_tokens": 767,
+        "output_tokens": 130,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1603,
+        "stop": "tool_use",
+        "input_tokens": 789,
+        "output_tokens": 112,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1770,
+        "stop": "end_turn",
+        "input_tokens": 652,
+        "output_tokens": 134,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "openai.gpt-oss-120b-1:0": {
+      "forced": {
+        "latency_ms": 1299,
+        "stop": "tool_use",
+        "input_tokens": 632,
+        "output_tokens": 354,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 2185,
+        "stop": "tool_use",
+        "input_tokens": 654,
+        "output_tokens": 468,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1762,
+        "stop": "end_turn",
+        "input_tokens": 705,
+        "output_tokens": 406,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "partial",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "mistral.mistral-large-3-675b-instruct": {
+      "forced": {
+        "latency_ms": 1270,
+        "stop": "tool_use",
+        "input_tokens": 716,
+        "output_tokens": 117,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1646,
+        "stop": "tool_use",
+        "input_tokens": 738,
+        "output_tokens": 126,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 2718,
+        "stop": "end_turn",
+        "input_tokens": 698,
+        "output_tokens": 144,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "mistral.magistral-small-2509": {
+      "forced": {
+        "latency_ms": 3205,
+        "stop": "end_turn",
+        "input_tokens": 716,
+        "output_tokens": 108,
+        "ok": false,
+        "error": "schema: 1 errors"
+      },
+      "auto": {
+        "latency_ms": 2797,
+        "stop": "end_turn",
+        "input_tokens": 738,
+        "output_tokens": 134,
+        "ok": false,
+        "error": "schema: 1 errors"
+      },
+      "json_text": {
+        "latency_ms": 2874,
+        "stop": "end_turn",
+        "input_tokens": 698,
+        "output_tokens": 133,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "us.amazon.nova-pro-v1:0": {
+      "forced": {
+        "latency_ms": 1923,
+        "stop": "tool_use",
+        "input_tokens": 1002,
+        "output_tokens": 101,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 2079,
+        "stop": "tool_use",
+        "input_tokens": 1025,
+        "output_tokens": 159,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1124,
+        "stop": "end_turn",
+        "input_tokens": 668,
+        "output_tokens": 123,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "global.amazon.nova-2-lite-v1:0": {
+      "forced": {
+        "latency_ms": 1771,
+        "stop": "tool_use",
+        "input_tokens": 1482,
+        "output_tokens": 143,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1600,
+        "stop": "tool_use",
+        "input_tokens": 1504,
+        "output_tokens": 141,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1379,
+        "stop": "end_turn",
+        "input_tokens": 680,
+        "output_tokens": 146,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "us.amazon.nova-lite-v1:0": {
+      "forced": {
+        "latency_ms": 1471,
+        "stop": "tool_use",
+        "input_tokens": 1002,
+        "output_tokens": 102,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1857,
+        "stop": "tool_use",
+        "input_tokens": 1025,
+        "output_tokens": 189,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1273,
+        "stop": "end_turn",
+        "input_tokens": 668,
+        "output_tokens": 134,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "forced": {
+        "latency_ms": 3453,
+        "stop": "tool_use",
+        "input_tokens": 1317,
+        "output_tokens": 186,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1893,
+        "stop": "tool_use",
+        "input_tokens": 1244,
+        "output_tokens": 207,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1605,
+        "stop": "end_turn",
+        "input_tokens": 714,
+        "output_tokens": 180,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "qwen.qwen3-vl-235b-a22b": {
+      "forced": {
+        "latency_ms": 2093,
+        "stop": "tool_use",
+        "input_tokens": 766,
+        "output_tokens": 120,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "zai.glm-5": {
+      "forced": {
+        "latency_ms": 2121,
+        "stop": "tool_use",
+        "input_tokens": 767,
+        "output_tokens": 114,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "minimax.minimax-m2.5": {
+      "forced": {
+        "latency_ms": 6694,
+        "stop": "tool_use",
+        "input_tokens": 764,
+        "output_tokens": 416,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    },
+    "zai.glm-4.7-flash": {
+      "forced": {
+        "latency_ms": 3308,
+        "stop": "tool_use",
+        "input_tokens": 767,
+        "output_tokens": 123,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1247,
+        "stop": "tool_use",
+        "input_tokens": 789,
+        "output_tokens": 104,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 2008,
+        "stop": "end_turn",
+        "input_tokens": 652,
+        "output_tokens": 268,
+        "ok": false,
+        "error": "schema: 1 errors"
+      }
+    },
+    "qwen.qwen3-coder-next": {
+      "forced": {
+        "latency_ms": 1651,
+        "stop": "tool_use",
+        "input_tokens": 885,
+        "output_tokens": 141,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "auto": {
+        "latency_ms": 1444,
+        "stop": "tool_use",
+        "input_tokens": 907,
+        "output_tokens": 131,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      },
+      "json_text": {
+        "latency_ms": 1797,
+        "stop": "end_turn",
+        "input_tokens": 670,
+        "output_tokens": 151,
+        "ok": true,
+        "verdicts": {
+          "K1": "supported",
+          "K2": "unsupported",
+          "K3": "no_claim"
+        }
+      }
+    }
+  }
+}

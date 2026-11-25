@@ -28,8 +28,9 @@ services:
         value: us-east-1
       - key: MODEL_MAIN
         value: us.amazon.nova-lite-v1:0
+      # The claim verifier (evals/README.md, D18 judge comparison; docs/DECISIONS.md 2026-11-25).
       - key: MODEL_JUDGE
-        value: us.amazon.nova-lite-v1:0
+        value: zai.glm-4.7
       # Interview questions only (evals/README.md, interview_questions_v3/v4).
       - key: MODEL_INTERVIEW
         value: moonshotai.kimi-k2.5
@@ -38,6 +39,8 @@ services:
         value: moonshotai.kimi-k2.5
       - key: DAILY_COST_CAP_USD
         value: "1"
+      - key: USER_DAILY_COST_CAP_USD
+        value: "0.25"
       # Secrets and per-deploy values: set in the dashboard, never committed.
       # Supabase session pooler URL (postgresql+psycopg://...pooler.supabase.com:5432/postgres?sslmode=require)
       - key: DATABASE_URL
@@ -52,4 +55,7 @@ services:
       - key: AWS_SECRET_ACCESS_KEY
         sync: false
       - key: VOYAGE_API_KEY
+        sync: false
+      # Empty → Sentry off.
+      - key: SENTRY_DSN
         sync: false

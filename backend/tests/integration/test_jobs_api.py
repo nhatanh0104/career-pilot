@@ -298,3 +298,14 @@ def test_other_users_job_cannot_be_updated(engine: Engine, user_id: uuid.UUID) -
 
     assert other.patch(f"/jobs/{job_id}", json={"status": "offer"}).status_code == 404
     assert api.get(f"/jobs/{job_id}").json()["status"] == "saved"
+
+
+def test_job_count_is_capped_per_user(engine: Engine, db: Session, user_id: uuid.UUID) -> None:
+    api = _api(engine, user_id, extraction_response(), max_jobs_per_user=1)
+    assert api.post("/jobs", json=JOB).status_code == 201
+
+    blocked = api.post("/jobs", json=JOB)
+
+    assert blocked.status_code == 409
+    assert "up to 1 jobs" in blocked.json()["detail"]
+    assert _job_count(db, user_id) == 1
