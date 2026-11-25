@@ -19,6 +19,7 @@ from decimal import Decimal
 from functools import partial
 from typing import Annotated, Any, Protocol
 
+import sentry_sdk
 from fastapi import Depends
 from pydantic import BaseModel, ValidationError
 
@@ -323,7 +324,12 @@ class LLM:
             # Before every attempt, so a retry storm can't run past the cap; earlier attempts
             # are flushed first so they count.
             log.flush()
-            check_cost_cap(self._session_factory, self._settings.daily_cost_cap_usd)
+            check_cost_cap(
+                self._session_factory,
+                self._settings.daily_cost_cap_usd,
+                user_id=log.user_id,
+                user_cap_usd=self._settings.user_daily_cost_cap_usd,
+            )
             started = time.monotonic()
             try:
                 result = send()
@@ -368,12 +374,15 @@ class _CallLog:
         self.route = route
         self._model = model
         self._prompt_version = prompt_version
-        self._user_id = user_id
+        self.user_id = user_id
         self._pending: list[dict] = []
         self.attempts = 0
         self.total_usage = Usage()
         self.total_cost = Decimal(0)
         self.total_latency_ms = 0
+        # On the request's Sentry scope (no-op without SENTRY_DSN), so a 5xx after an LLM
+        # failure shows which route and model; never prompt text.
+        sentry_sdk.set_tags({"llm.route": route, "llm.model": model})
 
     def add(self, usage: Usage, started: float, status: str, error: str | None = None) -> None:
         latency_ms = round((time.monotonic() - started) * 1000)
@@ -387,6 +396,8 @@ class _CallLog:
         )
         self.total_cost += cost
         self.total_latency_ms += latency_ms
+        if status != "ok":
+            sentry_sdk.set_tag("llm.status", status)
         self._pending.append(
             {
                 "usage": usage,
@@ -409,7 +420,7 @@ class _CallLog:
                 route=self.route,
                 model=self._model,
                 prompt_version=self._prompt_version,
-                user_id=self._user_id,
+                user_id=self.user_id,
                 **row,
             )
         self._pending.clear()

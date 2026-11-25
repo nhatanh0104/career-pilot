@@ -49,7 +49,7 @@ GOOD = {"score": 4, "note": "fine"}
 def rows(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     captured: list[dict[str, Any]] = []
     monkeypatch.setattr(llm_client, "record_call", lambda _factory, **row: captured.append(row))
-    monkeypatch.setattr(llm_client, "check_cost_cap", lambda _factory, _cap: None)
+    monkeypatch.setattr(llm_client, "check_cost_cap", lambda _factory, _cap, **_: None)
     return captured
 
 
@@ -262,7 +262,7 @@ def test_refusal_and_truncation_mid_loop_raise(rows, stop: str, error: type[Exce
 def test_cost_cap_is_checked_before_every_turn(monkeypatch: pytest.MonkeyPatch, rows) -> None:
     checks: list[int] = []
 
-    def cap(_factory: Any, _cap: float) -> None:
+    def cap(_factory: Any, _cap: float, **_: Any) -> None:
         checks.append(1)
         if len(checks) == 2:
             raise CostCapExceeded("cap")

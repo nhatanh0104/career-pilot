@@ -25,7 +25,6 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.config import get_settings
 from app.embeddings.voyage import EmbeddingError
 from app.llm import LLM, LLMError
 from app.llm.bedrock_converse import ConverseBackend, converse_client
@@ -43,6 +42,7 @@ from evals.common import (
     RecordingClient,
     data_hash,
     eval_database,
+    eval_settings,
     find_profiles,
     git_sha,
     ingest_profile,
@@ -101,7 +101,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING)
-    settings = get_settings()
+    settings = eval_settings()
     models = args.models or [m for m in [settings.model_interview or settings.model_main] if m]
     if not models:
         parser.error("pass --models, or set MODEL_INTERVIEW / MODEL_MAIN in backend/.env")
@@ -161,7 +161,7 @@ def run(
 
     if not fake and (unpriced := [m for m in models if not is_priced(m)]):
         raise SystemExit(f"no price in app/llm/pricing.py for {unpriced}; add it first")
-    settings = get_settings()
+    settings = eval_settings()
     inner = _make_embedder(fake)
     embedder = CachingEmbedder(inner, min_interval_s=60 / voyage_rpm if voyage_rpm else 0.0)
     calls: list[dict] = []

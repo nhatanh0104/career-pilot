@@ -102,6 +102,7 @@ def test_answer_is_evaluated_with_tools_and_stored(
     search, requirement, history = tool_result_texts(second)
     assert f"[C{cited['chunk_id']}]" in search
     assert requirement.startswith(
+        "<requirement>\n"
         f"R1 [must] (experience_years) {interview['turns'][0]['requirement']['text']}"
     )
     assert "No fit analysis" in requirement

@@ -215,3 +215,25 @@ def test_oversized_upload_is_rejected(engine: Engine, user_id: uuid.UUID) -> Non
     api = make_client(engine, user_id, max_upload_bytes=100)
 
     assert upload(api, "resume.md", RESUME).status_code == 413
+
+
+def test_document_count_is_capped_per_user(engine: Engine, user_id: uuid.UUID) -> None:
+    api = make_client(engine, user_id, max_documents_per_user=1)
+    assert upload(api, "a.md", b"# Role\n- Built dashboards in Tableau.").status_code == 201
+
+    blocked = upload(api, "b.md", b"# Role\n- Wrote SQL for reports.", kind="notes")
+    # Replacing the same file doesn't add a document.
+    replaced = upload(api, "a.md", b"# Role\n- Built weekly dashboards in Tableau.")
+
+    assert blocked.status_code == 409
+    assert "up to 1 documents" in blocked.json()["detail"]
+    assert replaced.status_code == 201
+
+
+def test_very_long_documents_are_rejected(engine: Engine, user_id: uuid.UUID) -> None:
+    api = make_client(engine, user_id, max_document_chars=50)
+
+    response = upload(api, "long.md", b"# Notes\n" + b"Python and SQL work. " * 10, kind="notes")
+
+    assert response.status_code == 422
+    assert "more than 50 characters" in response.json()["detail"]

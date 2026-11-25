@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { StagedProgress, type Stage } from "@/components/fit/analysis-progress";
 import { AnswerFeedback } from "@/components/interview/answer-feedback";
 import { AnswerForm, type SubmitMode } from "@/components/interview/answer-form";
@@ -25,16 +26,14 @@ import { cn } from "@/lib/utils";
 export function InterviewSession() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
-  const { data: interview, error, isPending } = useInterview(id);
+  const { data: interview, error, isPending, refetch } = useInterview(id);
 
   if (!Number.isInteger(id) || id <= 0 || (error instanceof ApiError && error.status === 404)) {
     return <NotFound />;
   }
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={error} onRetry={() => void refetch()} />
     );
   }
   if (isPending) return <InterviewSessionSkeleton />;

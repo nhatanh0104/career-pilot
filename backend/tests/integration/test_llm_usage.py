@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import Engine, delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.llm import CostCapExceeded, LLMSchemaError, Prompt
+from app.llm import CostCapExceeded, LLMSchemaError, Prompt, UserCostCapExceeded
 from app.llm.usage import check_cost_cap, spent_today
 from app.models import LlmCall
 from app.schemas.jobs import RequirementExtraction
@@ -101,6 +101,31 @@ def test_cost_cap_counts_only_today(db: Session, make_session) -> None:
         check_cost_cap(make_session, cap_usd=0.75)
 
 
+def test_per_user_cap_counts_only_that_user(db: Session, make_session, user_id) -> None:
+    other = uuid.uuid4()
+    now = datetime.now(UTC)
+    db.add_all([_row(Decimal("0.20"), now, user_id), _row(Decimal("0.30"), now, other)])
+    db.commit()
+
+    assert spent_today(db, user_id=user_id) == Decimal("0.20")
+    check_cost_cap(make_session, cap_usd=5.0, user_id=user_id, user_cap_usd=0.25)
+    with pytest.raises(UserCostCapExceeded):
+        check_cost_cap(make_session, cap_usd=5.0, user_id=other, user_cap_usd=0.25)
+    # Calls without a user (evals, scripts) only count against the global cap.
+    check_cost_cap(make_session, cap_usd=5.0, user_id=None, user_cap_usd=0.0)
+
+
+def test_per_user_cap_blocks_the_call(db: Session, make_session, user_id) -> None:
+    db.add(_row(Decimal("0.30"), datetime.now(UTC), user_id))
+    db.commit()
+    fake = FakeConverseClient(extraction_response())
+    llm, _ = make_llm(fake, make_session, user_daily_cost_cap_usd=0.25)
+
+    with pytest.raises(UserCostCapExceeded):
+        llm.parse(RequirementExtraction, route="usage_test", prompt=PROMPT, user_id=user_id)
+    assert fake.requests == []
+
+
 def test_cost_cap_blocks_the_call(make_session) -> None:
     fake = FakeConverseClient(extraction_response())
     llm, _ = make_llm(fake, make_session, daily_cost_cap_usd=0)
@@ -111,8 +136,9 @@ def test_cost_cap_blocks_the_call(make_session) -> None:
     assert fake.requests == []
 
 
-def _row(cost: Decimal, created_at: datetime) -> LlmCall:
+def _row(cost: Decimal, created_at: datetime, user_id: uuid.UUID | None = None) -> LlmCall:
     return LlmCall(
+        user_id=user_id,
         route="seed",
         model=TEST_MODEL,
         cost_usd=cost,

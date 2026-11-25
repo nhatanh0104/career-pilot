@@ -193,8 +193,10 @@ def test_invalid_citations_are_dropped_flagged_and_downgraded(
         _answer(
             ("R1", "strong", [f"C{other_users_chunk}"]),
             ("R2", "partial", ["not-a-label"]),
-            # R3-R8 missing: not assessed.
+            # R3-R8 missing: retried once ...
         ),
+        # ... and skipped again (an unknown label only): not assessed.
+        _answer(("R99", "none", [])),
     )
 
     body = api.post(f"/jobs/{job_id}/analyze").json()
@@ -340,7 +342,7 @@ def test_removed_source_is_flagged(engine: Engine, db: Session, user_id: uuid.UU
     def cite_first_shown(request: dict) -> dict:
         return _answer(("R1", "strong", [f"C{shown_chunk_ids(request)[0]}"]))
 
-    api, _ = _api(engine, user_id, cite_first_shown)
+    api, _ = _api(engine, user_id, cite_first_shown, _answer(("R99", "none", [])))
     body = api.post(f"/jobs/{job_id}/analyze").json()
     cited = body["matches"][0]["evidence"][0]
     # Deleting (or replacing) a document removes its chunks; the analysis keeps the ids.
@@ -351,6 +353,60 @@ def test_removed_source_is_flagged(engine: Engine, db: Session, user_id: uuid.UU
     assert match["level"] == "strong"
     assert match["evidence"] == []
     assert match["flags"] == ["source_removed"]
+
+
+def test_skipped_requirements_are_retried_once(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    _profile(engine, user_id)
+    job_id = _job(db, user_id)
+
+    def cite_first_shown(*labels: str):
+        def answer(request: dict) -> dict:
+            chunk = f"C{shown_chunk_ids(request)[0]}"
+            return _answer(*((label, "strong", [chunk]) for label in labels))
+
+        return answer
+
+    api, client = _api(
+        engine,
+        user_id,
+        cite_first_shown("R1", "R2", "R3"),
+        cite_first_shown("R4", "R5", "R6", "R7", "R8"),
+    )
+    body = api.post(f"/jobs/{job_id}/analyze").json()
+
+    assert [m["level"] for m in body["matches"]] == ["strong"] * 8
+    assert all(m["flags"] == [] for m in body["matches"])
+    assert body["overall_score"] == 100
+    # The retry lists only the skipped requirements, under their original labels.
+    retry_user = client.requests[1]["messages"][0]["content"][0]["text"]
+    assert "R4 [must]" in retry_user and "R8 [nice]" in retry_user
+    assert "R1 [must]" not in retry_user
+    calls = db.scalars(select(LlmCall).where(LlmCall.user_id == user_id)).all()
+    assert len(calls) == 2
+    stored = db.get(FitAnalysis, body["id"])
+    assert stored is not None
+    assert stored.cost_usd == sum(c.cost_usd for c in calls)
+
+
+def test_a_failed_retry_keeps_the_first_answer(
+    engine: Engine, db: Session, user_id: uuid.UUID
+) -> None:
+    _profile(engine, user_id)
+    job_id = _job(db, user_id)
+
+    def cite_r1(request: dict) -> dict:
+        return _answer(("R1", "strong", [f"C{shown_chunk_ids(request)[0]}"]))
+
+    garbage = with_tool_input(match_response(), {"matches": "nope"})
+    api, _ = _api(engine, user_id, cite_r1, garbage, garbage)
+    response = api.post(f"/jobs/{job_id}/analyze")
+
+    assert response.status_code == 201
+    matches = response.json()["matches"]
+    assert matches[0]["level"] == "strong"
+    assert all(m["flags"] == ["not_assessed"] for m in matches[1:])
 
 
 def test_deleting_a_job_deletes_its_analyses(

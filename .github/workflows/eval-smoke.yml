@@ -1,0 +1,92 @@
+name: eval-smoke
+
+# Manual only: real model calls (~$0.01-0.05 a run), so never on push or PR.
+# 3 cases (persona_sam × jd01 good match, jd05 mismatch, jd10 real posting) through extraction,
+# fit and the cover letter + verifier with the production models from render.yaml. It catches
+# a broken route, prompt or model, not a quality change (`evals/run_all.py`, SMOKE_CHECKS).
+#
+# Secrets: EVAL_AWS_ACCESS_KEY_ID / EVAL_AWS_SECRET_ACCESS_KEY for a separate IAM user that
+# may only call bedrock:InvokeModel on the production models, and VOYAGE_API_KEY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: careerpilot
+          POSTGRES_PASSWORD: careerpilot
+          POSTGRES_DB: careerpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U careerpilot -d careerpilot"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://careerpilot:careerpilot@localhost:5432/careerpilot
+      AWS_ACCESS_KEY_ID: ${{ secrets.EVAL_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.EVAL_AWS_SECRET_ACCESS_KEY }}
+      VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+      PYTHONPATH: ..
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Use the production models
+        # One source of truth: the values Render deploys with.
+        run: |
+          for key in AWS_REGION MODEL_MAIN MODEL_JUDGE; do
+            value=$(yq ".services[0].envVars[] | select(.key == \"$key\") | .value" ../render.yaml)
+            test -n "$value" && test "$value" != "null" || { echo "$key missing in render.yaml"; exit 1; }
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: Run the smoke eval
+        run: uv run python -m evals.run_all --smoke
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          test -f ../evals/results/smoke_summary.json || exit 0
+          uv run python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open("../evals/results/smoke_summary.json"))
+          print(f"### eval-smoke · git {s['git_sha']} · data {s['data_version']}\n")
+          print("| check | result | value |\n|---|---|---|")
+          for name, c in s["checks"].items():
+              print(f"| {name} | {'✅' if c['met'] else '❌'} | `{c['value']}` |")
+          for name, e in s["evals"].items():
+              if e["status"] != "ok":
+                  print(f"| {name} | ❌ error | `{e['error'][:200]}` |")
+          print(f"\nCost: ${s['total_cost_usd']:.4f} · routes: `{s['routes']}`")
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-smoke-${{ github.run_id }}
+          path: evals/results/smoke_summary.json
+          if-no-files-found: ignore

@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { DimensionAverages } from "@/components/weakness/dimension-averages";
 import { SessionTrend } from "@/components/weakness/session-trend";
 import { TagChart } from "@/components/weakness/tag-chart";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -17,7 +17,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { errorText } from "@/lib/api/client";
 import { useWeaknesses } from "@/lib/api/queries";
 import {
   DEFAULT_RECENT_SESSIONS,
@@ -39,7 +38,7 @@ export function WeaknessDashboard() {
   const router = useRouter();
   const pathname = usePathname();
   const recent = parseRecentSessions(searchParams.get("sessions"));
-  const { data, error, isPending } = useWeaknesses(recent);
+  const { data, error, isPending, refetch } = useWeaknesses(recent);
 
   function setRecent(value: string) {
     const params = new URLSearchParams(searchParams);
@@ -52,9 +51,7 @@ export function WeaknessDashboard() {
   if (isPending) return <Skeleton className="h-64 w-full" />;
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={error} onRetry={() => void refetch()} />
     );
   }
 

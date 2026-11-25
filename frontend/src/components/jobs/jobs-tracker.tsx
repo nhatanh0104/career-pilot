@@ -4,12 +4,11 @@ import { KanbanIcon, TableIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { JobBoard } from "@/components/jobs/job-board";
 import { JobsTable } from "@/components/jobs-table";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { errorText } from "@/lib/api/client";
 import { useJobs } from "@/lib/api/queries";
 import {
   JOB_STATUSES,
@@ -29,7 +28,7 @@ type View = "table" | "board";
  * and Back/Forward and can be linked to. Filtering is client-side over the one cached list.
  */
 export function JobsTracker() {
-  const { data, error, isPending } = useJobs();
+  const { data, error, isPending, refetch } = useJobs();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -59,9 +58,7 @@ export function JobsTracker() {
   if (isPending) return <Skeleton className="h-32 w-full" />;
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={error} onRetry={() => void refetch()} />
     );
   }
   if (data.length === 0) {

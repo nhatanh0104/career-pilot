@@ -1,8 +1,9 @@
 """Bedrock Converse API backend (boto3). Works with every Bedrock text model.
 
 Structured output is one forced tool call: the tool's input schema is the output schema, and
-`toolChoice` names that tool. All shortlisted models (Nova 1/2, Claude Haiku 4.5) accept a
-named `toolChoice` (checked 2026-10-27).
+`toolChoice` names that tool. Nova 1/2, Claude Haiku 4.5 and Kimi accept a named `toolChoice`
+(checked 2026-10-27); models that don't run in a fallback mode (`app/llm/models.py`: the tool
+under `toolChoice: auto`, or JSON in text with the schema in the system prompt).
 
 Tool conversations (`complete_turn`) send the transcript as Converse messages. A forced turn
 lists only the forced tool: mid-conversation, Kimi K2.5 ignored a forced `toolChoice` while
@@ -12,7 +13,9 @@ was the only one. Bedrock accepts earlier `toolUse` blocks for tools no longer l
 inputs are validated in code instead.
 """
 
+import json
 import logging
+import re
 from functools import lru_cache
 from typing import Any
 
@@ -42,6 +45,7 @@ from app.llm.backend import (
     UserText,
 )
 from app.llm.errors import LLMAccessError, LLMRequestError, LLMUnavailable
+from app.llm.models import OutputMode, output_mode
 from app.llm.pricing import Usage, supports_caching
 
 logger = logging.getLogger(__name__)
@@ -96,8 +100,9 @@ class ConverseBackend:
         self._client = client
 
     def complete_structured(self, request: StructuredRequest) -> RawResult:
+        mode = output_mode(request.model)
         return parse_converse_response(
-            self._converse(build_converse_request(request)), request.tool_name
+            self._converse(build_converse_request(request, mode)), request.tool_name, mode
         )
 
     def complete_turn(self, request: ConversationRequest) -> TurnResult:
@@ -136,12 +141,33 @@ def _system_blocks(model: str, system: str, cacheable_prefix: str | None) -> lis
     return blocks
 
 
-def build_converse_request(request: StructuredRequest) -> dict[str, Any]:
-    return {
+def build_converse_request(
+    request: StructuredRequest, mode: OutputMode = "forced"
+) -> dict[str, Any]:
+    """The Converse kwargs for one structured call; `mode` is the model's output mode
+    (`app/llm/models.py`)."""
+    system = request.system
+    if mode == "auto":
+        system += (
+            f"\n\nAnswer only by calling the {request.tool_name} tool, once, with the whole "
+            "result. Do not answer in text."
+        )
+    elif mode == "json_text":
+        system += (
+            "\n\nAnswer with one JSON object and nothing else: no prose, no Markdown. It must "
+            "match this JSON schema:\n" + json.dumps(request.json_schema, ensure_ascii=False)
+        )
+    kwargs: dict[str, Any] = {
         "modelId": request.model,
-        "system": _system_blocks(request.model, request.system, request.cacheable_prefix),
+        "system": _system_blocks(request.model, system, request.cacheable_prefix),
         "messages": [{"role": "user", "content": [{"text": request.user}]}],
-        "toolConfig": {
+        "inferenceConfig": {
+            "maxTokens": request.max_tokens,
+            "temperature": request.temperature,
+        },
+    }
+    if mode != "json_text":
+        kwargs["toolConfig"] = {
             "tools": [
                 {
                     "toolSpec": {
@@ -151,13 +177,11 @@ def build_converse_request(request: StructuredRequest) -> dict[str, Any]:
                     }
                 }
             ],
-            "toolChoice": {"tool": {"name": request.tool_name}},
-        },
-        "inferenceConfig": {
-            "maxTokens": request.max_tokens,
-            "temperature": request.temperature,
-        },
-    }
+            "toolChoice": (
+                {"tool": {"name": request.tool_name}} if mode == "forced" else {"auto": {}}
+            ),
+        }
+    return kwargs
 
 
 def merge_tool_inputs(inputs: list[Any]) -> dict[str, Any] | None:
@@ -188,7 +212,9 @@ def merge_tool_inputs(inputs: list[Any]) -> dict[str, Any] | None:
     return merged
 
 
-def parse_converse_response(response: dict[str, Any], tool_name: str) -> RawResult:
+def parse_converse_response(
+    response: dict[str, Any], tool_name: str, mode: OutputMode = "forced"
+) -> RawResult:
     raw_stop = response.get("stopReason", "")
     content = response.get("output", {}).get("message", {}).get("content", [])
     tool_input = merge_tool_inputs(
@@ -198,12 +224,40 @@ def parse_converse_response(response: dict[str, Any], tool_name: str) -> RawResu
             if "toolUse" in block and block["toolUse"].get("name") == tool_name
         ]
     )
+    stop = STOP_REASONS.get(raw_stop, "other")
+    if tool_input is None and mode != "forced":
+        # Fallback modes may answer in text; reasoning blocks are never the answer.
+        tool_input = extract_json_object(
+            "\n".join(block["text"] for block in content if "text" in block)
+        )
+        if tool_input is not None and stop == "end_turn":
+            stop = "tool_use"
     return RawResult(
         tool_input=tool_input if isinstance(tool_input, dict) else None,
-        stop_reason=STOP_REASONS.get(raw_stop, "other"),
+        stop_reason=stop,
         raw_stop_reason=raw_stop,
         usage=_usage(response),
     )
+
+
+_FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
+
+
+def extract_json_object(text: str) -> dict[str, Any] | None:
+    """The JSON object in a text answer: a fenced block if there is one, else the span from
+    the first `{` to the last `}`. None when nothing parses as an object."""
+    candidates = [m.group(1) for m in _FENCE.finditer(text)]
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end > start:
+        candidates.append(text[start : end + 1])
+    for candidate in candidates:
+        try:
+            value = json.loads(candidate.strip())
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
 
 
 def _converse_message(message: Message) -> dict[str, Any]:

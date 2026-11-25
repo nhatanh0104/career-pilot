@@ -108,6 +108,10 @@ def apply_verdicts(claims: list[ValidatedClaim], output: ClaimVerdicts) -> list[
       keeps the first verdict; unknown labels are dropped.
     - A claim with no valid citation can't be `supported`/`partial`, whatever the verifier
       said: it becomes `unsupported` + `uncited`. It can still be `no_claim`.
+    - An uncited `no_claim` the writer tied to a requirement keeps its verdict but is flagged
+      `uncited_no_claim`: the writer meant it as evidence for the requirement, so the UI shows
+      it as unchecked. (Turning these into `unsupported` would catch c11 but also flag c07, an
+      honest opener, on the 30 gold claims; docs/DECISIONS.md, D18.)
     """
     by_label = {claim_label(i): claim for i, claim in enumerate(claims)}
     seen: set[str] = set()
@@ -124,6 +128,12 @@ def apply_verdicts(claims: list[ValidatedClaim], output: ClaimVerdicts) -> list[
             claim.flags.append("uncited")
             claim.verdict = "unsupported"
             claim.reason = f"No valid evidence was cited, so this can't be checked. {entry.reason}"
+        elif (
+            entry.verdict == "no_claim"
+            and not claim.evidence_chunk_ids
+            and claim.requirement_id is not None
+        ):
+            claim.flags.append("uncited_no_claim")
 
     for label, claim in by_label.items():
         if label not in seen:

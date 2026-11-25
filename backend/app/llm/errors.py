@@ -22,6 +22,12 @@ class CostCapExceeded(LLMError):
     kind = "cost_cap"
 
 
+class UserCostCapExceeded(CostCapExceeded):
+    """This user's spend today reached USER_DAILY_COST_CAP_USD; no call was made."""
+
+    kind = "user_cost_cap"
+
+
 class LLMUnavailable(LLMError):
     """Throttling, 5xx or timeout. Retryable; raised to the caller once retries run out."""
 

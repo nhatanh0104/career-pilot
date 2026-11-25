@@ -3,8 +3,8 @@
 import { RefreshCwIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
 
+import { ErrorAlert } from "@/components/error-alert";
 import { ConfirmDelete } from "@/components/confirm-delete";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,16 +21,14 @@ import { useDeleteDocument, useDocuments, useEmbedDocument } from "@/lib/api/que
 import { formatDateTime } from "@/lib/format";
 
 export function DocumentsTable() {
-  const { data, error, isPending } = useDocuments();
+  const { data, error, isPending, refetch } = useDocuments();
   const deleteDocument = useDeleteDocument();
   const embedDocument = useEmbedDocument();
 
   if (isPending) return <Skeleton className="h-32 w-full" />;
   if (error) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription>{errorText(error)}</AlertDescription>
-      </Alert>
+      <ErrorAlert error={error} onRetry={() => void refetch()} />
     );
   }
   if (data.length === 0) {

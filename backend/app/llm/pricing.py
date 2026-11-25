@@ -53,10 +53,26 @@ PRICES: dict[str, ModelPrice] = {
     "us.anthropic.claude-haiku-4-5-20251001-v1:0": _price("1.10", "5.50", "0.11", "1.375"),
     "global.anthropic.claude-haiku-4-5-20251001-v1:0": _price("1.00", "5.00", "0.10", "1.25"),
     # Moonshot on Bedrock (us-east-1 price list, checked 2026-10-28; no prompt caching listed).
-    # The only third-party models probed that honour a forced named toolChoice; DeepSeek, Qwen3
-    # and MiniMax ignore or reject it, so they can't run behind `ConverseBackend`.
     "moonshot.kimi-k2-thinking": _price("0.60", "2.50"),
     "moonshotai.kimi-k2.5": _price("0.60", "3.00"),
+    # Other third-party models (public price list, us-east-1, checked 2026-11-25; none list
+    # prompt caching). Invocable through Converse per `scripts/probe_models.py`; the ones that
+    # can't take a forced tool run in a fallback mode (`app/llm/models.py`).
+    "us.deepseek.r1-v1:0": _price("1.35", "5.40"),
+    "deepseek.v3.2": _price("0.62", "1.85"),
+    "qwen.qwen3-vl-235b-a22b": _price("0.53", "2.66"),
+    "qwen.qwen3-next-80b-a3b": _price("0.14", "1.20"),
+    "qwen.qwen3-32b-v1:0": _price("0.15", "0.60"),
+    "qwen.qwen3-coder-next": _price("0.50", "1.20"),
+    "minimax.minimax-m2": _price("0.30", "1.20"),
+    "minimax.minimax-m2.1": _price("0.30", "1.20"),
+    "minimax.minimax-m2.5": _price("0.30", "1.20"),
+    "zai.glm-4.7": _price("0.60", "2.20"),
+    "zai.glm-4.7-flash": _price("0.07", "0.40"),
+    "zai.glm-5": _price("1.00", "3.20"),
+    "openai.gpt-oss-120b-1:0": _price("0.15", "0.60"),
+    "mistral.mistral-large-3-675b-instruct": _price("0.50", "1.50"),
+    "mistral.magistral-small-2509": _price("0.50", "1.50"),
 }
 
 

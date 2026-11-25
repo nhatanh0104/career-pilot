@@ -11,8 +11,15 @@ from app.db import get_db
 from app.deps import get_current_user_id
 from app.embeddings.voyage import Embedder, EmbeddingError, get_embedder
 from app.ingestion.parsers import ParseError, UnsupportedFileType
-from app.ingestion.service import embed_document, ingest_document, list_documents
+from app.ingestion.service import (
+    IngestLimits,
+    TooManyDocuments,
+    embed_document,
+    ingest_document,
+    list_documents,
+)
 from app.models import Document
+from app.ratelimit import UPLOAD_LIMIT
 from app.schemas.documents import DocumentKind, DocumentOut, UploadResult
 
 logger = logging.getLogger(__name__)
@@ -26,6 +33,7 @@ UserId = Annotated[uuid.UUID, Depends(get_current_user_id)]
 @router.post(
     "",
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(UPLOAD_LIMIT)],
     responses={200: {"description": "Identical content was already stored; nothing changed."}},
 )
 def upload_document(
@@ -46,7 +54,21 @@ def upload_document(
         )
 
     try:
-        result = ingest_document(session, user_id, kind, file.filename or "upload", data, embedder)
+        result = ingest_document(
+            session,
+            user_id,
+            kind,
+            file.filename or "upload",
+            data,
+            embedder,
+            limits=IngestLimits(
+                max_chars=settings.max_document_chars,
+                max_chunks=settings.max_chunks_per_document,
+                max_documents=settings.max_documents_per_user,
+            ),
+        )
+    except TooManyDocuments as exc:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
     except UnsupportedFileType as exc:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, str(exc)) from exc
     except ParseError as exc:
@@ -62,7 +84,7 @@ def get_documents(session: DbSession, user_id: UserId) -> list[DocumentOut]:
     return list_documents(session, user_id)
 
 
-@router.post("/{document_id}/embed")
+@router.post("/{document_id}/embed", dependencies=[Depends(UPLOAD_LIMIT)])
 def retry_embedding(
     document_id: int,
     session: DbSession,

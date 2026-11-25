@@ -15,7 +15,9 @@ from sqlalchemy import exists, select
 from sqlalchemy.orm import Session
 
 from app.embeddings.voyage import Embedder
-from app.llm import LLM, Parsed
+from app.llm import LLM, LLMError, Parsed
+from app.llm.client import Prompt
+from app.llm.pricing import Usage
 from app.llm.prompts import match_requirements as prompt
 from app.models import Chunk, FitAnalysis, Job, Requirement, RequirementMatch
 from app.pipelines.citations import collect_evidence, validate_citations
@@ -69,6 +71,7 @@ def validate_matches(
     output: FitMatchOutput,
     requirement_ids: Sequence[int],
     shown_chunk_ids: set[int] | frozenset[int],
+    labels: Sequence[str] | None = None,
 ) -> list[ValidatedMatch]:
     """Enforce the citation rules on the model output; one match per requirement, in order.
 
@@ -79,8 +82,12 @@ def validate_matches(
       `uncited_<level>`: a match nobody can check isn't presented as one.
     - A requirement the model skipped becomes `none` + `not_assessed`; a repeated one keeps
       the first entry + `duplicate`; entries for unknown labels are dropped.
+
+    `labels` are the requirements' prompt labels (default R1..Rn; a retry of skipped
+    requirements keeps their labels from the full list).
     """
-    by_label = {requirement_label(i): req_id for i, req_id in enumerate(requirement_ids)}
+    labels = labels or [requirement_label(i) for i in range(len(requirement_ids))]
+    by_label = dict(zip(labels, requirement_ids, strict=True))
     validated: dict[int, ValidatedMatch] = {}
 
     for entry in output.matches:
@@ -124,6 +131,27 @@ def score(matches: Sequence[ValidatedMatch], priorities: Mapping[int, str]) -> i
     return round(100 * earned / total)
 
 
+def combine_parsed(
+    first: Parsed[FitMatchOutput], retry: Parsed[FitMatchOutput]
+) -> Parsed[FitMatchOutput]:
+    """One record of both match calls: matches concatenated, usage and cost added up."""
+    a, b = first.usage, retry.usage
+    return Parsed(
+        # Not re-validated: the two lists can together exceed the per-call maximum.
+        value=FitMatchOutput.model_construct(matches=[*first.value.matches, *retry.value.matches]),
+        model=first.model,
+        usage=Usage(
+            input_tokens=a.input_tokens + b.input_tokens,
+            output_tokens=a.output_tokens + b.output_tokens,
+            cache_read_tokens=a.cache_read_tokens + b.cache_read_tokens,
+            cache_write_tokens=a.cache_write_tokens + b.cache_write_tokens,
+        ),
+        cost_usd=first.cost_usd + retry.cost_usd,
+        latency_ms=first.latency_ms + retry.latency_ms,
+        attempts=first.attempts + retry.attempts,
+    )
+
+
 def analyze_job(
     session: Session,
     llm: LLM,
@@ -153,26 +181,48 @@ def analyze_job(
         for r, hits in zip(requirements, hits_per_req, strict=True)
     }
     evidence = collect_evidence(hits_per_req)
-    built = prompt.build(
-        [
-            prompt.RequirementInput(requirement_label(i), r.priority, r.text, candidates[r.id])
-            for i, r in enumerate(requirements)
-        ],
-        list(evidence.values()),
-        hints=hints,
-    )
+    inputs = [
+        prompt.RequirementInput(requirement_label(i), r.priority, r.text, candidates[r.id])
+        for i, r in enumerate(requirements)
+    ]
+    built = prompt.build(inputs, list(evidence.values()), hints=hints)
 
-    parsed = llm.parse(
-        FitMatchOutput,
-        route=ROUTE,
-        prompt=built,
-        user_id=user_id,
-        model=model,
-        max_tokens=MAX_OUTPUT_TOKENS,
-    )
+    def match(prompt_: Prompt) -> Parsed[FitMatchOutput]:
+        return llm.parse(
+            FitMatchOutput,
+            route=ROUTE,
+            prompt=prompt_,
+            user_id=user_id,
+            model=model,
+            max_tokens=MAX_OUTPUT_TOKENS,
+        )
 
+    parsed = match(built)
     shown = frozenset(evidence)
     matches = validate_matches(parsed.value, [r.id for r in requirements], shown)
+
+    # A run that skips requirements would score them as gaps (D17: jd10 67 → 33). Ask once
+    # more for just those, under their original labels; the evidence prefix is unchanged, so
+    # it's a cache hit where the model caches. If that fails too, they stay `not_assessed`.
+    skipped = [i for i, m in enumerate(matches) if "not_assessed" in m.flags]
+    if skipped:
+        logger.info("%s: job %s retrying %d skipped requirements", ROUTE, job.id, len(skipped))
+        try:
+            retry = match(
+                prompt.build([inputs[i] for i in skipped], list(evidence.values()), hints=hints)
+            )
+        except LLMError as exc:
+            logger.warning("%s: retry of skipped requirements failed: %s", ROUTE, exc)
+        else:
+            redone = validate_matches(
+                retry.value,
+                [requirements[i].id for i in skipped],
+                shown,
+                labels=[inputs[i].label for i in skipped],
+            )
+            for i, m in zip(skipped, redone, strict=True):
+                matches[i] = m
+            parsed = combine_parsed(parsed, retry)
     flag_counts = Counter(f.split(":", 1)[0] for m in matches for f in m.flags)
     if flag_counts:
         logger.info("%s: job %s validator flags %s", ROUTE, job.id, dict(flag_counts))

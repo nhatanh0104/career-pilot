@@ -2,6 +2,7 @@
 
     cd backend && PYTHONPATH=.. uv run python -m evals.run_all [--only fit grounding] [--runs 3]
     cd backend && PYTHONPATH=.. uv run python -m evals.run_all --fake   # offline dry run
+    cd backend && PYTHONPATH=.. uv run python -m evals.run_all --smoke  # 3 cases, CI eval-smoke
 
 Each eval runs through its own module's `run()` (same code as `make eval-<name>`) with the
 routes from settings: extraction/fit/generation on MODEL_MAIN (the verifier on MODEL_JUDGE),
@@ -12,6 +13,10 @@ Reports go to `results/data_<version>/` under the per-eval scripts' default name
 `summary.json` (headline metrics, targets, cost, models, prompt versions per eval). A failing
 eval is recorded and the rest still run; the exit code is 1 if any failed. `--fake` uses fake
 LLMs and embeddings and writes nothing.
+
+`--smoke` runs 3 cases (SMOKE_JDS with persona_sam, one run each) through extraction, fit and
+the cover letter + verifier, checks SMOKE_CHECKS (loose floors: it catches a broken route or
+prompt, not a quality change) and writes only `results/smoke_summary.json` (gitignored).
 """
 
 import argparse
@@ -33,6 +38,64 @@ TARGETS: dict[str, dict[str, tuple[str, float]]] = {
     "fit": {"macro_f1": (">=", 0.80), "gap_recall": (">=", 0.85)},
     "coach": {"pairwise_accuracy": (">=", 0.9)},
 }
+
+
+# A good match, a clear mismatch and a real posting.
+SMOKE_JDS = ["jd01", "jd05", "jd10"]
+SMOKE_PROFILES = ["persona_sam"]
+
+
+def _smoke_evals(routes: dict[str, str], fake: bool) -> dict[str, tuple[str, Callable]]:
+    return {
+        "extraction": (
+            "",
+            lambda: extraction.run([routes["main"]], SMOKE_JDS, 1, extraction.THRESHOLD, fake),
+        ),
+        "fit": ("", lambda: fit.run([routes["main"]], SMOKE_JDS, SMOKE_PROFILES, 1, fake)),
+        "generation": (
+            "",
+            lambda: generation.run(
+                [routes["main"]],
+                routes["judge"],
+                ("cover_letter",),
+                SMOKE_JDS,
+                SMOKE_PROFILES,
+                1,
+                fake,
+            ),
+        ),
+    }
+
+
+def smoke_checks(reports: dict[str, dict]) -> dict[str, dict[str, Any]]:
+    """name → {value, met}. Every call must produce valid output; the mismatched JD must score
+    below the good match; fit accuracy must clear a floor far below the measured 0.7-0.8."""
+    checks: dict[str, dict[str, Any]] = {}
+
+    def check(name: str, value: Any, met: bool) -> None:
+        checks[name] = {"value": value, "met": bool(met)}
+
+    for name, key in (("extraction", "schema_valid"), ("fit", "schema_valid")):
+        if name in reports:
+            for model, r in reports[name]["results"].items():
+                check(f"{name} {model} {key} == 1", r.get(key), r.get(key) == 1)
+    if "generation" in reports:
+        for model, per_kind in reports["generation"]["results"].items():
+            for kind, r in per_kind.items():
+                check(f"generation {model} {kind} ok_rate == 1", r["ok_rate"], r["ok_rate"] == 1)
+    if "fit" in reports:
+        for model, r in reports["fit"]["results"].items():
+            check(f"fit {model} accuracy >= 0.5", r["accuracy"], (r["accuracy"] or 0) >= 0.5)
+        scores = {
+            c["jd_id"]: c.get("score") for c in reports["fit"]["per_call"] if c["status"] == "ok"
+        }
+        good, bad = scores.get("jd01"), scores.get("jd05")
+        check(
+            "fit score jd05 < jd01",
+            {"jd01": good, "jd05": bad},
+            good is not None and bad is not None and bad < good,
+        )
+    return checks
 
 
 def _routes(fake: bool) -> dict[str, str]:
@@ -80,12 +143,17 @@ def main() -> None:
     parser.add_argument("--skip", nargs="+", choices=names, default=[])
     parser.add_argument("--runs", type=int, default=1, help="runs per case for the LLM evals")
     parser.add_argument("--fake", action="store_true", help="offline dry run, writes nothing")
+    parser.add_argument(
+        "--smoke", action="store_true", help="3 cases, pass/fail checks (CI eval-smoke)"
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING)
 
     routes = _routes(args.fake)
     if not routes["main"]:
         parser.error("set MODEL_MAIN (and the other routes) in backend/.env, or pass --fake")
+    if args.smoke:
+        return smoke(routes, args.fake)
     selected = [n for n in (args.only or names) if n not in args.skip]
     evals = _evals(routes, args.runs, args.fake)
 
@@ -127,6 +195,52 @@ def main() -> None:
     else:
         print("\n--fake: dry run, nothing written.")
     if any(e["status"] != "ok" for e in summary["evals"].values()):
+        raise SystemExit(1)
+
+
+def smoke(routes: dict[str, str], fake: bool) -> None:
+    summary: dict[str, Any] = {
+        "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "git_sha": git_sha(),
+        "data_hash": data_hash(),
+        "data_version": DATA_VERSION,
+        "routes": routes,
+        "cases": [f"{p}/{jd}" for p in SMOKE_PROFILES for jd in SMOKE_JDS],
+        "fake": fake,
+        "evals": {},
+    }
+    reports: dict[str, dict] = {}
+    for name, (_, thunk) in _smoke_evals(routes, fake).items():
+        print(f"\n=== smoke: {name}")
+        try:
+            reports[name] = thunk()
+        except KeyboardInterrupt:
+            raise
+        except BaseException as exc:
+            traceback.print_exc()
+            summary["evals"][name] = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
+            continue
+        summary["evals"][name] = {"status": "ok", **_headline(name, reports[name])}
+    summary["checks"] = smoke_checks(reports)
+    cost = sum(
+        float(m.get("total_cost_usd") or 0)
+        for e in summary["evals"].values()
+        for m in e.get("metrics", {}).values()
+    )
+    summary["total_cost_usd"] = round(cost, 6)
+
+    print_summary(summary | {"runs": 1})
+    print("\nsmoke checks:")
+    for label, c in summary["checks"].items():
+        print(f"  {'PASS' if c['met'] else 'FAIL'} {label} ({c['value']})")
+    print(f"  cost ${summary['total_cost_usd']:.4f}")
+    path = results_path("smoke_summary.json").parent.parent / "smoke_summary.json"
+    path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+    print(f"\nWrote {path}")
+    failed = any(e["status"] != "ok" for e in summary["evals"].values()) or not all(
+        c["met"] for c in summary["checks"].values()
+    )
+    if failed:
         raise SystemExit(1)
 
 

@@ -7,6 +7,7 @@ from app.llm import (
     LLMNotConfigured,
     LLMRefusal,
     LLMUnavailable,
+    UserCostCapExceeded,
 )
 
 # User-facing messages only: details (AWS codes, validation errors) stay in logs/`llm_calls`.
@@ -22,6 +23,11 @@ _RESPONSES: list[tuple[type[LLMError], int, str]] = [
         LLMUnavailable,
         status.HTTP_503_SERVICE_UNAVAILABLE,
         "The AI model is busy or unreachable. Try again in a minute.",
+    ),
+    (
+        UserCostCapExceeded,
+        status.HTTP_429_TOO_MANY_REQUESTS,
+        "You've reached today's AI usage limit for your account. It resets at 00:00 UTC.",
     ),
     (
         CostCapExceeded,

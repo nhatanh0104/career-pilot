@@ -12,7 +12,7 @@ from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.llm.errors import CostCapExceeded
+from app.llm.errors import CostCapExceeded, UserCostCapExceeded
 from app.llm.pricing import Usage
 from app.models import LlmCall
 
@@ -53,18 +53,37 @@ def record_call(
         session.commit()
 
 
-def spent_today(session: Session, now: datetime | None = None) -> Decimal:
-    """Spend since 00:00 UTC across all users (the cap protects the AWS bill, not a user)."""
+def spent_today(
+    session: Session, now: datetime | None = None, user_id: uuid.UUID | None = None
+) -> Decimal:
+    """Spend since 00:00 UTC, across all users (the global cap protects the AWS bill) or for
+    one user (so one account can't use up everyone's budget)."""
     now = now or datetime.now(UTC)
     start = now.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-    total = session.scalar(
-        select(func.coalesce(func.sum(LlmCall.cost_usd), 0)).where(LlmCall.created_at >= start)
-    )
-    return Decimal(total)
+    query = select(func.coalesce(func.sum(LlmCall.cost_usd), 0)).where(LlmCall.created_at >= start)
+    if user_id is not None:
+        query = query.where(LlmCall.user_id == user_id)
+    return Decimal(session.scalar(query))
 
 
-def check_cost_cap(session_factory: SessionFactory, cap_usd: float) -> None:
+def check_cost_cap(
+    session_factory: SessionFactory,
+    cap_usd: float,
+    user_id: uuid.UUID | None = None,
+    user_cap_usd: float | None = None,
+) -> None:
+    """Raise before a call when today's spend reached the global cap, or this user's.
+    Calls without a user (evals, scripts) only count against the global cap."""
     with session_factory() as session:
         spent = spent_today(session)
+        user_spent = (
+            spent_today(session, user_id=user_id)
+            if user_id is not None and user_cap_usd is not None
+            else None
+        )
     if spent >= Decimal(str(cap_usd)):
         raise CostCapExceeded(f"Daily LLM cost cap reached (${spent} of ${cap_usd}).")
+    if user_spent is not None and user_spent >= Decimal(str(user_cap_usd)):
+        raise UserCostCapExceeded(
+            f"Daily per-user LLM cost cap reached (${user_spent} of ${user_cap_usd})."
+        )

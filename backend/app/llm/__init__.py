@@ -13,6 +13,7 @@ from app.llm.errors import (
     LLMSchemaError,
     LLMTruncated,
     LLMUnavailable,
+    UserCostCapExceeded,
 )
 from app.llm.tools import Tool, ToolError, ToolExecutor, ToolOutput, ToolRun, ToolStep
 
@@ -36,6 +37,7 @@ __all__ = [
     "ToolOutput",
     "ToolRun",
     "ToolStep",
+    "UserCostCapExceeded",
     "build_llm",
     "get_llm",
 ]

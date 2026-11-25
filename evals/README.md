@@ -348,7 +348,87 @@ Set 2026-11-17, before any ablation run. Reported as measured, including misses.
 | E. reranker | Cut (PLAN §7, first on the cut list); not run. |
 | Failure-mode fixes | Judge: the v1 judge targets (false pass ≤ 0.10, binary κ ≥ 0.6). Others: the metric the fix targets improves, nothing else drops by more than 0.05. |
 
+### D18 judge model comparison targets
+
+Set 2026-11-25, before the run. 21 models invocable through Converse in us-east-1
+(`scripts/probe_models.py` → `results/data_v1/model_probe.json`), including DeepSeek, Qwen3,
+MiniMax, GLM and Kimi; Nova Lite (production) and Haiku 4.5 are references. Prompt
+`verify_claims.v1` (v2/v3 were written after reading these 30 labels), `--runs 3`.
+
+| Step | Rule |
+|---|---|
+| Eligible | Every call ends with a valid result (no `schema_error`/`loop`/`unavailable` failures over 3 runs), p95 latency ≤ 10 s per letter, mean cost ≤ $0.005 per letter. |
+| Better than production | False-pass rate **and** binary κ both better than Nova Lite's in the same run by more than the model's own run-to-run spread (max − min over the 3 runs). |
+| Pick | Among eligible models better than production, the lowest false-pass rate; ties (within 0.02) go to the cheaper one. None → Nova Lite stays. |
+| Targets | Reported for the pick (false pass ≤ 0.10, binary κ ≥ 0.6, binary agreement ≥ 0.85), not required for adoption: this is a "better than now" decision, unlike D17's F rule. |
+
 ## Results log
+
+### D18 judge model comparison (`grounding_v1_models_d18.json`, 2026-11-25)
+
+21 judges on the 30 frozen claims, prompt `verify_claims.v1`, 3 runs each (45 calls), rule
+set beforehand (above). FP = false pass (human flags it, judge says supported), κb =
+binary κ, ± = max − min over the 3 runs.
+
+| Judge | FP ± | κb ± | binary agr. | false flag | fails | p95 | $/letter | eligible | > Nova Lite |
+|---|---|---|---|---|---|---|---|---|---|
+| Kimi K2 Thinking | 0.07 ±0.02 | 0.66 ±0.24 | 0.83 | 0.27 | 4/45 | 31.9 s | 0.0043 | no | – |
+| gpt-oss-120b | 0.10 ±0.12 | 0.75 ±0.27 | 0.88 | 0.14 | 0 | 3.9 s | 0.0003 | yes | no (κ +0.25 < spread 0.27) |
+| **MiniMax M2.1** | **0.15 ±0.06** | **0.71 ±0.20** | **0.86** | 0.14 | 0 | 9.0 s | 0.0009 | yes | **yes → pick** |
+| GLM 5 | 0.17 ±0.06 | 0.65 ±0.07 | 0.82 | 0.05 | 0 | 4.2 s | 0.0012 | yes | yes |
+| MiniMax M2.5 | 0.17 ±0.06 | 0.58 ±0.06 | 0.79 | 0.17 | 0 | 14.2 s | 0.0009 | no (p95) | yes |
+| MiniMax M2 | 0.18 ±0.03 | 0.62 ±0.79 | 0.81 | 0.14 | 10/45 | 116 s | 0.0007 | no | – |
+| GLM 4.7 | 0.19 ±0.00 | 0.63 ±0.07 | 0.81 | 0.05 | 0 | 3.7 s | 0.0007 | yes | yes |
+| DeepSeek V3.2 | 0.23 ±0.06 | 0.63 ±0.06 | 0.81 | 0.00 | 0 | 4.9 s | 0.0008 | yes | yes |
+| Haiku 4.5 | 0.25 ±0.00 | 0.61 ±0.00 | 0.80 | 0.00 | 0 | 5.2 s | 0.0022 | yes | yes |
+| Mistral Large 3 | 0.25 ±0.00 | 0.47 ±0.00 | 0.73 | 0.14 | 0 | 3.0 s | 0.0006 | yes | no |
+| GLM 4.7 Flash | 0.27 ±0.06 | 0.23 ±0.13 | 0.60 | 0.05 | 0 | 2.9 s | 0.0001 | yes | no |
+| Qwen3 VL 235B | 0.31 ±0.00 | 0.55 ±0.00 | 0.77 | 0.00 | 0 | 4.0 s | 0.0007 | yes | yes |
+| Magistral Small (json_text) | 0.31 ±0.00 | 0.55 ±0.00 | 0.77 | 0.00 | 0 | 3.7 s | 0.0006 | yes | yes |
+| Kimi K2.5 | 0.31 ±0.00 | 0.48 ±0.00 | 0.73 | 0.00 | 0 | 3.3 s | 0.0007 | yes | no |
+| Qwen3 32B | 0.33 ±0.06 | 0.52 ±0.06 | 0.76 | 0.00 | 0 | 1.5 s | 0.0002 | yes | no |
+| **Nova Lite (production)** | 0.38 ±0.00 | 0.50 ±0.07 | 0.74 | 0.12 | 0 | 1.5 s | 0.0001 | yes | – |
+| Qwen3 Coder Next | 0.38 ±0.00 | 0.44 ±0.14 | 0.71 | 0.05 | 0 | 7.6 s | 0.0006 | yes | no |
+| Nova Pro | 0.38 ±0.00 | 0.55 ±0.00 | 0.77 | 0.00 | 0 | 2.4 s | 0.0012 | yes | no |
+| Qwen3 Next 80B | 0.40 ±0.06 | 0.46 ±0.06 | 0.72 | 0.00 | 0 | 5.5 s | 0.0003 | yes | no |
+| DeepSeek R1 (json_text) | 0.43 ±0.35 | 0.26 ±0.58 | 0.65 | 0.18 | 29/45 | 6.9 s | 0.0012 | no (throttled) | – |
+| Nova 2 Lite | 0.44 ±0.00 | 0.18 ±0.00 | 0.57 | 0.00 | 0 | 2.8 s | 0.0008 | yes | no |
+
+**On this table the rule picks MiniMax M2.1** (binary agreement 0.86 meets that target;
+κ 0.71 ≥ 0.6; false pass 0.15 misses ≤ 0.10). The best mean numbers are gpt-oss-120b's (all
+three targets on average), but its runs ranged 0.06–0.19 false pass and 0.60–0.87 κ, and
+the rule requires the gain over Nova Lite to exceed the model's own spread: it missed by
+0.02 on κ. That is the rule working as written; reported, not overridden.
+
+**End-to-end check → GLM 4.7.** The grounding eval sends 2–3 sampled claims per call, so its
+latency understates a real letter. `make eval-generation --verifier <model> --runs 3` on all
+15 JDs (`generation_v1_verify_<model>.json`), verifier latency per document:
+
+| Verifier | cover letter p50 / p95 | résumé p50 / p95 | letter end to end p50 / p95 | $/letter (writer + verifier) | shown unsupported | partial |
+|---|---|---|---|---|---|---|
+| Nova Lite | 2.0 / 3.3 s | 1.9 / 3.4 s | 5.8 / 8.3 s | 0.0004 | 0.45 | 0.06 |
+| MiniMax M2.1 | 8.9 / **13.7 s** | 8.8 / **15.1 s** | 14.0 / 18.7 s | 0.0021 | 0.19 | 0.16 |
+| GLM 5 | 4.3 / **10.4 s** | 4.1 / **13.9 s** | 8.2 / 16.6 s | 0.0031 | 0.23 | 0.25 |
+| **GLM 4.7** | 4.4 / 5.7 s | 4.1 / 8.2 s | 8.7 / 12.3 s | 0.0022 | 0.23 | 0.26 |
+
+On real letters M2.1 and GLM 5 break the "p95 ≤ 10 s per letter" eligibility limit, so the
+rule moves to the next lowest false pass among eligible, better-than-production judges:
+GLM 4.7 (0.19, κ 0.63, 0 failures; 0.021 behind GLM 5, outside the 0.02 tie window).
+Applying the latency limit to the real workload instead of the eval proxy is a reading of
+the rule made after seeing the numbers; under the literal reading (grounding-run latency)
+the pick would be M2.1. GLM 4.7 is ahead of Nova Lite on both measures by far more than
+its spread (false pass 0.19 vs 0.38, κ 0.63 vs 0.50, spreads 0.00 / 0.07). The verdict mix
+moves from "unsupported" to "partial" (cover letters 0.45/0.06 → 0.23/0.26); these runs
+have no human labels, so that shift is only judged through the 30-claim calibration above.
+
+Notes. Nova Lite's numbers here (FP 0.38, κ 0.50) differ slightly from D17's (0.35, 0.52):
+run-to-run noise, same prompt. Haiku's first run hit the new per-user daily cost cap
+($0.25) partway (evals now use `common.eval_settings`, without that cap); the row is a solo
+rerun. DeepSeek R1 was throttled into retry exhaustion both in a group and alone. A first full
+run was killed after 7 models by an eval DB collision (another eval dropped the shared
+`<db>_eval`; fixed: `<db>_eval_<pid>`). The calls in the kept results cost $0.86, plus the
+lost and cap-blocked runs.
+
 
 ### D17 baseline: every eval on data v1 (`run_all --runs 3`)
 
