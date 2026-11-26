@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MIN_PASSWORD_LENGTH, authErrorText } from "@/lib/auth";
+import { resetOnHide } from "@/lib/forms";
 import { getSupabase } from "@/lib/supabase/client";
 
 /** Sets a new password for the signed-in user (after a reset link, or from the account
@@ -53,7 +54,7 @@ export function NewPasswordForm({
   return (
     <form
       onSubmit={onSubmit}
-      ref={(form) => () => form?.reset()}
+      ref={resetOnHide}
       className="flex flex-col gap-4"
     >
       <div className="flex flex-col gap-2">

@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { HOME_PATH, authErrorText, authRedirect } from "@/lib/auth";
+import { resetOnHide } from "@/lib/forms";
 import { getSupabase } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -94,7 +95,7 @@ export default function LoginPage() {
         <form
           onSubmit={onSubmit}
           // Clears the inputs when the page is hidden (see the effect above).
-          ref={(form) => () => form?.reset()}
+          ref={resetOnHide}
           className="flex flex-col gap-4"
         >
           <div className="flex flex-col gap-2">
