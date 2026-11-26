@@ -28,6 +28,12 @@ class UserCostCapExceeded(CostCapExceeded):
     kind = "user_cost_cap"
 
 
+class PublicCostCapExceeded(CostCapExceeded):
+    """Today's spend of all untrusted (self-serve) users reached PUBLIC_DAILY_COST_CAP_USD."""
+
+    kind = "public_cost_cap"
+
+
 class LLMUnavailable(LLMError):
     """Throttling, 5xx or timeout. Retryable; raised to the caller once retries run out."""
 

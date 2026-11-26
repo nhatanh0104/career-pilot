@@ -35,7 +35,7 @@ cd frontend && pnpm install && cp .env.example .env.local   # fill in the Supaba
 make web                                                    # Next.js on :3000 (needs `make dev` running)
 ```
 
-Sign-in uses Supabase Auth (email + password). There is no sign-up page: create users in the Supabase dashboard (Authentication → Users) and turn off "Allow new users to sign up". Until JWT verification lands in the API, the backend ignores the token and serves the local dev user (`DEV_USER_ID`), and only under `ENV=local`.
+Sign-in uses Supabase Auth (email + password or Google, with self-serve sign-up). With `SUPABASE_URL` set, the API checks every token, also locally; with it empty, the API serves the local dev user (`DEV_USER_ID`), and only under `ENV=local`.
 
 After changing an API route or schema, run `make api-types` to regenerate `frontend/openapi.json` and the TypeScript types (CI fails if they're stale). `make web-check` runs the frontend's lint, typecheck and build.
 
@@ -86,6 +86,15 @@ Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Su
   ```
 - **Frontend (Vercel):** import the repo with Root Directory `frontend`; set `NEXT_PUBLIC_API_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In Supabase → Auth → URL Configuration, set the Site URL to the Vercel URL.
 - **Auth:** the API verifies Supabase access tokens against the project's JWKS (`backend/app/auth.py`); with `SUPABASE_URL` empty it uses a fixed dev user, and only with `ENV=local`.
+- **Self-serve sign-up** (email + password, Google): configure Supabase as in [`docs/auth-email-templates.md`](docs/auth-email-templates.md):
+  - a custom SMTP provider (the built-in one only emails project members),
+  - the email templates pointing at `/auth/confirm`,
+  - confirm email on and anonymous sign-ins off,
+  - the redirect allowlist,
+  - Google OAuth,
+  - Turnstile CAPTCHA (site key → `NEXT_PUBLIC_TURNSTILE_SITE_KEY` on Vercel).
+
+  On Render, set `SUPABASE_SECRET_KEY` (for account deletion) and `TRUSTED_USER_IDS` (your and the demo user's UUIDs, exempt from the new-account limits).
 - **Demo user:** create it in Supabase → Auth → Users, then load the made-up persona, two jobs and one analysis into it (wipes that user's data first): `make seed-demo u=<user uuid> a=--yes`, with the production `DATABASE_URL`, `VOYAGE_API_KEY`, `MODEL_MAIN` and AWS credentials in the environment.
 - **Smoke test** after each deploy (real LLM calls, < $0.001): `make smoke`, with `SMOKE_API_URL`, `SMOKE_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SMOKE_EMAIL`, `SMOKE_PASSWORD` set (see `backend/scripts/smoke.py`). On a free Voyage key (~3 requests/min), wait a minute after seeding.
 

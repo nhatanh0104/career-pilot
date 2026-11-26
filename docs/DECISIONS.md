@@ -2,6 +2,47 @@
 
 Dated records of choices that shape the system, with the data behind them. Newest first.
 
+## 2026-11-26 · Self-serve accounts: open sign-up behind a CAPTCHA, account-age caps and a public budget pool
+
+Until now accounts were created in the Supabase dashboard. D19 opens sign-up (email +
+password with confirmation, and Google) for real users. The API already verified real
+Supabase tokens, so the work is the sign-up flows, account deletion, and the limits that
+keep an open sign-up from becoming an open bill.
+
+- **Gate: CAPTCHA + caps, not a waitlist or invite codes.** Cloudflare Turnstile through
+  Supabase's own CAPTCHA protection (sign-in, sign-up, password reset, resend). Email
+  confirmation is required. Supabase's built-in auth rate limits stay on.
+- **`app_users` (migration 0006):** one row per account, written on its first authenticated
+  request (`app/accounts.ensure_registered`, cached per process). It holds only the user id
+  and `created_at`: no email, since identity stays in Supabase. Existing users are
+  backfilled from their first row, so the owner and the demo account don't start as new.
+- **Limits, all read from tables (they survive restarts):**
+  - `MAX_NEW_USERS_PER_DAY` (25): accounts registered per rolling 24 h. Over it → 403
+    "paused", and no row is written, so the account works on a later day. Concurrent first
+    requests can overshoot slightly; the count isn't locked.
+  - New accounts (younger than `NEW_USER_DAYS`, 7) get `NEW_USER_DAILY_COST_CAP_USD`
+    ($0.10) instead of $0.25.
+  - `PUBLIC_DAILY_COST_CAP_USD` ($0.50 in production, under the $1 global cap): the
+    combined spend of every user outside `TRUSTED_USER_IDS`. Strangers can use up this pool
+    but never the owner's or the demo account's budget.
+  - Users without an `app_users` row (scripts, tests) are never "new".
+- **Account deletion (`DELETE /me`):** deletes every table with a `user_id` (found through
+  `Base.metadata`, so new tables are covered; a test checks that nothing is left) and sets
+  `llm_calls.user_id` to NULL to keep the cost history. It then deletes the auth user through
+  the Supabase Admin API with `SUPABASE_SECRET_KEY`, before the commit, so a failure rolls
+  everything back (502). The user's access token keeps verifying until it expires (≤ 1 h);
+  the frontend signs out at once, and anything sent with the old token registers a fresh,
+  empty account.
+- **Frontend:** `/signup`, `/forgot-password`, `/reset-password`, `/account`, `/privacy`.
+  Email links go to the `/auth/confirm` route (token hash, `docs/auth-email-templates.md`) and
+  Google to `/auth/callback` (PKCE), both with a same-site `next`. Errors are mapped from
+  Supabase's error codes. The sign-up page answers the same whether or not the address
+  exists.
+- **Not done:** leaked-password checks (Supabase Pro only), MFA, and email change in the UI.
+- **Open: how the smoke test signs in once CAPTCHA is on.** Password sign-in then needs a
+  token. The plan is admin `generate_link` (magic link) → `/auth/v1/verify`; to be confirmed
+  against the live project.
+
 ## 2026-11-25 · Claim verifier moves to GLM 4.7 (`MODEL_JUDGE=zai.glm-4.7`)
 
 Closes the open D17 decision. 21 judges compared on the 30 frozen claims, with

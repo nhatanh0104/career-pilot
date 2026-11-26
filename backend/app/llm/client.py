@@ -51,7 +51,7 @@ from app.llm.errors import (
 from app.llm.pricing import Usage, cost_usd, is_priced
 from app.llm.schema import tool_schema
 from app.llm.tools import Tool, ToolError, ToolExecutor, ToolRun, ToolStep
-from app.llm.usage import SessionFactory, check_cost_cap, record_call
+from app.llm.usage import CapPolicy, SessionFactory, check_cost_cap, record_call
 
 logger = logging.getLogger(__name__)
 
@@ -328,7 +328,7 @@ class LLM:
                 self._session_factory,
                 self._settings.daily_cost_cap_usd,
                 user_id=log.user_id,
-                user_cap_usd=self._settings.user_daily_cost_cap_usd,
+                policy=CapPolicy.from_settings(self._settings),
             )
             started = time.monotonic()
             try:

@@ -28,6 +28,7 @@ export type WeaknessTag = TurnEvaluation["weakness_tags"][number];
 export type WeaknessDashboard = Schemas["WeaknessDashboard"];
 export type WeaknessTagStat = Schemas["WeaknessTagStat"];
 export type SessionTrend = Schemas["SessionTrend"];
+export type Account = Schemas["AccountOut"];
 
 const keys = {
   documents: ["documents"] as const,
@@ -46,6 +47,7 @@ const keys = {
   // Every N shares the prefix, so one invalidation covers them all.
   weaknesses: ["weaknesses"] as const,
   weaknessesFor: (sessions: number) => ["weaknesses", sessions] as const,
+  account: ["account"] as const,
 };
 
 export const analyzeMutationKey = (jobId: number) => ["analyze", jobId] as const;
@@ -456,5 +458,20 @@ export function useWeaknesses(sessions: number) {
     queryKey: keys.weaknessesFor(sessions),
     queryFn: async () =>
       (await call(() => api.GET("/weaknesses", { params: { query: { sessions } } }))).data,
+  });
+}
+
+/** The account's tier, today's AI spend against its cap, and its document/job counts. */
+export function useAccount() {
+  return useQuery({
+    queryKey: keys.account,
+    queryFn: async () => (await call(() => api.GET("/me"))).data,
+  });
+}
+
+/** Deletes the account and all of its data; the caller signs out and reloads. */
+export function useDeleteAccount() {
+  return useMutation({
+    mutationFn: async () => call(() => api.DELETE("/me")),
   });
 }

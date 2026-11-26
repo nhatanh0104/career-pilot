@@ -6,6 +6,7 @@ from app.models.generation import CLAIM_VERDICTS, GENERATED_KINDS, GeneratedDoc
 from app.models.interviews import INTERVIEW_KINDS, InterviewSession, InterviewTurn
 from app.models.jobs import JOB_STATUSES, PRIORITIES, Job, Requirement
 from app.models.llm_calls import LlmCall
+from app.models.users import AppUser
 
 __all__ = [
     "CLAIM_VERDICTS",
@@ -15,6 +16,7 @@ __all__ = [
     "JOB_STATUSES",
     "MATCH_LEVELS",
     "PRIORITIES",
+    "AppUser",
     "Chunk",
     "Document",
     "FitAnalysis",

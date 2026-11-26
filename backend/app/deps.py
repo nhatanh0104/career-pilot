@@ -1,16 +1,19 @@
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
 
+from app.accounts import ensure_registered
 from app.auth import AuthUnavailable, InvalidToken, TokenVerifier, get_token_verifier
 from app.config import Settings, get_settings
+from app.db import get_db
 
 _bearer = HTTPBearer(auto_error=False)
 
 
-def get_current_user_id(
+def get_verified_user_id(
     settings: Annotated[Settings, Depends(get_settings)],
     verifier: Annotated[TokenVerifier | None, Depends(get_token_verifier)],
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
@@ -36,6 +39,18 @@ def get_current_user_id(
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE, "Can't check sign-ins right now. Try again soon."
         ) from exc
+
+
+def get_current_user_id(
+    request: Request,
+    user_id: Annotated[uuid.UUID, Depends(get_verified_user_id)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    db: Annotated[Session, Depends(get_db)],
+) -> uuid.UUID:
+    """The verified user, registered in `app_users` on their first request (`app/accounts.py`;
+    403 while new accounts are paused)."""
+    ensure_registered(db, user_id, settings, request.app.state.known_users)
+    return user_id
 
 
 def _unauthorized(detail: str) -> HTTPException:

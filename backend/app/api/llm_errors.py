@@ -7,6 +7,7 @@ from app.llm import (
     LLMNotConfigured,
     LLMRefusal,
     LLMUnavailable,
+    PublicCostCapExceeded,
     UserCostCapExceeded,
 )
 
@@ -28,6 +29,11 @@ _RESPONSES: list[tuple[type[LLMError], int, str]] = [
         UserCostCapExceeded,
         status.HTTP_429_TOO_MANY_REQUESTS,
         "You've reached today's AI usage limit for your account. It resets at 00:00 UTC.",
+    ),
+    (
+        PublicCostCapExceeded,
+        status.HTTP_429_TOO_MANY_REQUESTS,
+        "Today's free AI budget for new accounts is used up. It resets at 00:00 UTC.",
     ),
     (
         CostCapExceeded,

@@ -46,6 +46,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Account
+         * @description The account's tier, today's AI spend against its cap, and its document/job counts.
+         */
+        get: operations["get_account_me_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Account
+         * @description Delete the account: all of its data, then its Supabase Auth user. The data is deleted
+         *     in a transaction that commits only after Supabase confirms, so a failure leaves
+         *     everything in place (502). Cost records stay, without the user id.
+         *
+         *     Without the Supabase secret key: 503, except locally (`ENV=local`), where only the app
+         *     data is deleted.
+         */
+        delete: operations["delete_account_me_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/documents": {
         parameters: {
             query?: never;
@@ -402,6 +431,36 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AccountOut
+         * @description What the API knows about the signed-in account (identity details live in Supabase).
+         */
+        AccountOut: {
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+            /** Created At */
+            created_at: string | null;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "trusted" | "new" | "regular";
+            /** Spent Today Usd */
+            spent_today_usd: number;
+            /** Daily Cap Usd */
+            daily_cap_usd: number | null;
+            /** Documents */
+            documents: number;
+            /** Max Documents */
+            max_documents: number;
+            /** Jobs */
+            jobs: number;
+            /** Max Jobs */
+            max_jobs: number;
+        };
         /** AnswerRequest */
         AnswerRequest: {
             /** Answer */
@@ -1108,6 +1167,44 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
                 };
+            };
+        };
+    };
+    get_account_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOut"];
+                };
+            };
+        };
+    };
+    delete_account_me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

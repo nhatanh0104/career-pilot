@@ -31,6 +31,7 @@ def test_valid_token_returns_its_subject() -> None:
         pytest.param({"role": "anon"}, id="anon-role"),
         pytest.param({"role": "service_role"}, id="service-role"),
         pytest.param({"role": None}, id="no-role"),
+        pytest.param({"is_anonymous": True}, id="anonymous"),
         pytest.param({"sub": None}, id="no-subject"),
         pytest.param({"sub": "not-a-uuid"}, id="subject-not-a-uuid"),
         pytest.param({"exp": None}, id="no-expiry"),

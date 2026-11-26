@@ -74,3 +74,5 @@ LLM_LIMIT = RateLimit("llm", "10/minute;60/hour")
 # Uploads parse files and call Voyage.
 UPLOAD_LIMIT = RateLimit("upload", "20/hour")
 SEARCH_LIMIT = RateLimit("search", "60/minute")
+# Account deletion calls the Supabase admin API.
+ACCOUNT_LIMIT = RateLimit("account", "5/hour")
