@@ -20,7 +20,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging(settings)
     init_sentry(settings)
-    app = FastAPI(title="CareerPilot API", version="0.9.0")
+    app = FastAPI(title="CareerPilot API", version="1.0.0")
     app.state.limiter = new_limiter()
     # User ids already in `app_users` (`app/accounts.py`), per app instance.
     app.state.known_users = set()
