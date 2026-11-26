@@ -1,6 +1,93 @@
 # Decisions
 
-Dated records of choices that shape the system, with the data behind them. Newest first.
+Five short architecture decision records first, then the dated log they summarize: every
+choice that shaped the system, with the data behind it, newest first.
+
+## Architecture decisions (summary)
+
+### ADR 1 · Fit analysis is a fixed pipeline; tool calling only in the interview coach
+
+- **Context:** a fit analysis always needs the same steps, and it has to be testable,
+  cheap and reproducible. Answer evaluation is different: what to look up depends on the
+  answer.
+- **Decision:** fit analysis runs extract → per-requirement hybrid retrieval → one batched
+  match call → citation validator → score formula → persist, as one synchronous request.
+  Only the coach gets tools (`search_experience`, `get_requirement`, `get_weakness_history`),
+  in a loop capped at 6 turns whose last turn can only submit the result.
+- **Consequences:** an analysis is one match call (plus one retry if it skipped
+  requirements). Together with extraction, a job costs about $0.0004 and 5.5 s at p50, and
+  every step has unit tests with recorded responses. The
+  coach costs 2.4× its no-tools baseline and buys better tags (precision 0.91 vs 0.80).
+- **Evidence:** [synchronous request](#2026-10-30--fit-analysis-stays-a-synchronous-request-no-sse-no-status-column),
+  [the coach loop](#2026-11-04--answer-evaluation-a-bounded-tool-loop-the-coach-on-kimi-k25-model_coach).
+
+### ADR 2 · Citations are schema fields checked in code; scores are computed in code
+
+- **Context:** providers' citation features don't combine with structured output, most
+  models don't have one, and LLM-generated numbers drift.
+- **Decision:** retrieved chunks are labeled `[C<id>]` and output schemas carry
+  `evidence_chunk_ids`. Code keeps a citation only if the chunk was shown to the model,
+  downgrades `strong`/`partial` without a valid citation to `none`, and flags every change.
+  The overall score is `round(100 × Σ w·p / Σ w)` (must = 2, nice = 1; strong 1, partial
+  0.5, none 0), never an LLM number.
+- **Consequences:** 100% of cited ids are valid by construction. Whether the excerpt really
+  supports the match is a separate, weaker property (citation precision vs gold 0.38).
+  Deleted documents leave `source_removed` flags instead of broken links.
+- **Evidence:** [match call](#2026-10-28--match-call-keep-nova-lite-re-test-vs-nova-2-lite),
+  [`docs/EVALUATION.md`](EVALUATION.md).
+
+### ADR 3 · Hybrid retrieval in one Postgres, kept over full context by a rule set beforehand
+
+- **Context:** résumés are full of exact terms that keyword search catches, and vector
+  search catches paraphrases. A 24-chunk profile also fits in the prompt whole, so RAG had to
+  earn its place against a no-RAG baseline.
+- **Decision:** top 20 pgvector (HNSW) + top 20 Postgres full-text (GIN) → RRF (k = 60) →
+  top 5, all in Supabase Postgres, with no separate vector DB. Before the D17 runs the rule
+  was: keep RAG if its macro-F1 is within 0.05 of full context. It was 0.76 vs 0.73, with
+  41% fewer prompt tokens, so RAG stays. The reranker was cut.
+- **Consequences:** the full-context baseline wins on gap recall (0.85 vs 0.79) and citation
+  precision (0.57 vs 0.38), and vector-only retrieves better than hybrid (recall@5 0.75 vs
+  0.70). RAG's cost advantage only shows on bigger profiles than the eval data has.
+- **Evidence:** [D17 evals](#2026-11-17--d17-evals-keep-hybrid-rag-and-the-current-promptsmodels-no-vote-no-reranker).
+
+### ADR 4 · Claim-level generation with a separate verifier; one model per route, picked by evals
+
+- **Context:** a cover letter that states made-up experience as fact is worse than none.
+  Promotional AWS credits meant the model couldn't be decided up front.
+- **Decision:** cover letters and résumé suggestions are `claims[]` with evidence ids, and a
+  second call on a different model checks each claim against only its own cited excerpts.
+  Unsupported claims are kept and flagged in the UI, never dropped silently. Each route has
+  its own model setting, chosen from eval data by rules written before the runs: Nova Lite
+  for extraction, fit and writing, GLM 4.7 as the verifier (from 21 judges), and Kimi K2.5
+  for interview questions and the coach.
+- **Consequences:** the verifier still passes about 1 in 5 claims a human would flag (false
+  pass 0.19, target 0.10), so a line under every generated document says the check isn't a
+  guarantee. All model access goes through `app/llm/`, so a model change is a settings
+  change plus a pricing entry.
+- **Evidence:** [application assistant](#2026-11-02--application-assistant-claims--a-separate-verifier-fresh-retrieval-fail-together),
+  [GLM 4.7](#2026-11-25--claim-verifier-moves-to-glm-47-model_judgezaiglm-47),
+  [Kimi K2.5](#2026-11-03--interview-questions-run-on-kimi-k25-model_interview),
+  [Nova Lite](#2026-10-27--llm-amazon-nova-lite-on-bedrock-converse-api).
+
+### ADR 5 · Spend and abuse control live in the app
+
+- **Context:** AWS has no hard spend stop, the backend runs on one free instance, and since
+  D19 anyone can sign up.
+- **Decision:** every LLM call writes an `llm_calls` row, and before each call the app checks
+  caps against that table: global → the public pool (everyone outside `TRUSTED_USER_IDS`) →
+  per user, with a lower cap in an account's first week. There are also per-user rate limits
+  on LLM, upload and search routes, size limits on bodies, documents and job counts, and
+  sign-up behind Turnstile CAPTCHA, email confirmation and a daily new-account limit. JD and
+  résumé text always goes into escaped data tags.
+- **Consequences:** a stranger can use up the public pool but never the owner's or the demo
+  account's budget. The rate limiter is in memory, so it resets on restart and doesn't
+  scale past one instance, which is fine on one free instance.
+- **Evidence:** [hardening](#2026-11-25--hardening-per-user-limits-in-the-app-untrusted-text-escaped-everywhere-sentry-without-user-text),
+  [self-serve accounts](#2026-11-26--self-serve-accounts-open-sign-up-behind-a-captcha-account-age-caps-and-a-public-budget-pool).
+
+---
+
+# Dated log
 
 ## 2026-11-26 · Self-serve accounts: open sign-up behind a CAPTCHA, account-age caps and a public budget pool
 
@@ -39,9 +126,12 @@ keep an open sign-up from becoming an open bill.
   Supabase's error codes. The sign-up page answers the same whether or not the address
   exists.
 - **Not done:** leaked-password checks (Supabase Pro only), MFA, and email change in the UI.
-- **Open: how the smoke test signs in once CAPTCHA is on.** Password sign-in then needs a
-  token. The plan is admin `generate_link` (magic link) → `/auth/v1/verify`; to be confirmed
-  against the live project.
+- **Smoke test under CAPTCHA:** password sign-in then needs a Turnstile token, so with
+  `SUPABASE_SECRET_KEY` set, `scripts/smoke.py` mints a magic link (admin `generate_link`)
+  and verifies its token hash (`/auth/v1/verify`), which isn't CAPTCHA-protected. Confirmed
+  on production on 2026-11-26.
+- **Email:** Gmail SMTP with an app password from a dedicated account, since there's no
+  domain for Amazon SES. Switching to SES later is a settings change only.
 
 ## 2026-11-25 · Claim verifier moves to GLM 4.7 (`MODEL_JUDGE=zai.glm-4.7`)
 

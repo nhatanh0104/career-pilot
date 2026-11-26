@@ -1,111 +1,174 @@
 # CareerPilot
 
-An AI job-search workspace. Upload your résumé and notes, paste a job description, and get a fit analysis in which every requirement is matched to cited evidence from your own documents, with gaps listed explicitly. Planned features include a grounded cover-letter generator, an interview coach that calls tools, and a job tracker.
+An AI job-search workspace that matches every requirement in a job description to cited
+evidence from your own résumé and notes, flags what it can't support, and coaches you for the
+interview.
 
-**Stack:** FastAPI · Postgres + pgvector (hybrid vector and full-text search) · Amazon Nova Lite on Bedrock · Voyage embeddings · Next.js.
+![CareerPilot: a fit analysis with cited evidence, a cover letter with a flagged claim, and the weakness dashboard](docs/img/demo.gif)
 
-**Live demo:** https://career-pilot-indol-omega.vercel.app (accounts are created by invitation; the API runs on Render's free plan, so the first request after a quiet period can take up to a minute).
+**Live:** https://career-pilot-indol-omega.vercel.app. Sign-up is free, and usage is capped
+per day. The API runs on Render's free plan, so the first request after a quiet period can
+take up to a minute.
 
-> **Status:** early development, deployed. The API ingests documents (parse → chunk → embed), runs hybrid search, extracts requirements from a job description and produces a cited fit analysis. The web app has login (Supabase Auth), document upload, jobs with a status dropdown, and the fit-analysis page. The tracker, cover-letter generator and interview coach come next.
+**Stack:** FastAPI · Postgres + pgvector + full-text search (Supabase) · Amazon Bedrock
+(Nova Lite, GLM 4.7, Kimi K2.5) · Voyage embeddings · Next.js 16 · Vercel / Render.
 
-## Prerequisites
+## Features
 
-- Python 3.12 and [uv](https://docs.astral.sh/uv/)
-- Node 24 and [pnpm](https://pnpm.io/) (for the web app)
-- Docker (for local Postgres)
-- `make`
+**Cited fit analysis.** Upload a résumé and notes (PDF, DOCX, Markdown) and paste a job
+description. The app extracts the requirements (must-have or nice-to-have) and rates each
+one strong, partial or none. Every rating cites the excerpts it rests on, and gaps get their
+own list. The score is a formula over the ratings, not a model's guess.
+
+![Fit analysis: score, level counts and a requirement expanded to show its cited excerpts](docs/img/fit-analysis.png)
+
+**Grounded cover letter and résumé suggestions.** Each sentence is a claim with evidence
+ids. A second model checks every claim against its cited excerpts, and claims it can't
+support are flagged in the letter, not dropped silently.
+
+![Cover letter with a claim the verifier couldn't support selected](docs/img/cover-letter.png)
+
+**Mock interview with a tool-calling coach.** Questions target the job's requirements,
+gaps first. The coach scores each answer on structure, relevance, specificity and evidence
+(1–5), tags weaknesses from a fixed list of 10, and looks up your experience, the
+requirement and your weakness history with tools before it does.
+
+![Coach feedback: four score bars, weakness tags and an improved answer outline](docs/img/interview-feedback.png)
+
+**Progress and tracker.** Weakness counts and score trends across sessions, and a job board
+with statuses (saved → applied → interviewing → offer/rejected) and the latest fit score.
+
+| Weakness dashboard | Job tracker |
+|---|---|
+| ![Weakness tag counts and rubric averages](docs/img/weaknesses.png) | ![Jobs on a status board](docs/img/tracker-board.png) |
+
+There's also an account page with today's usage against your cap, password change, and
+account deletion that removes all your data.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  web["Next.js on Vercel"] -- "Supabase JWT" --> api["FastAPI on Render"]
+  web -- "sign-in (CAPTCHA)" --> auth["Supabase Auth"]
+  api --> pg[("Supabase Postgres<br/>pgvector + full-text")]
+  api --> voyage["Voyage embeddings"]
+  api --> bedrock["Amazon Bedrock<br/>one model per route"]
+  api --> calls[("llm_calls<br/>cost, latency, caps")]
+```
+
+The browser talks only to the API and Supabase Auth; all keys stay on the server. The API
+checks the token against Supabase's JWKS and filters every query by user. Documents are
+parsed, chunked and embedded on upload. A fit analysis is a fixed pipeline (requirements →
+hybrid retrieval → one batched match call → citation validator → score). Only the interview
+coach calls tools, in a loop capped at 6 turns. Every model call goes through one wrapper
+(`backend/app/llm/`) that checks spend caps, validates the output with Pydantic and logs a
+row to `llm_calls`. More in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## How RAG works here
+
+1. **Chunking:** one chunk per résumé bullet, with its role and company prepended; notes are
+   split by heading into 200–500-token chunks (50-token overlap, at most 600). Re-uploading
+   the same file is deduplicated by content hash.
+2. **Retrieval, per requirement:** top 20 by pgvector (HNSW, Voyage 1024-dim) and top 20 by
+   Postgres full-text search, merged with reciprocal rank fusion (k = 60) → top 5. If the
+   query can't be embedded, the search falls back to keyword-only and the result says so.
+3. **Matching:** the retrieved excerpts go into one prompt as `[C<id>]` blocks (cached as a
+   prefix), and the model returns a level, a rationale and `evidence_chunk_ids` per
+   requirement.
+4. **Validation in code:** a citation counts only if that chunk was shown to the model.
+   Invalid ones are dropped and flagged, `strong`/`partial` without a valid citation becomes
+   `none`, and a skipped requirement is retried once, then marked `not_assessed`.
+5. **Score:** `round(100 × Σ weight × points / Σ weight)` with must = 2, nice = 1 and strong
+   1, partial 0.5, none 0.
+
+## Evaluation
+
+Measured on frozen eval data v1: 1 made-up profile, 15 job descriptions (10 real anonymized
+postings), 121 hand-labeled requirement pairs, 30 blind claim labels, 10 labeled interview
+answers. Targets were set before the runs, and **most were missed**:
+
+| Area | Metric | Measured | Target | Met? |
+|---|---|---|---|---|
+| Retrieval | hybrid recall@5 | 0.70 (vector 0.75, keyword 0.56) | ≥ 0.80 and ≥ both single modes | no |
+| Extraction | F1 (P / R) | 0.85 (0.77 / 0.95) | ≥ 0.90 | no |
+| Fit | macro-F1 / gap recall | 0.76 / 0.79 | ≥ 0.80 / ≥ 0.85 | no |
+| Fit | same level in every run (9 runs) / mean score range | 0.86 / 6.3 points | ≥ 0.95 / ≤ 5 | no |
+| Claim verifier (GLM 4.7, production) | binary agreement / κ / false pass | 0.81 / 0.63 / 0.19 | ≥ 0.85 / ≥ 0.6 / ≤ 0.10 | κ only |
+| Grounding | unsupported claims shown as supported, after the verifier | 0.40 (0.64 before) | ≤ 0.05 | no |
+| Coach | strong answer scored above weak (pairwise) | 1.00 | ≥ 0.9 | yes |
+
+**RAG vs no RAG:** hybrid retrieval was kept over a full-context baseline (the whole
+profile in the prompt) by a rule set beforehand: macro-F1 0.76 vs 0.73 with 41% fewer prompt
+tokens. The baseline does better on gap recall (0.85 vs 0.79) and citation precision (0.57 vs
+0.38). Full results, ablations, failure modes and caveats are in
+[`docs/EVALUATION.md`](docs/EVALUATION.md).
+
+## Design decisions and trade-offs
+
+1. **A fixed pipeline for fit analysis, tool calling only in the coach:** testable, cheap
+   and reproducible where the steps never change; tools only where choosing what to look up
+   is the task.
+2. **Citations are schema fields checked in code**, not a provider feature, so they work with
+   any model and can't point at excerpts the model never saw.
+3. **Hybrid retrieval in one Postgres:** exact terms ("Kubernetes") from full-text search,
+   paraphrases from vectors, and no separate vector database for about 1k chunks.
+4. **Scores computed in code:** a weighted formula is explainable, and LLM numbers drift.
+5. **Claim-level grounding:** generated text is split into claims, a separate model checks
+   each, and unsupported ones are flagged rather than shown as fact.
+6. **An honest baseline:** the full-context run is part of every fit eval, and the results
+   above say where it wins.
+
+The short decision records, with the data behind them, are at the top of
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Run locally
 
-```bash
-make install                        # install dependencies and pre-commit hooks
-cp .env.example backend/.env        # optional: the app starts without any keys
-make db                             # start Postgres 17 + pgvector on :5432
-make migrate                        # create the schema (alembic upgrade head)
-make dev                            # start the API on :8000 with auto-reload
-curl localhost:8000/health
-```
-
-Configuration comes from environment variables or `backend/.env`. See `backend/app/config.py`. Run `make db-down` to stop the database.
-
-### Web app
+Needs Python 3.12 + [uv](https://docs.astral.sh/uv/), Node 24 + [pnpm](https://pnpm.io/),
+Docker and `make`.
 
 ```bash
-cd frontend && pnpm install && cp .env.example .env.local   # fill in the Supabase URL + publishable key
-make web                                                    # Next.js on :3000 (needs `make dev` running)
+make install                        # backend dependencies + pre-commit hooks
+cp .env.example backend/.env        # optional: the API starts without any keys
+make db && make migrate             # Postgres 17 + pgvector on :5432, then the schema
+make dev                            # API on :8000 (curl localhost:8000/health)
+cd frontend && pnpm install && cp .env.example .env.local && cd .. && make web   # web app on :3000
 ```
 
-Sign-in uses Supabase Auth (email + password or Google, with self-serve sign-up). With `SUPABASE_URL` set, the API checks every token, also locally; with it empty, the API serves the local dev user (`DEV_USER_ID`), and only under `ENV=local`.
+Without keys, uploads and keyword search work. Embeddings need `VOYAGE_API_KEY`, and the LLM
+features need AWS credentials with Bedrock access plus the `MODEL_*` settings (see
+`backend/app/config.py` and `.env.example`). With `SUPABASE_URL` empty the API serves a fixed
+local user (only under `ENV=local`); with it set, the frontend signs in with real Supabase
+users.
 
-After changing an API route or schema, run `make api-types` to regenerate `frontend/openapi.json` and the TypeScript types (CI fails if they're stale). `make web-check` runs the frontend's lint, typecheck and build.
-
-## Test and lint
+### Tests and evals
 
 ```bash
-make test       # pytest
-make lint       # ruff check + format check
-make format     # auto-fix lint issues and format
-make check      # lint + test (same as CI)
+make check        # ruff + pytest, same as CI (integration tests need `make db`)
+make web-check    # frontend lint, typecheck and build
+make eval a="--fake"   # every eval, offline with fake models; drop --fake for real runs (needs keys)
 ```
 
-Integration tests (`tests/integration/`) need `make db` running. They create and drop a separate `careerpilot_test` database, so your dev data is untouched; without a database they're skipped locally (but fail in CI).
+CI tests replay recorded model and embedding responses, so they're deterministic. The evals
+call real models and are run by hand; see [`evals/README.md`](evals/README.md). After changing
+an API route or schema, run `make api-types` (CI checks the generated types are current).
+Deploying your own copy is described in [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-## Database migrations
+## Cost and limitations
 
-```bash
-make migrate                         # apply all migrations to DATABASE_URL
-make revision m="add fit_analyses"   # autogenerate a migration from model changes; review it before committing
-```
-
-To migrate the hosted Supabase database, point `DATABASE_URL` at its **session pooler** connection string for one command:
-
-```bash
-cd backend && DATABASE_URL='postgresql+psycopg://postgres.<ref>:<password>@<host>.pooler.supabase.com:5432/postgres?sslmode=require' uv run alembic upgrade head
-```
-
-## Deploy
-
-Vercel (frontend) → Render (FastAPI Docker image, free plan, Singapore) → Supabase (Postgres + pgvector, Auth; Mumbai). Bedrock (Nova Lite; Kimi K2.5 for interview questions) and Voyage are called only from the backend.
-
-- **Backend (Render):** Dashboard → New → Blueprint → this repo; `render.yaml` defines the service. Fill in the secrets it marks `sync: false`: `DATABASE_URL` (Supabase session pooler string above), `SUPABASE_URL`, `ALLOWED_ORIGINS` (the Vercel URL), `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (see the IAM policy below), `VOYAGE_API_KEY`. The container runs `alembic upgrade head` before starting uvicorn (`backend/docker/start.sh`). Deploys follow `main` once CI passes. The free plan sleeps after 15 idle minutes, so the first request after that takes up to a minute.
-- **AWS IAM:** give Render its own IAM user, allowed only `bedrock:InvokeModel` on the models `render.yaml` names (`MODEL_MAIN`/`MODEL_JUDGE`, `MODEL_INTERVIEW`). Nova Lite goes through the `us.` cross-region inference profile, which needs the profile and the model in every US region it routes to; Kimi K2.5 is a plain model ID in us-east-1. A model missing from the policy fails with "The server can't access the AI model" (`LLMAccessError`, `AccessDeniedException` in the Render logs), so update the policy whenever a `MODEL_*` value changes:
-
-  ```json
-  {
-    "Version": "2012-10-17",
-    "Statement": [{
-      "Effect": "Allow",
-      "Action": "bedrock:InvokeModel",
-      "Resource": [
-        "arn:aws:bedrock:us-east-1:<account id>:inference-profile/us.amazon.nova-lite-v1:0",
-        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
-        "arn:aws:bedrock:us-east-1::foundation-model/moonshotai.kimi-k2.5"
-      ]
-    }]
-  }
-  ```
-- **Frontend (Vercel):** import the repo with Root Directory `frontend`; set `NEXT_PUBLIC_API_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. In Supabase → Auth → URL Configuration, set the Site URL to the Vercel URL.
-- **Auth:** the API verifies Supabase access tokens against the project's JWKS (`backend/app/auth.py`); with `SUPABASE_URL` empty it uses a fixed dev user, and only with `ENV=local`.
-- **Self-serve sign-up** (email + password, Google): configure Supabase as in [`docs/auth-email-templates.md`](docs/auth-email-templates.md):
-  - a custom SMTP provider (the built-in one only emails project members),
-  - the email templates pointing at `/auth/confirm`,
-  - confirm email on and anonymous sign-ins off,
-  - the redirect allowlist,
-  - Google OAuth,
-  - Turnstile CAPTCHA (site key → `NEXT_PUBLIC_TURNSTILE_SITE_KEY` on Vercel).
-
-  On Render, set `SUPABASE_SECRET_KEY` (for account deletion) and `TRUSTED_USER_IDS` (your and the demo user's UUIDs, exempt from the new-account limits).
-- **Demo user:** create it in Supabase → Auth → Users, then load the made-up persona, two jobs and one analysis into it (wipes that user's data first): `make seed-demo u=<user uuid> a=--yes`, with the production `DATABASE_URL`, `VOYAGE_API_KEY`, `MODEL_MAIN` and AWS credentials in the environment.
-- **Smoke test** after each deploy (real LLM calls, < $0.001): `make smoke`, with `SMOKE_API_URL`, `SMOKE_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SMOKE_EMAIL`, `SMOKE_PASSWORD` set (see `backend/scripts/smoke.py`). On a free Voyage key (~3 requests/min), wait a minute after seeding.
-
-To build and run the image locally: `docker build -t careerpilot-api backend`, then `docker run --rm --network host --env-file backend/.env -e PORT=8000 careerpilot-api`.
-
-## Single tests and CI
-
-To run a single test, from `backend/`:
-
-```bash
-uv run pytest tests/unit/test_health.py::test_health_returns_ok
-```
-
-CI (`.github/workflows/ci.yml`) runs lint and tests (against a pgvector Postgres service container) on pushes to `main` and on pull requests, a frontend job (generated types current, lint, typecheck, build), a build of the backend Docker image, plus a separate gitleaks secret scan.
+- **Cost per action** (Bedrock list prices, from `llm_calls`): a job's extraction and fit
+  analysis ≈ $0.0004; a cover letter with its check ≈ $0.002; five interview questions ≈
+  $0.003; one answer evaluation ≈ $0.005. Production caps: $1/day overall, $0.50/day for all
+  public accounts together, $0.25/day per user ($0.10 in an account's first week), plus
+  per-user rate limits.
+- **The verifier is a help, not a guarantee:** it passes about 1 in 5 claims a human would
+  flag, and the UI says so under every generated document.
+- **Fit scores move by a few points on re-run** (mean range 6 points across 9 runs);
+  re-analyzing keeps every run side by side.
+- **The evals are small:** one made-up profile, 15 job descriptions, labels by one person, and
+  the fixes were tuned on the same data. Treat differences under ~0.05 as noise.
+- **PDF parsing** handles plain single-column résumés. Columns and tables can come out out of
+  order, so DOCX or Markdown work best.
+- **Free hosting:** cold starts of up to a minute, one API instance, and in-memory rate limits
+  that reset on deploy.
+- English job descriptions and documents only. Built and evaluated by one developer.

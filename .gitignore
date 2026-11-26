@@ -37,3 +37,7 @@ evals/data/private/
 evals/data/labeling/
 # eval-smoke output (CI artifact)
 evals/results/smoke_summary.json
+
+# Demo recording leftovers (frontend/scripts/screenshots.ts)
+docs/img/.video/
+docs/img/*.webm
