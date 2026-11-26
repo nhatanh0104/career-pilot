@@ -17,6 +17,7 @@ from app.embeddings.voyage import Embedder, EmbeddingError, get_embedder
 from app.llm import LLM, get_llm
 from app.main import create_app
 from app.models import EMBEDDING_DIM
+from app.supabase_admin import AuthAdmin, get_auth_admin
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 RESUME = (FIXTURES / "resume.md").read_bytes()
@@ -71,13 +72,15 @@ def make_client(
     embedder: Embedder | None = None,
     llm: LLM | None = None,
     verifier: TokenVerifier | None = None,
+    auth_admin: AuthAdmin | None = None,
     **settings: object,
 ) -> TestClient:
     """An app wired to the test database. `embedder=None` / `llm=None` mean no Voyage key /
     no model configured; the real Voyage and Bedrock clients are never used in tests.
 
     Requests run as `user_id`, unless `verifier` is given: then the real auth dependency runs
-    and checks bearer tokens with it (`user_id` is ignored)."""
+    and checks bearer tokens with it (`user_id` is ignored). `auth_admin=None` means no
+    Supabase secret key (the real admin API is never called)."""
     app = create_app()
     make_session = sessionmaker(engine, expire_on_commit=False)
 
@@ -92,6 +95,7 @@ def make_client(
         app.dependency_overrides[get_token_verifier] = lambda: verifier
     app.dependency_overrides[get_embedder] = lambda: embedder
     app.dependency_overrides[get_llm] = lambda: llm
+    app.dependency_overrides[get_auth_admin] = lambda: auth_admin
     if settings:
         app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None, **settings)
     return TestClient(app)

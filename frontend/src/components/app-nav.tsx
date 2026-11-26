@@ -53,7 +53,16 @@ export function AppNav() {
         ))}
       </div>
       <div className="ml-auto flex items-center gap-3">
-        {email && <span className="hidden text-sm text-muted-foreground sm:inline">{email}</span>}
+        <Link
+          href="/account"
+          className={cn(
+            "rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:text-foreground",
+            pathname.startsWith("/account") && "bg-muted text-foreground",
+          )}
+        >
+          <span className="hidden sm:inline">{email ?? "Account"}</span>
+          <span className="sm:hidden">Account</span>
+        </Link>
         <ThemeToggle />
         <Button variant="outline" size="sm" onClick={signOut}>
           Sign out

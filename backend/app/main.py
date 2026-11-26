@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.account import router as account_router
 from app.api.documents import router as documents_router
 from app.api.fit import router as fit_router
 from app.api.generation import router as generation_router
@@ -21,6 +22,8 @@ def create_app() -> FastAPI:
     init_sentry(settings)
     app = FastAPI(title="CareerPilot API", version="0.9.0")
     app.state.limiter = new_limiter()
+    # User ids already in `app_users` (`app/accounts.py`), per app instance.
+    app.state.known_users = set()
     # Both added before CORS, so they run inside it: their 413/500 responses still carry the
     # CORS headers (else the browser reports a 500 as a network error).
     app.add_middleware(RequestId)
@@ -40,6 +43,7 @@ def create_app() -> FastAPI:
         expose_headers=["Retry-After", "X-Request-ID"],
     )
     app.include_router(health_router)
+    app.include_router(account_router)
     app.include_router(documents_router)
     app.include_router(search_router)
     app.include_router(jobs_router)

@@ -11,7 +11,9 @@ import { ApiError, errorText } from "@/lib/api/client";
 export function errorTitle(error: unknown): string {
   if (!(error instanceof ApiError)) return "Something went wrong";
   if (error.status === 0) return "Can't reach the server";
-  if (error.status === 429) return "Slow down a little";
+  // Rate limits send Retry-After; the daily cost caps don't (they reset at 00:00 UTC).
+  if (error.status === 429) return error.retryAfter ? "Slow down a little" : "Daily limit reached";
+  if (error.status === 403) return "Not available right now";
   if (error.status === 503) return "Temporarily unavailable";
   if (error.status === 502) return "The AI returned an unusable answer";
   if (error.status >= 500) return "Server error";

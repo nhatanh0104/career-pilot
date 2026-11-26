@@ -6,9 +6,15 @@ import pytest
 from sqlalchemy import Engine, delete, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.llm import CostCapExceeded, LLMSchemaError, Prompt, UserCostCapExceeded
-from app.llm.usage import check_cost_cap, spent_today
-from app.models import LlmCall
+from app.llm import (
+    CostCapExceeded,
+    LLMSchemaError,
+    Prompt,
+    PublicCostCapExceeded,
+    UserCostCapExceeded,
+)
+from app.llm.usage import CapPolicy, check_cost_cap, public_spent_today, spent_today, user_tier
+from app.models import AppUser, LlmCall
 from app.schemas.jobs import RequirementExtraction
 from tests.llm_fakes import (
     TEST_MODEL,
@@ -147,3 +153,68 @@ def _row(cost: Decimal, created_at: datetime, user_id: uuid.UUID | None = None) 
         prompt_version="seed",
         created_at=created_at,
     )
+
+
+def _register(db: Session, user_id: uuid.UUID, age: timedelta) -> None:
+    db.add(AppUser(user_id=user_id, created_at=datetime.now(UTC) - age))
+    db.commit()
+
+
+POLICY = CapPolicy(user_cap_usd=0.25, new_user_cap_usd=0.10, new_user_days=7)
+
+
+def test_new_accounts_get_the_lower_cap(db: Session, make_session) -> None:
+    new, old, unregistered = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    _register(db, new, timedelta(days=1))
+    _register(db, old, timedelta(days=8))
+    now = datetime.now(UTC)
+    db.add_all([_row(Decimal("0.15"), now, user) for user in (new, old, unregistered)])
+    db.commit()
+
+    assert user_tier(db, new, POLICY) == "new"
+    assert user_tier(db, old, POLICY) == "regular"
+    # No row: registered outside the API (scripts, tests), never treated as new.
+    assert user_tier(db, unregistered, POLICY) == "regular"
+    with pytest.raises(UserCostCapExceeded):
+        check_cost_cap(make_session, cap_usd=5.0, user_id=new, policy=POLICY)
+    check_cost_cap(make_session, cap_usd=5.0, user_id=old, policy=POLICY)
+    check_cost_cap(make_session, cap_usd=5.0, user_id=unregistered, policy=POLICY)
+
+
+def test_trusted_users_skip_the_new_tier_but_keep_their_cap(db: Session, make_session) -> None:
+    trusted = uuid.uuid4()
+    _register(db, trusted, timedelta(hours=1))
+    policy = CapPolicy(user_cap_usd=0.25, new_user_cap_usd=0.10, trusted=frozenset({trusted}))
+    db.add(_row(Decimal("0.15"), datetime.now(UTC), trusted))
+    db.commit()
+
+    assert user_tier(db, trusted, policy) == "trusted"
+    check_cost_cap(make_session, cap_usd=5.0, user_id=trusted, policy=policy)
+    db.add(_row(Decimal("0.10"), datetime.now(UTC), trusted))
+    db.commit()
+    with pytest.raises(UserCostCapExceeded):
+        check_cost_cap(make_session, cap_usd=5.0, user_id=trusted, policy=policy)
+
+
+def test_public_pool_excludes_trusted_and_userless_spend(db: Session, make_session) -> None:
+    trusted, stranger, other = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    policy = CapPolicy(public_cap_usd=1.0, trusted=frozenset({trusted}))
+    now = datetime.now(UTC)
+    db.add_all(
+        [
+            _row(Decimal("2.0"), now, trusted),
+            _row(Decimal("2.0"), now),  # evals / scripts
+            _row(Decimal("0.6"), now, stranger),
+        ]
+    )
+    db.commit()
+
+    assert public_spent_today(db, policy.trusted) == Decimal("0.6")
+    check_cost_cap(make_session, cap_usd=10.0, user_id=other, policy=policy)
+    db.add(_row(Decimal("0.4"), now, stranger))
+    db.commit()
+    with pytest.raises(PublicCostCapExceeded):
+        check_cost_cap(make_session, cap_usd=10.0, user_id=other, policy=policy)
+    # The pool never blocks trusted users or calls without a user.
+    check_cost_cap(make_session, cap_usd=10.0, user_id=trusted, policy=policy)
+    check_cost_cap(make_session, cap_usd=10.0, user_id=None, policy=policy)

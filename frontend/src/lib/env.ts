@@ -14,4 +14,7 @@ export const env = {
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   ),
+  // Optional: empty → no CAPTCHA widget (only works while CAPTCHA protection is off in
+  // Supabase → Auth → Attack Protection).
+  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",
 };

@@ -64,6 +64,10 @@ class TokenVerifier:
         # Supabase also issues `anon` / `service_role` tokens; only signed-in users get through.
         if claims.get("role") != "authenticated":
             raise InvalidToken("Not a user token.")
+        # Anonymous sign-ins are off in the dashboard; refuse them here too, since they're
+        # `authenticated` tokens without an account behind them.
+        if claims.get("is_anonymous") is True:
+            raise InvalidToken("Anonymous sessions can't use the API.")
         try:
             return uuid.UUID(claims["sub"])
         except (ValueError, TypeError, AttributeError) as exc:

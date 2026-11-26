@@ -41,11 +41,26 @@ services:
         value: "1"
       - key: USER_DAILY_COST_CAP_USD
         value: "0.25"
+      # Self-serve accounts (docs/DECISIONS.md, D19): a lower cap for their first week, and a
+      # shared pool for everyone outside TRUSTED_USER_IDS, kept under the global cap so the
+      # owner and the demo account always have budget left.
+      - key: NEW_USER_DAILY_COST_CAP_USD
+        value: "0.10"
+      - key: PUBLIC_DAILY_COST_CAP_USD
+        value: "0.5"
+      - key: MAX_NEW_USERS_PER_DAY
+        value: "25"
       # Secrets and per-deploy values: set in the dashboard, never committed.
       # Supabase session pooler URL (postgresql+psycopg://...pooler.supabase.com:5432/postgres?sslmode=require)
       - key: DATABASE_URL
         sync: false
       - key: SUPABASE_URL
+        sync: false
+      # Secret API key (sb_secret_…): deletes the auth user on DELETE /me.
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      # Owner + demo account UUIDs, comma-separated.
+      - key: TRUSTED_USER_IDS
         sync: false
       # The Vercel URL(s), comma-separated
       - key: ALLOWED_ORIGINS

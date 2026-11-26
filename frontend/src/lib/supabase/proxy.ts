@@ -1,12 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { HOME_PATH } from "@/lib/auth";
 import { env } from "@/lib/env";
 
 const LOGIN_PATH = "/login";
-const HOME_PATH = "/documents";
+// Signed-in users are sent on to the app from these.
+const SIGNED_OUT_ONLY = new Set([LOGIN_PATH, "/signup", "/forgot-password"]);
 
-/** Refreshes the Supabase session cookies and keeps signed-out users on /login.
+// Open to everyone: the email-link and OAuth handlers under /auth/ set the session themselves.
+function isPublic(pathname: string): boolean {
+  return SIGNED_OUT_ONLY.has(pathname) || pathname.startsWith("/auth/") || pathname === "/privacy";
+}
+
+/** Refreshes the Supabase session cookies and keeps signed-out users on the public pages.
  *
  * This is an optimistic check for routing only: the API authorizes every request itself
  * (bearer token, verified by the backend against the Supabase JWKS).
@@ -35,10 +42,10 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const signedIn = Boolean(data?.claims);
   const { pathname } = request.nextUrl;
 
-  if (!signedIn && pathname !== LOGIN_PATH) {
+  if (!signedIn && !isPublic(pathname)) {
     return redirectKeepingCookies(request, response, LOGIN_PATH);
   }
-  if (signedIn && (pathname === LOGIN_PATH || pathname === "/")) {
+  if (signedIn && (SIGNED_OUT_ONLY.has(pathname) || pathname === "/")) {
     return redirectKeepingCookies(request, response, HOME_PATH);
   }
   return response;

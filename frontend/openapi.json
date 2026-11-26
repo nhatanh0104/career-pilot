@@ -49,6 +49,51 @@
         }
       }
     },
+    "/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Get Account",
+        "description": "The account's tier, today's AI spend against its cap, and its document/job counts.",
+        "operationId": "get_account_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Delete Account",
+        "description": "Delete the account: all of its data, then its Supabase Auth user. The data is deleted\nin a transaction that commits only after Supabase confirms, so a failure leaves\neverything in place (502). Cost records stay, without the user id.\n\nWithout the Supabase secret key: 503, except locally (`ENV=local`), where only the app\ndata is deleted.",
+        "operationId": "delete_account_me_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/documents": {
       "get": {
         "tags": [
@@ -1267,6 +1312,81 @@
   },
   "components": {
     "schemas": {
+      "AccountOut": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "User Id"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "trusted",
+              "new",
+              "regular"
+            ],
+            "title": "Tier"
+          },
+          "spent_today_usd": {
+            "type": "number",
+            "title": "Spent Today Usd"
+          },
+          "daily_cap_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Cap Usd"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "max_documents": {
+            "type": "integer",
+            "title": "Max Documents"
+          },
+          "jobs": {
+            "type": "integer",
+            "title": "Jobs"
+          },
+          "max_jobs": {
+            "type": "integer",
+            "title": "Max Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "created_at",
+          "tier",
+          "spent_today_usd",
+          "daily_cap_usd",
+          "documents",
+          "max_documents",
+          "jobs",
+          "max_jobs"
+        ],
+        "title": "AccountOut",
+        "description": "What the API knows about the signed-in account (identity details live in Supabase)."
+      },
       "AnswerRequest": {
         "properties": {
           "answer": {

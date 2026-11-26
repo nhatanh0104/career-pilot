@@ -102,6 +102,17 @@ def main() -> None:
         check(response.status_code == 200, f"Supabase sign-in failed: {response.text[:200]}")
         api.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
 
+    def account() -> str:
+        response = api.get("/me")
+        check(response.status_code == 200, f"GET /me: {response.status_code}")
+        body = response.json()
+        # A smoke run near the cap would fail later steps for the wrong reason.
+        check(
+            body["tier"] == "trusted",
+            f"the demo user is {body['tier']}, not trusted: add it to TRUSTED_USER_IDS",
+        )
+        return f"{body['tier']}, ${body['spent_today_usd']:.4f} today"
+
     def documents() -> str:
         response = api.get("/documents")
         check(response.status_code == 200, f"GET /documents: {response.status_code}")
@@ -194,6 +205,7 @@ def main() -> None:
         step("CORS preflight", cors)
         step("401 without a token", needs_token)
         step("sign in as the demo user", sign_in)
+        step("account (GET /me)", account)
         step("list documents", documents)
         step("upload a document", upload)
         step("create a job (extraction)", create_job)

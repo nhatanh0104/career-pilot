@@ -16,6 +16,7 @@ def test_metadata_has_all_tables() -> None:
         "generated_docs",
         "interview_sessions",
         "interview_turns",
+        "app_users",
     }
 
 

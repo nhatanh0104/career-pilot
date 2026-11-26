@@ -13,6 +13,7 @@ from app.llm.errors import (
     LLMSchemaError,
     LLMTruncated,
     LLMUnavailable,
+    PublicCostCapExceeded,
     UserCostCapExceeded,
 )
 from app.llm.tools import Tool, ToolError, ToolExecutor, ToolOutput, ToolRun, ToolStep
@@ -31,6 +32,7 @@ __all__ = [
     "LLMUnavailable",
     "Parsed",
     "Prompt",
+    "PublicCostCapExceeded",
     "Tool",
     "ToolError",
     "ToolExecutor",
