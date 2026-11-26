@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MIN_PASSWORD_LENGTH, authErrorText, authRedirect } from "@/lib/auth";
+import { resetOnHide } from "@/lib/forms";
 import { getSupabase } from "@/lib/supabase/client";
 
 export default function SignupPage() {
@@ -131,7 +132,7 @@ export default function SignupPage() {
         <OrDivider />
         <form
           onSubmit={onSubmit}
-          ref={(form) => () => form?.reset()}
+          ref={resetOnHide}
           className="flex flex-col gap-4"
         >
           <div className="flex flex-col gap-2">

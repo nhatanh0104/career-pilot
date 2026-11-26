@@ -28,8 +28,14 @@ class Settings(BaseSettings):
     voyage_api_key: SecretStr = SecretStr("")
     voyage_model: str = "voyage-3.5"
     voyage_base_url: str = "https://api.voyageai.com/v1"
+    # Scripts, evals and `make embed` can wait out a slow Voyage.
     voyage_timeout_s: float = Field(default=30.0, gt=0)
     voyage_max_retries: int = Field(default=4, ge=0)
+    # API requests (upload, analyze, search, generation) give up sooner and degrade instead:
+    # 3 tries of 10 s ≈ 32 s worst case. A 1-token query normally answers in ~0.2 s; on
+    # 2026-11-26 Voyage stalled for ~9 min and 5 tries of 30 s held an analysis for 2.5 min.
+    voyage_request_timeout_s: float = Field(default=10.0, gt=0)
+    voyage_request_max_retries: int = Field(default=2, ge=0)
     # Undecided; chosen on D6 from testing. LLM code must check these are set before calling.
     model_main: str = ""
     model_judge: str = ""

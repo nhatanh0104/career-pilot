@@ -144,13 +144,14 @@ def _parse_retry_after(value: str | None) -> float | None:
         return None  # The HTTP-date form; fall back to backoff.
 
 
-def build_embedder(settings: Settings) -> VoyageEmbedder:
+def build_embedder(settings: Settings, *, request: bool = False) -> VoyageEmbedder:
+    """`request=True` uses the shorter API-request timeout and retries (see `Settings`)."""
     return VoyageEmbedder(
         api_key=settings.voyage_api_key.get_secret_value(),
         model=settings.voyage_model,
         base_url=settings.voyage_base_url,
-        timeout=settings.voyage_timeout_s,
-        max_retries=settings.voyage_max_retries,
+        timeout=settings.voyage_request_timeout_s if request else settings.voyage_timeout_s,
+        max_retries=settings.voyage_request_max_retries if request else settings.voyage_max_retries,
     )
 
 
@@ -159,7 +160,7 @@ def get_embedder(settings: Annotated[Settings, Depends(get_settings)]) -> Iterat
     if not settings.voyage_api_key.get_secret_value():
         yield None
         return
-    embedder = build_embedder(settings)
+    embedder = build_embedder(settings, request=True)
     try:
         yield embedder
     finally:
