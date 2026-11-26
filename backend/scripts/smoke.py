@@ -4,6 +4,9 @@
     SUPABASE_URL=https://<ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=... \\
     SMOKE_EMAIL=demo@... SMOKE_PASSWORD=... make smoke
 
+With CAPTCHA protection on in Supabase, password sign-in needs a CAPTCHA token: set
+SUPABASE_SECRET_KEY (sb_secret_...) instead of SMOKE_PASSWORD to sign in by magic link.
+
 Signs in as the (seeded) demo user, uploads a fixture, creates a job from a synthetic JD,
 analyzes it, writes a cover letter, starts a mock interview, answers and evaluates one
 question, reads the weakness dashboard, then deletes what it created (deleting the job takes
@@ -59,7 +62,9 @@ def main() -> None:
     origin = env("SMOKE_ORIGIN").rstrip("/")
     supabase_url = env("SUPABASE_URL").rstrip("/")
     publishable_key = env("SUPABASE_PUBLISHABLE_KEY")
-    email, password = env("SMOKE_EMAIL"), env("SMOKE_PASSWORD")
+    email = env("SMOKE_EMAIL")
+    # Optional: set → sign in by magic link, which works with CAPTCHA protection on.
+    secret_key = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
 
     api = httpx2.Client(base_url=api_url, timeout=90)
     created: dict[str, int] = {}
@@ -91,7 +96,21 @@ def main() -> None:
         response = api.get("/jobs")
         check(response.status_code == 401, f"GET /jobs without a token: {response.status_code}")
 
-    def sign_in() -> None:
+    def sign_in() -> str:
+        # With CAPTCHA protection on, password sign-in needs a Turnstile token, which a script
+        # can't get. The admin API (secret key) can mint a magic link instead, and verifying
+        # its token hash isn't CAPTCHA-protected.
+        if secret_key:
+            session = _magic_link_session()
+            how = "magic link (secret key)"
+        else:
+            session = _password_session()
+            how = "password"
+        api.headers["Authorization"] = f"Bearer {session['access_token']}"
+        return how
+
+    def _password_session() -> dict:
+        password = env("SMOKE_PASSWORD")
         response = httpx2.post(
             f"{supabase_url}/auth/v1/token",
             params={"grant_type": "password"},
@@ -99,8 +118,38 @@ def main() -> None:
             json={"email": email, "password": password},
             timeout=30,
         )
-        check(response.status_code == 200, f"Supabase sign-in failed: {response.text[:200]}")
-        api.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
+        check(
+            response.status_code == 200,
+            f"Supabase sign-in failed: {response.text[:200]} "
+            "(CAPTCHA on? set SUPABASE_SECRET_KEY to sign in by magic link)",
+        )
+        return response.json()
+
+    def _magic_link_session() -> dict:
+        admin = {"apikey": secret_key, "Authorization": f"Bearer {secret_key}"}
+        link = httpx2.post(
+            f"{supabase_url}/auth/v1/admin/generate_link",
+            headers=admin,
+            json={"type": "magiclink", "email": email},
+            timeout=30,
+        )
+        check(link.status_code == 200, f"generate_link: {link.status_code} {link.text[:200]}")
+        body = link.json()
+        # Newer Auth versions return the fields at the top level, older ones under `properties`.
+        token_hash = body.get("hashed_token") or body.get("properties", {}).get("hashed_token")
+        check(bool(token_hash), "generate_link returned no hashed_token")
+        errors = []
+        for otp_type in ("magiclink", "email"):
+            response = httpx2.post(
+                f"{supabase_url}/auth/v1/verify",
+                headers={"apikey": publishable_key},
+                json={"type": otp_type, "token_hash": token_hash},
+                timeout=30,
+            )
+            if response.status_code == 200 and "access_token" in response.json():
+                return response.json()
+            errors.append(f"{otp_type}: {response.status_code} {response.text[:150]}")
+        raise SmokeFailure(f"verifying the magic link failed: {'; '.join(errors)}")
 
     def account() -> str:
         response = api.get("/me")
