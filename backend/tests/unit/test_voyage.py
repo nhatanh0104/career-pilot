@@ -9,6 +9,7 @@ from app.embeddings.voyage import (
     EmbeddingError,
     EmbeddingNotConfigured,
     VoyageEmbedder,
+    build_embedder,
     get_embedder,
 )
 from app.models import EMBEDDING_DIM
@@ -157,3 +158,17 @@ def test_missing_key() -> None:
         VoyageEmbedder(api_key="", model="voyage-3.5")
     # The dependency degrades to None instead, so uploads and hybrid search keep working.
     assert list(get_embedder(Settings(_env_file=None))) == [None]
+
+
+def test_api_requests_use_shorter_limits() -> None:
+    """API requests degrade after ~30 s; scripts and evals keep the patient defaults."""
+    settings = Settings(_env_file=None, voyage_api_key="test-key")
+    (api,) = list(get_embedder(settings))
+    assert isinstance(api, VoyageEmbedder)
+    assert api.max_retries == settings.voyage_request_max_retries == 2
+    assert api._client.timeout.read == settings.voyage_request_timeout_s == 10.0
+
+    script = build_embedder(settings)
+    assert script.max_retries == settings.voyage_max_retries == 4
+    assert script._client.timeout.read == settings.voyage_timeout_s == 30.0
+    script.close()

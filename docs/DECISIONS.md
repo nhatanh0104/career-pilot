@@ -89,6 +89,19 @@ choice that shaped the system, with the data behind it, newest first.
 
 # Dated log
 
+## 2026-11-27 · Voyage: API requests give up after ~30 s and degrade
+
+On 2026-11-26 from 14:43 to 14:52 UTC, Voyage calls from production connected but got no
+response (`ReadTimeout` on every try; no 429s or 5xx), then recovered without any change.
+With 30 s per try and 4 retries, an analysis waited 2.5 min before falling back to
+keyword-only, and an upload ran long enough for the client to drop the connection.
+
+- **Decision:** requests through the API (`get_embedder`) use `VOYAGE_REQUEST_TIMEOUT_S` = 10
+  and `VOYAGE_REQUEST_MAX_RETRIES` = 2, about 32 s worst case; a 1-token query normally takes
+  ~0.2 s and a 64-chunk batch a second or two. Scripts, evals and `make embed` keep 30 s × 4.
+- **Unchanged:** a failed query embedding still degrades to keyword-only with the warning in
+  the UI, and unembedded upload chunks still get a Retry button.
+
 ## 2026-11-26 · Self-serve accounts: open sign-up behind a CAPTCHA, account-age caps and a public budget pool
 
 Until now accounts were created in the Supabase dashboard. D19 opens sign-up (email +
